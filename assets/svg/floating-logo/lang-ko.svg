@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="128" viewBox="0 0 206 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_lang-ko" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#67E8F9"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+        <path d="M4 5.5H20V16.2H11L6.5 20V16.2H4V5.5Z" stroke="url(#ic_s_floating-logo_lang-ko)" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+        <line x1="8.5" y1="9.8" x2="15.5" y2="9.8" stroke="url(#ic_s_floating-logo_lang-ko)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="8.5" y1="13" x2="13.2" y2="13" stroke="url(#ic_s_floating-logo_lang-ko)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">KOR</text>
+  
+</svg>

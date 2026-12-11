@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="199" height="128" viewBox="0 0 199 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_aud-dts" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#EA580C"/>
+        <stop offset="100%" stop-color="#C2410C"/>
+      </linearGradient>
+    </defs>
+        <circle cx="7.5" cy="12" r="3.2" fill="url(#ic_s_floating-logo_aud-dts)"/>
+        <path d="M12.6 7.8C14.6 9.8 14.6 14.2 12.6 16.2" stroke="url(#ic_s_floating-logo_aud-dts)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M16.2 4.8C19.8 8.4 19.8 15.6 16.2 19.2" stroke="url(#ic_s_floating-logo_aud-dts)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">DTS</text>
+  
+</svg>

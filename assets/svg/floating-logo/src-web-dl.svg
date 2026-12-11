@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="128" viewBox="0 0 300 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_src-web-dl" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#2DD4BF"/>
+        <stop offset="100%" stop-color="#06B6D4"/>
+      </linearGradient>
+    </defs>
+        <circle cx="12" cy="12" r="8.8" stroke="url(#ic_s_floating-logo_src-web-dl)" stroke-width="2.1" fill="none"/>
+        <ellipse cx="12" cy="12" rx="4.2" ry="8.8" stroke="url(#ic_s_floating-logo_src-web-dl)" stroke-width="1.8" fill="none"/>
+        <line x1="3.4" y1="12" x2="20.6" y2="12" stroke="url(#ic_s_floating-logo_src-web-dl)" stroke-width="1.8"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">WEB-DL</text>
+  
+</svg>

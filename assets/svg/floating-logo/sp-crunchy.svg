@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="451" height="128" viewBox="0 0 451 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_sp-crunchy" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#F97316"/>
+        <stop offset="100%" stop-color="#EA580C"/>
+      </linearGradient>
+    </defs>
+        <circle cx="12" cy="12" r="8.8" stroke="url(#ic_s_floating-logo_sp-crunchy)" stroke-width="2.1" fill="none"/>
+        <polygon points="9.8,8 16.6,12 9.8,16" fill="url(#ic_s_floating-logo_sp-crunchy)"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">CRUNCHYROLL</text>
+  
+</svg>

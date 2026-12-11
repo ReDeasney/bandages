@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="357" height="128" viewBox="0 0 357 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_src-uhd-remux" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#6366F1"/>
+      </linearGradient>
+    </defs>
+        <polygon points="12,2.5 21.5,12 12,21.5 2.5,12" stroke="url(#ic_s_floating-logo_src-uhd-remux)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+        <polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="url(#ic_s_floating-logo_src-uhd-remux)"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">UHD REMUX</text>
+  <text x="78" y="98" fill="#38BDF8" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">MASTER</text>
+</svg>

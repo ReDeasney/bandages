@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CineBadges 108 旗舰影院徽章包 · 交互预览与正则测试器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090B11;
+    color: #F8FAFC;
+    font-family: 'Noto Sans SC', 'Segoe UI', sans-serif;
+    padding: 32px 36px 64px;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 28px; font-weight: 800; }
+  .sub { color: #94A3B8; font-size: 14px; margin-top: 6px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin: 22px 0;
+  }
+  .tab {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #CBD5E1;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .15s;
+  }
+  .tab.active {
+    background: #38BDF8;
+    border-color: #38BDF8;
+    color: #090B11;
+  }
+  .tester {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 26px;
+  }
+  .tester input {
+    width: 100%;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #F8FAFC;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: Consolas, monospace;
+    margin-top: 10px;
+  }
+  .matched-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-top: 14px; min-height: 36px;
+  }
+  .matched-row img { height: 32px; width: auto; }
+  .group {
+    background: rgba(255,255,255,0.028);
+    border: 1px solid rgba(255,255,255,0.075);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .ghead { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #E2E8F0; }
+  .gflow { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+  .gflow img { height: 36px; width: auto; cursor: pointer; transition: transform .12s; }
+  .gflow img:hover { transform: scale(1.12); }
+</style>
+</head>
+<body>
+  <h1>CineBadges 108 旗舰影院徽章包</h1>
+  <p class="sub">切换三种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio 正则匹配效果</p>
+  <div class="toolbar">
+    <button class="tab active" data-style="cinema-glass">方案一 · Cinema Glass 影院微光胶囊</button>
+    <button class="tab" data-style="floating-logo">方案二 · Floating Wordmark 纯品牌悬浮字标</button>
+    <button class="tab" data-style="studio-pro">方案三 · Studio Pro 高端极简双色块</button>
+  </div>
+  <div class="tester">
+    <div style="font-size:13px;color:#94A3B8;font-weight:700;">实时文件名正则匹配测试（模拟 Nuvio 每组首位命中规则）</div>
+    <input id="titleInput" value="Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.P7.FEL.HDR10+.HEVC.10bit.TrueHD.7.1.Atmos.IMAX.国语.特效字幕-FraMeSToR" />
+    <div id="matchedRow" class="matched-row"></div>
+  </div>
+  <div id="catalog"></div>
+<script>
+const GROUPS = [{"id": "gr", "name": "Resolution", "name_zh": "分辨率", "color": "#FFF5C451", "borderColor": "#00000000", "isExpanded": true}, {"id": "gs", "name": "Source", "name_zh": "片源封装", "color": "#FF38BDF8", "borderColor": "#00000000", "isExpanded": true}, {"id": "gv", "name": "Dynamic Range", "name_zh": "动态范围", "color": "#FFC084FC", "borderColor": "#00000000", "isExpanded": true}, {"id": "gdv", "name": "Dolby Vision Profile", "name_zh": "杜比视界规格", "color": "#FFA78BFA", "borderColor": "#00000000", "isExpanded": true}, {"id": "gvc", "name": "Video Codec", "name_zh": "视频编码", "color": "#FF34D399", "borderColor": "#00000000", "isExpanded": true}, {"id": "gbd", "name": "Bit Depth", "name_zh": "色深", "color": "#FF67E8F9", "borderColor": "#00000000", "isExpanded": true}, {"id": "ga", "name": "Audio Codec", "name_zh": "音频格式", "color": "#FF818CF8", "borderColor": "#00000000", "isExpanded": true}, {"id": "gc", "name": "Audio Channels", "name_zh": "声道布局", "color": "#FFE2C07D", "borderColor": "#00000000", "isExpanded": true}, {"id": "gfps", "name": "Frame Rate", "name_zh": "帧率", "color": "#FF38BDF8", "borderColor": "#00000000", "isExpanded": true}, {"id": "ged", "name": "Edition & IMAX", "name_zh": "特供版本", "color": "#FFFBBF24", "borderColor": "#00000000", "isExpanded": true}, {"id": "gsp", "name": "Streaming", "name_zh": "流媒体平台", "color": "#FFF472B6", "borderColor": "#00000000", "isExpanded": true}, {"id": "gla", "name": "Audio Language", "name_zh": "音轨语言", "color": "#FF4ADE80", "borderColor": "#00000000", "isExpanded": true}, {"id": "gsub", "name": "Subtitles", "name_zh": "字幕规格", "color": "#FFFDA4AF", "borderColor": "#00000000", "isExpanded": true}];
+const BADGES = [{"id": "res-8k", "group": "gr", "name": "8K Ultra HD", "pattern": "(?i)^(?=.*(?:\\b4320[pi]?\\b|\\b8[\\s._-]?k\\b|\\bfuhd\\b|(?:7680|8192)[x×*]4320))(?!.*\\b(?:2160[pi]?|1080[pi]?|720[pi]?|4k)\\b)"}, {"id": "res-4k", "group": "gr", "name": "4K Ultra HD", "pattern": "(?i)^(?=.*(?:\\b2160[pi]?\\b|\\b4[\\s._-]?k\\b|\\buhd\\b|3840[x×*]2160))(?!.*\\b(?:1080[pi]?|720[pi]?|480[pi]?)\\b)"}, {"id": "res-2k", "group": "gr", "name": "2K QHD", "pattern": "(?i)^(?=.*(?:\\b1440[pi]?\\b|\\b2[\\s._-]?k\\b|\\bqhd\\b|2560[x×*]1440))(?!.*\\b(?:2160[pi]?|4k|1080[pi]?)\\b)"}, {"id": "res-1080p", "group": "gr", "name": "1080p Full HD", "pattern": "(?i)(?:\\b1080[pi]?\\b|\\bfhd\\b|\\bfull[\\s._-]?hd\\b|1920[x×*]1080)"}, {"id": "res-720p", "group": "gr", "name": "720p HD", "pattern": "(?i)(?:\\b720[pi]?\\b|1280[x×*]720)"}, {"id": "res-576p", "group": "gr", "name": "576p PAL", "pattern": "(?i)\\b576[pi]?\\b"}, {"id": "res-480p", "group": "gr", "name": "480p SD", "pattern": "(?i)(?:\\b480[pi]?\\b|\\bsdtv\\b)"}, {"id": "res-360p", "group": "gr", "name": "360p LD", "pattern": "(?i)\\b(?:360|240)[pi]?\\b"}, {"id": "src-uhd-remux", "group": "gs", "name": "UHD REMUX", "pattern": "(?i)^(?=.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b))(?=.*(?:\\b|(?<=bd|hd))remux\\b)"}, {"id": "src-remux", "group": "gs", "name": "REMUX", "pattern": "(?i)(?:\\b|(?<=bd|hd))remux\\b"}, {"id": "src-uhd-bdmv", "group": "gs", "name": "UHD BDMV 原盘", "pattern": "(?i)^(?=.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b))(?=.*(?:\\bbdmv\\b|\\bcomplete[\\s._-]?uhd\\b|\\buhd[\\s._-]?iso\\b|原盘))"}, {"id": "src-bdmv", "group": "gs", "name": "BDMV 原盘", "pattern": "(?i)(?:\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\bcomplete[\\s._-]?bluray\\b|蓝光原盘|原盘)"}, {"id": "src-uhd-bluray", "group": "gs", "name": "Ultra HD Blu-ray", "pattern": "(?i)(?:\\b(?:uhd|ultra[\\s._-]?hd)[\\s._-]*(?:blu[\\s._-]?ray|bluray|bd)\\b|^(?=.*(?:\\b2160[pi]?\\b|\\b4k\\b))(?=.*\\b(?:blu[\\s._-]?ray|bluray)\\b)(?!.*remux))"}, {"id": "src-bluray", "group": "gs", "name": "Blu-ray", "pattern": "(?i)\\b(?:blu[\\s._-]?ray|bluray|bd[\\s._-]?rip|bdrip|brrip)\\b"}, {"id": "src-web-dl", "group": "gs", "name": "WEB-DL", "pattern": "(?i)\\b(?:web[\\s._-]?dl|webdl)\\b"}, {"id": "src-webrip", "group": "gs", "name": "WEBRip", "pattern": "(?i)\\b(?:web[\\s._-]?rip|webrip)\\b"}, {"id": "src-hdtv", "group": "gs", "name": "HDTV", "pattern": "(?i)\\b(?:hd[\\s._-]?tv|hdtv|pdtv|dsr)\\b"}, {"id": "src-hdrip", "group": "gs", "name": "HDRip", "pattern": "(?i)\\b(?:hd[\\s._-]?rip|hdrip|hc[\\s._-]?hdrip)\\b"}, {"id": "src-dvd", "group": "gs", "name": "DVD", "pattern": "(?i)\\b(?:dvd[\\s._-]?rip|dvdrip|dvdr|dvd[59]|ntsc[\\s._-]?dvd)\\b"}, {"id": "src-cam", "group": "gs", "name": "CAM / TS", "pattern": "(?i)\\b(?:hd[\\s._-]?cam|cam[\\s._-]?rip|cam|hd[\\s._-]?ts|telesync|telecine|dvdscr|screener)\\b"}, {"id": "vis-dv-hdr10p", "group": "gv", "name": "Dolby Vision + HDR10+", "pattern": "(?i)^(?=.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?!d|[\\s._-]?rip)|杜比视界))(?=.*(?:hdr[\\s._-]?10[\\s._-]*(?:\\+|plus)))"}, {"id": "vis-dv-hdr10", "group": "gv", "name": "Dolby Vision + HDR10", "pattern": "(?i)^(?=.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?!d|[\\s._-]?rip)|杜比视界))(?=.*\\bhdr(?:10)?\\b)"}, {"id": "vis-dv", "group": "gv", "name": "Dolby Vision", "pattern": "(?i)(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界)"}, {"id": "vis-hdr10p", "group": "gv", "name": "HDR10+", "pattern": "(?i)(?:\\bhdr[\\s._-]?10[\\s._-]*(?:\\+|plus)\\b|hdr10\\+)"}, {"id": "vis-hdr-vivid", "group": "gv", "name": "HDR Vivid 菁彩HDR", "pattern": "(?i)(?:\\bhdr[\\s._-]?vivid\\b|\\bcuva[\\s._-]?hdr\\b|菁彩[\\s._-]?hdr|菁彩视界)"}, {"id": "vis-hdr10", "group": "gv", "name": "HDR10", "pattern": "(?i)\\bhdr[\\s._-]?10\\b(?![\\s._-]*(?:\\+|plus))"}, {"id": "vis-hlg", "group": "gv", "name": "HLG HDR", "pattern": "(?i)\\bhlg\\b"}, {"id": "vis-hdr", "group": "gv", "name": "HDR", "pattern": "(?i)\\b(?:hdr|pq10)\\b(?!ip)"}, {"id": "vis-3d", "group": "gv", "name": "3D Stereo", "pattern": "(?i)\\b(?:3d|hsbs|h[\\s._-]?sbs|hou|half[\\s._-]?ou|mvc[\\s._-]?3d|bluray[\\s._-]?3d)\\b"}, {"id": "vis-sdr", "group": "gv", "name": "SDR", "pattern": "(?i)\\bsdr\\b"}, {"id": "dv-p7-fel", "group": "gdv", "name": "Dolby Vision P7 FEL", "pattern": "(?i)(?:(?:p|profile)[\\s._-]?0?7[\\s._-]*fel|\\bfel[\\s._-]*(?:p|profile)?0?7\\b|\\bdv[\\s._-]*fel\\b|\\bfel\\b(?=.*(?:dv|dovi|dolby|p7|profile[\\s._-]?7)))"}, {"id": "dv-p7-mel", "group": "gdv", "name": "Dolby Vision P7 MEL", "pattern": "(?i)(?:(?:p|profile)[\\s._-]?0?7[\\s._-]*mel|\\bmel[\\s._-]*(?:p|profile)?0?7\\b|\\bdv[\\s._-]*mel\\b|\\bmel\\b(?=.*(?:dv|dovi|dolby|p7|profile[\\s._-]?7)))"}, {"id": "dv-p7", "group": "gdv", "name": "Dolby Vision Profile 7", "pattern": "(?i)(?:dvhe\\.07|dvh1\\.07|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?7|p[\\s._-]?0?7)\\b)"}, {"id": "dv-p8", "group": "gdv", "name": "Dolby Vision Profile 8", "pattern": "(?i)(?:dvhe\\.08|dvh1\\.08|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?8(?:\\.[14])?|p[\\s._-]?0?8(?:\\.[14])?)\\b)"}, {"id": "dv-p5", "group": "gdv", "name": "Dolby Vision Profile 5", "pattern": "(?i)(?:dvhe\\.05|dvh1\\.05|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?5|p[\\s._-]?0?5)\\b)"}, {"id": "dv-p4", "group": "gdv", "name": "Dolby Vision Profile 4", "pattern": "(?i)(?:dvhe\\.04|dvh1\\.04|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?4|p[\\s._-]?0?4)\\b)"}, {"id": "vc-av1", "group": "gvc", "name": "AV1", "pattern": "(?i)\\b(?:av1|av01)\\b"}, {"id": "vc-hevc", "group": "gvc", "name": "HEVC / H.265", "pattern": "(?i)(?:\\bhevc\\b|\\b[hx][\\s._-]?265\\b|\\bhvc1\\b|\\bhev1\\b)"}, {"id": "vc-avc", "group": "gvc", "name": "AVC / H.264", "pattern": "(?i)(?:\\bavc\\b|\\b[hx][\\s._-]?264\\b|\\bavc1\\b)"}, {"id": "vc-vp9", "group": "gvc", "name": "VP9", "pattern": "(?i)\\b(?:vp9|vp09)\\b"}, {"id": "vc-prores", "group": "gvc", "name": "Apple ProRes", "pattern": "(?i)\\bprores\\b"}, {"id": "vc-vc1", "group": "gvc", "name": "VC-1", "pattern": "(?i)\\bvc[\\s._-]?1\\b"}, {"id": "vc-mpeg2", "group": "gvc", "name": "MPEG-2", "pattern": "(?i)\\b(?:mpeg[\\s._-]?2|mpeg2|h\\.?262)\\b"}, {"id": "vc-xvid", "group": "gvc", "name": "XviD / DivX", "pattern": "(?i)\\b(?:xvid|divx)\\b"}, {"id": "bd-12bit", "group": "gbd", "name": "12-Bit Color", "pattern": "(?i)(?:\\b12[\\s._-]?bit\\b|\\bhi12p\\b)"}, {"id": "bd-10bit", "group": "gbd", "name": "10-Bit Color", "pattern": "(?i)(?:\\b10[\\s._-]?bit\\b|\\bhi10p\\b|\\bmain10\\b)"}, {"id": "bd-8bit", "group": "gbd", "name": "8-Bit Color", "pattern": "(?i)\\b8[\\s._-]?bit\\b"}, {"id": "aud-atmos-thd", "group": "ga", "name": "Dolby Atmos · TrueHD", "pattern": "(?i)^(?=.*\\batmos\\b)(?=.*\\btrue[\\s._-]?hd\\b)"}, {"id": "aud-atmos-ddp", "group": "ga", "name": "Dolby Atmos · DD+", "pattern": "(?i)^(?=.*\\batmos\\b)(?=.*(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b))"}, {"id": "aud-atmos", "group": "ga", "name": "Dolby Atmos", "pattern": "(?i)(?:\\bdolby[\\s._-]?atmos\\b|\\batmos\\b|杜比全景声)"}, {"id": "aud-dtsx", "group": "ga", "name": "DTS:X", "pattern": "(?i)\\bdts[\\s.:_-]?x\\b"}, {"id": "aud-truehd", "group": "ga", "name": "Dolby TrueHD", "pattern": "(?i)\\btrue[\\s._-]?hd\\b"}, {"id": "aud-dtshd-ma", "group": "ga", "name": "DTS-HD Master Audio", "pattern": "(?i)\\bdts[\\s._-]?hd[\\s._-]*(?:ma|master[\\s._-]?audio)\\b|\\bdts[\\s._-]?ma\\b"}, {"id": "aud-dtshd-hra", "group": "ga", "name": "DTS-HD HRA", "pattern": "(?i)\\bdts[\\s._-]?hd[\\s._-]*(?:hra|hr|high[\\s._-]?res)\\b"}, {"id": "aud-dtshd", "group": "ga", "name": "DTS-HD", "pattern": "(?i)\\bdts[\\s._-]?hd\\b"}, {"id": "aud-dts-es", "group": "ga", "name": "DTS-ES", "pattern": "(?i)\\bdts[\\s._-]?es\\b"}, {"id": "aud-dts", "group": "ga", "name": "DTS", "pattern": "(?i)\\bdts\\b"}, {"id": "aud-ddp", "group": "ga", "name": "Dolby Digital Plus", "pattern": "(?i)(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b)"}, {"id": "aud-dd", "group": "ga", "name": "Dolby Digital", "pattern": "(?i)(?:\\bdolby[\\s._-]?digital\\b(?![\\s._-]*(?:plus|\\+))|\\bac[\\s._-]?3(?:[\\s._-]*(?:5\\.1|2\\.0|1\\.0))?\\b|\\bdd(?:[\\s._-]*(?:5\\.1|2\\.0|1\\.0))?\\b(?!\\+))"}, {"id": "aud-vivid", "group": "ga", "name": "Audio Vivid 菁彩声", "pattern": "(?i)(?:\\baudio[\\s._-]?vivid\\b|菁彩声)"}, {"id": "aud-lpcm", "group": "ga", "name": "LPCM", "pattern": "(?i)\\b(?:l?pcm)\\b"}, {"id": "aud-flac", "group": "ga", "name": "FLAC", "pattern": "(?i)\\bflac\\b"}, {"id": "aud-opus", "group": "ga", "name": "OPUS", "pattern": "(?i)\\bopus\\b"}, {"id": "aud-aac", "group": "ga", "name": "AAC", "pattern": "(?i)\\b(?:he[\\s._-]?)?aac(?:[\\s._-]?2\\.0|[\\s._-]?5\\.1)?\\b"}, {"id": "aud-mp3", "group": "ga", "name": "MP3", "pattern": "(?i)\\bmp3\\b"}, {"id": "ch-714", "group": "gc", "name": "7.1.4 Spatial", "pattern": "(?i)\\b(?:7\\.1\\.4|9\\.1\\.4|9\\.1\\.6)\\b"}, {"id": "ch-71", "group": "gc", "name": "7.1 Surround", "pattern": "(?i)(?:\\b7\\.1\\b(?![\\s._-]?4)|\\b8ch\\b|(?<=[a-z+])7\\.1\\b)"}, {"id": "ch-61", "group": "gc", "name": "6.1 Surround", "pattern": "(?i)(?:\\b6\\.1\\b|\\b7ch\\b)"}, {"id": "ch-512", "group": "gc", "name": "5.1.2 Spatial", "pattern": "(?i)\\b5\\.1\\.2\\b"}, {"id": "ch-51", "group": "gc", "name": "5.1 Surround", "pattern": "(?i)(?:\\b5\\.1\\b(?![\\s._-]?2)|\\b6ch\\b|(?<=[a-z+])5\\.1\\b)"}, {"id": "ch-20", "group": "gc", "name": "2.0 Stereo", "pattern": "(?i)(?:\\b2\\.0\\b|\\bstereo\\b|\\b2ch\\b|(?<=[a-z+])2\\.0\\b)"}, {"id": "ch-10", "group": "gc", "name": "1.0 Mono", "pattern": "(?i)(?:\\b1\\.0\\b|\\bmono\\b|\\b1ch\\b)"}, {"id": "fps-120", "group": "gfps", "name": "120 FPS", "pattern": "(?i)\\b120[\\s._-]?(?:fps|hz)\\b"}, {"id": "fps-60", "group": "gfps", "name": "60 FPS", "pattern": "(?i)(?:\\b(?:60|59\\.94)[\\s._-]?(?:fps|hz)\\b|\\bhfr\\b|60帧)"}, {"id": "fps-50", "group": "gfps", "name": "50 FPS", "pattern": "(?i)\\b50[\\s._-]?(?:fps|hz)\\b"}, {"id": "fps-48", "group": "gfps", "name": "48 FPS", "pattern": "(?i)\\b48[\\s._-]?(?:fps|hz)\\b"}, {"id": "fps-30", "group": "gfps", "name": "30 FPS", "pattern": "(?i)\\b(?:30|29\\.97)[\\s._-]?(?:fps|hz)\\b"}, {"id": "fps-25", "group": "gfps", "name": "25 FPS", "pattern": "(?i)\\b25[\\s._-]?(?:fps|hz)\\b"}, {"id": "fps-24", "group": "gfps", "name": "24 FPS Cinema", "pattern": "(?i)\\b(?:24|23\\.976|23\\.98)[\\s._-]?(?:fps|hz)\\b"}, {"id": "ed-imax-e", "group": "ged", "name": "IMAX Enhanced", "pattern": "(?i)(?:\\bimax[\\s._-]?enhanced\\b|^(?=.*\\b(?:dsnp|disney\\+|bcore)\\b)(?=.*\\bweb[\\s._-]?(?:dl|rip)\\b)(?=.*\\b(?<!non[\\s._-])imax\\b))"}, {"id": "ed-imax", "group": "ged", "name": "IMAX", "pattern": "(?i)\\b(?<!non[\\s._-])imax\\b"}, {"id": "ed-openmatte", "group": "ged", "name": "Open Matte", "pattern": "(?i)\\bopen[\\s._-]?matte\\b"}, {"id": "ed-criterion", "group": "ged", "name": "Criterion Collection", "pattern": "(?i)(?:\\bcriterion\\b|\\bcc[\\s._-]?edition\\b)"}, {"id": "ed-dircut", "group": "ged", "name": "Director's Cut", "pattern": "(?i)(?:\\bdirector'?s?[\\s._-]?cut\\b|导演剪辑版)"}, {"id": "ed-extended", "group": "ged", "name": "Extended / Uncut", "pattern": "(?i)(?:\\b(?:extended|unrated|uncut|theatrical[\\s._-]?cut|final[\\s._-]?cut)\\b|加长版|未删减)"}, {"id": "ed-remastered", "group": "ged", "name": "Remastered", "pattern": "(?i)(?:\\b(?:remastered|restored|4k[\\s._-]?restoration)\\b|重制版|修复版)"}, {"id": "ed-hybrid", "group": "ged", "name": "Hybrid", "pattern": "(?i)\\bhybrid\\b"}, {"id": "ed-proper", "group": "ged", "name": "Proper / Repack", "pattern": "(?i)\\b(?:proper|repack)\\b"}, {"id": "sp-netflix", "group": "gsp", "name": "Netflix", "pattern": "(?i)\\b(?:netflix|nf)\\b(?=(?:[\\s._-]|$))"}, {"id": "sp-apple", "group": "gsp", "name": "Apple TV+", "pattern": "(?i)\\b(?:atvp|apple[\\s._-]?tv\\+?)\\b"}, {"id": "sp-disney", "group": "gsp", "name": "Disney+", "pattern": "(?i)\\b(?:dsnp|disney\\+?|ds\\+)\\b"}, {"id": "sp-max", "group": "gsp", "name": "Max / HBO", "pattern": "(?i)\\b(?:hmax|hbo[\\s._-]?max|max[\\s._-]?web)\\b"}, {"id": "sp-prime", "group": "gsp", "name": "Prime Video", "pattern": "(?i)\\b(?:amzn|amazon|prime[\\s._-]?video)\\b"}, {"id": "sp-hulu", "group": "gsp", "name": "Hulu", "pattern": "(?i)\\bhulu\\b"}, {"id": "sp-paramount", "group": "gsp", "name": "Paramount+", "pattern": "(?i)\\b(?:pmtp|paramount\\+?)\\b"}, {"id": "sp-peacock", "group": "gsp", "name": "Peacock", "pattern": "(?i)\\b(?:pcok|peacock)\\b"}, {"id": "sp-crunchy", "group": "gsp", "name": "Crunchyroll", "pattern": "(?i)\\b(?:crunchyroll|cr[\\s._-]?web)\\b"}, {"id": "sp-bilibili", "group": "gsp", "name": "Bilibili 哔哩哔哩", "pattern": "(?i)(?:\\bbilibili\\b|\\bb[\\s._-]?global\\b|哔哩哔哩|b站)"}, {"id": "lang-mc", "group": "gla", "name": "国粤双语", "pattern": "(?i)(?:国粤|粤国|国粤双语|国配.*粤配|mandarin.*cantonese|cantonese.*mandarin)"}, {"id": "lang-zh", "group": "gla", "name": "国语配音", "pattern": "(?i)(?:国语|国配|普通话|台配|上译|公映国语|\\bmandarin\\b|\\bcmn\\b)"}, {"id": "lang-yue", "group": "gla", "name": "粤语配音", "pattern": "(?i)(?:粤语|粤配|\\bcantonese\\b|\\byue\\b)"}, {"id": "lang-multi", "group": "gla", "name": "Multi / Dual Audio", "pattern": "(?i)(?:\\bmulti\\b|\\bdual[\\s._-]?audio\\b|多音轨|双音轨)"}, {"id": "lang-en", "group": "gla", "name": "English Audio", "pattern": "(?i)(?:\\benglish\\b|\\beng\\b|英语)"}, {"id": "lang-ja", "group": "gla", "name": "Japanese Audio", "pattern": "(?i)(?:\\bjapanese\\b|\\bjpn\\b|\\bjap\\b|日语)"}, {"id": "lang-ko", "group": "gla", "name": "Korean Audio", "pattern": "(?i)(?:\\bkorean\\b|\\bkor\\b|韩语)"}, {"id": "sub-ass", "group": "gsub", "name": "特效字幕", "pattern": "(?i)(?:特效字幕|特效简繁|简繁特效|\\bass[\\s._-]?sub\\b|特效中字)"}, {"id": "sub-bilingual", "group": "gsub", "name": "双语字幕", "pattern": "(?i)(?:双语字幕|中英双字|中英字幕|简英|繁英|英中|中日双字|中韩双字|双语)"}, {"id": "sub-zh", "group": "gsub", "name": "中文字幕", "pattern": "(?i)(?:中字|中文字幕|简繁|简体|繁体|内封中字|内嵌中字|官译|\\bchs\\b|\\bcht\\b|\\bchi\\b|\\bchinese[\\s._-]?sub\\b)"}];
+let currentStyle = 'cinema-glass';
+
+function compileJsRegex(pyPattern) {
+  // Strip Python (?i) inline flag and convert to JS RegExp(..., 'i')
+  let p = pyPattern.replace(/^\(\?i\)/, '');
+  try { return new RegExp(p, 'i'); } catch (e) { return null; }
+}
+
+function renderCatalog() {
+  const container = document.getElementById('catalog');
+  container.innerHTML = GROUPS.map(g => {
+    const items = BADGES.filter(b => b.group === g.id);
+    const imgs = items.map(b => `<img src="assets/png/${currentStyle}/${b.id}.png" title="${b.name} (${b.id})">`).join('');
+    return `<div class="group"><div class="ghead">${g.name_zh} · ${g.name} (${items.length})</div><div class="gflow">${imgs}</div></div>`;
+  }).join('');
+}
+
+function runMatch() {
+  const title = document.getElementById('titleInput').value;
+  const seen = new Set();
+  const hits = [];
+  for (const b of BADGES) {
+    if (seen.has(b.group)) continue;
+    const rx = compileJsRegex(b.pattern);
+    if (rx && rx.test(title)) {
+      hits.push(b);
+      seen.add(b.group);
+    }
+  }
+  document.getElementById('matchedRow').innerHTML = hits.map(b =>
+    `<img src="assets/png/${currentStyle}/${b.id}.png" title="${b.name}">`
+  ).join('') || '<span style="color:#64748B;font-size:13px;">未匹配到徽章</span>';
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    currentStyle = btn.dataset.style;
+    renderCatalog();
+    runMatch();
+  });
+});
+document.getElementById('titleInput').addEventListener('input', runMatch);
+renderCatalog();
+runMatch();
+</script>
+</body>
+</html>

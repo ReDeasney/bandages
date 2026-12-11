@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="128" viewBox="0 0 212 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181C27" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="192" height="96" rx="26" fill="url(#bg)" stroke="#67E8F9" stroke-opacity="0.72" stroke-width="2.4"/>
+  <rect x="11" y="17" width="190" height="44" rx="24" fill="url(#shine)"/>
+  <g transform="translate(30,43) scale(1.75)"><defs>
+      <linearGradient id="ic_s_cinema-glass_lang-ko" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#67E8F9"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+        <path d="M4 5.5H20V16.2H11L6.5 20V16.2H4V5.5Z" stroke="url(#ic_s_cinema-glass_lang-ko)" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+        <line x1="8.5" y1="9.8" x2="15.5" y2="9.8" stroke="url(#ic_s_cinema-glass_lang-ko)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="8.5" y1="13" x2="13.2" y2="13" stroke="url(#ic_s_cinema-glass_lang-ko)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+  <text x="86" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="44" font-weight="700" letter-spacing="1.2">KOR</text>
+</svg>

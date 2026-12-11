@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="128" viewBox="0 0 434 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_vis-dv" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#C084FC"/>
+        <stop offset="100%" stop-color="#818CF8"/>
+      </linearGradient>
+    </defs>
+        <rect x="2" y="4" width="9.2" height="16" rx="0" fill="none"/>
+        <path d="M2.5 4.5H6.2C9.4 4.5 11.4 7.4 11.4 12C11.4 16.6 9.4 19.5 6.2 19.5H2.5V4.5Z" fill="url(#ic_s_floating-logo_vis-dv)"/>
+        <path d="M21.5 4.5H17.8C14.6 4.5 12.6 7.4 12.6 12C12.6 16.6 14.6 19.5 17.8 19.5H21.5V4.5Z" fill="url(#ic_s_floating-logo_vis-dv)"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">DOLBY VISION</text>
+  
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="128" viewBox="0 0 236 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181C27" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="216" height="96" rx="26" fill="url(#bg)" stroke="#1CE783" stroke-opacity="0.72" stroke-width="2.4"/>
+  <rect x="11" y="17" width="214" height="44" rx="24" fill="url(#shine)"/>
+  <g transform="translate(30,43) scale(1.75)"><defs>
+      <linearGradient id="ic_s_cinema-glass_sp-hulu" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#1CE783"/>
+        <stop offset="100%" stop-color="#10B981"/>
+      </linearGradient>
+    </defs>
+        <circle cx="12" cy="12" r="8.8" stroke="url(#ic_s_cinema-glass_sp-hulu)" stroke-width="2.1" fill="none"/>
+        <polygon points="9.8,8 16.6,12 9.8,16" fill="url(#ic_s_cinema-glass_sp-hulu)"/>
+        </g>
+  <text x="86" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="44" font-weight="700" letter-spacing="1.2">HULU</text>
+</svg>

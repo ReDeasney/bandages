@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="234" height="128" viewBox="0 0 234 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A3E635"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_src-hdtv" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#A3E635"/>
+        <stop offset="100%" stop-color="#22C55E"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.5" y="5" width="19" height="12.5" rx="2.5" stroke="url(#ic_s_floating-logo_src-hdtv)" stroke-width="2.1" fill="none"/>
+        <line x1="8" y1="20.5" x2="16" y2="20.5" stroke="url(#ic_s_floating-logo_src-hdtv)" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+  <text x="76" y="82" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">HDTV</text>
+  
+</svg>

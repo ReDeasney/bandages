@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="128" viewBox="0 0 172 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_res-720p" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#64748B"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="url(#ic_s_floating-logo_res-720p)" stroke-width="2.1" fill="none"/>
+        <path d="M6.5 9.5V8H8.5M17.5 14.5V16H15.5" stroke="url(#ic_s_floating-logo_res-720p)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="12" cy="12" r="2.2" fill="url(#ic_s_floating-logo_res-720p)"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">720p</text>
+  <text x="78" y="98" fill="#94A3B8" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">HD</text>
+</svg>

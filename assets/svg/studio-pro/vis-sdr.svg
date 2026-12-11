@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="128" viewBox="0 0 226 128">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="10" y="19" width="206" height="90" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="10" y="19" width="206" height="90" fill="#131722"/>
+    <rect x="10" y="19" width="76" height="90" fill="url(#lbg)"/>
+    <g transform="translate(27,44) scale(1.7)"><defs>
+      <linearGradient id="ic_si_vis-sdr" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#090C12"/>
+        <stop offset="100%" stop-color="#090C12"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.2" y="8" width="2.8" height="8" rx="1.4" fill="#38BDF8"/>
+        <rect x="6.4" y="5" width="2.8" height="14" rx="1.4" fill="#34D399"/>
+        <rect x="10.6" y="3" width="2.8" height="18" rx="1.4" fill="#FBBF24"/>
+        <rect x="14.8" y="5" width="2.8" height="14" rx="1.4" fill="#FB923C"/>
+        <rect x="19.0" y="8" width="2.8" height="8" rx="1.4" fill="#F43F5E"/>
+        </g>
+  </g>
+  <rect x="10" y="19" width="206" height="90" rx="16" fill="none" stroke="#94A3B8" stroke-width="2.4"/>
+  <text x="108" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="42" font-weight="700" letter-spacing="1.2">SDR</text>
+</svg>
