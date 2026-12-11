@@ -1,11 +1,11 @@
 {
   "filters": [
     {
-      "id": "res-8k",
+      "id": "pxl3-res-8k",
       "groupId": "gr",
       "name": "8K Ultra HD",
       "pattern": "(?i)^(?=.*(?:\\b4320[pi]?\\b|\\b8[\\s._-]?k\\b|\\bfuhd\\b|(?:7680|8192)[x×*]4320))(?!.*\\b(?:2160[pi]?|1440[pi]?|1080[pi]?|720[pi]?|4k)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-8k.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-8k.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -14,11 +14,11 @@
       "type": "filter"
     },
     {
-      "id": "res-4k",
+      "id": "pxl3-res-4k",
       "groupId": "gr",
       "name": "4K Ultra HD",
       "pattern": "(?i)^(?=.*(?:\\b2160[pi]?\\b|\\b4[\\s._-]?k\\b|\\buhd\\b|3840[x×*]2160))(?!.*\\b(?:4320[pi]?|8k|1080[pi]?|720[pi]?|480[pi]?)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-4k.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-4k.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -27,11 +27,11 @@
       "type": "filter"
     },
     {
-      "id": "res-2k",
+      "id": "pxl3-res-2k",
       "groupId": "gr",
       "name": "2K QHD",
       "pattern": "(?i)^(?=.*(?:\\b1440[pi]?\\b|\\b2[\\s._-]?k\\b|\\bqhd\\b|2560[x×*]1440))(?!.*\\b(?:4320[pi]?|8k|2160[pi]?|4k|1080[pi]?|720[pi]?)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-2k.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-2k.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -40,11 +40,11 @@
       "type": "filter"
     },
     {
-      "id": "res-1080p",
+      "id": "pxl3-res-1080p",
       "groupId": "gr",
       "name": "1080p Full HD",
       "pattern": "(?i)^(?!.*\\b(?:4320[pi]?|8k|2160[pi]?|4k|1440[pi]?|2k|720[pi]?)\\b).*(?:\\b1080[pi]?\\b|\\bfhd\\b|\\bfull[\\s._-]?hd\\b|1920[x×*]1080)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-1080p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-1080p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -53,11 +53,11 @@
       "type": "filter"
     },
     {
-      "id": "res-720p",
+      "id": "pxl3-res-720p",
       "groupId": "gr",
       "name": "720p HD",
       "pattern": "(?i)^(?!.*\\b(?:4320[pi]?|8k|2160[pi]?|4k|1440[pi]?|2k|1080[pi]?)\\b).*(?:\\b720[pi]?\\b|1280[x×*]720)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-720p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-720p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -66,11 +66,11 @@
       "type": "filter"
     },
     {
-      "id": "res-576p",
+      "id": "pxl3-res-576p",
       "groupId": "gr",
       "name": "576p PAL",
       "pattern": "(?i)^(?!.*\\b(?:2160[pi]?|1080[pi]?|720[pi]?)\\b).*\\b576[pi]?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-576p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-576p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -79,11 +79,11 @@
       "type": "filter"
     },
     {
-      "id": "res-480p",
+      "id": "pxl3-res-480p",
       "groupId": "gr",
       "name": "480p SD",
       "pattern": "(?i)^(?!.*\\b(?:2160[pi]?|1080[pi]?|720[pi]?|576[pi]?)\\b).*(?:\\b480[pi]?\\b|\\bsdtv\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-480p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-480p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -92,11 +92,11 @@
       "type": "filter"
     },
     {
-      "id": "res-360p",
+      "id": "pxl3-res-360p",
       "groupId": "gr",
       "name": "360p LD",
       "pattern": "(?i)^(?!.*\\b(?:2160[pi]?|1080[pi]?|720[pi]?|576[pi]?|480[pi]?)\\b).*\\b(?:360|240)[pi]?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-360p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/res-360p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -105,11 +105,11 @@
       "type": "filter"
     },
     {
-      "id": "src-uhd-remux",
+      "id": "pxl3-src-uhd-remux",
       "groupId": "gs",
       "name": "UHD REMUX",
       "pattern": "(?i)^(?=.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b))(?=.*(?:\\b|(?<=bd|hd))remux\\b)(?!.*\\bdvd[\\s._-]?remux\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-remux.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-remux.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -118,11 +118,11 @@
       "type": "filter"
     },
     {
-      "id": "src-remux",
+      "id": "pxl3-src-remux",
       "groupId": "gs",
       "name": "REMUX",
       "pattern": "(?i)^(?!.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b|\\bdvd[\\s._-]?remux\\b)).*(?:\\b|(?<=bd|hd))remux\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-remux.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-remux.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -131,11 +131,11 @@
       "type": "filter"
     },
     {
-      "id": "src-dvd-remux",
+      "id": "pxl3-src-dvd-remux",
       "groupId": "gs",
       "name": "DVD REMUX",
       "pattern": "(?i)\\bdvd[\\s._-]?remux\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-dvd-remux.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-dvd-remux.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -144,11 +144,11 @@
       "type": "filter"
     },
     {
-      "id": "src-uhd-bdmv",
+      "id": "pxl3-src-uhd-bdmv",
       "groupId": "gs",
       "name": "UHD BDMV 原盘",
       "pattern": "(?i)^(?=.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b))(?=.*(?:\\bbdmv\\b|\\bcomplete[\\s._-]?uhd\\b|\\buhd[\\s._-]?iso\\b|原盘))(?!.*remux\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-bdmv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-bdmv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -157,11 +157,11 @@
       "type": "filter"
     },
     {
-      "id": "src-bdmv",
+      "id": "pxl3-src-bdmv",
       "groupId": "gs",
       "name": "BDMV 原盘",
       "pattern": "(?i)^(?!.*(?:\\buhd\\b|\\b2160[pi]?\\b|\\b4k\\b|remux\\b)).*(?:\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\bcomplete[\\s._-]?bluray\\b|蓝光原盘|原盘)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-bdmv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-bdmv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -170,11 +170,11 @@
       "type": "filter"
     },
     {
-      "id": "src-uhd-bluray",
+      "id": "pxl3-src-uhd-bluray",
       "groupId": "gs",
       "name": "Ultra HD Blu-ray",
       "pattern": "(?i)^(?!.*(?:remux\\b|\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\buhd[\\s._-]?iso\\b|原盘))(?=(?:.*\\b(?:uhd|ultra[\\s._-]?hd)[\\s._-]*(?:blu[\\s._-]?ray|bluray|bd)\\b|(?=.*(?:\\b2160[pi]?\\b|\\b4k\\b))(?=.*\\b(?:blu[\\s._-]?ray|bluray)\\b)))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-bluray.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhd-bluray.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -183,11 +183,11 @@
       "type": "filter"
     },
     {
-      "id": "src-bluray",
+      "id": "pxl3-src-bluray",
       "groupId": "gs",
       "name": "Blu-ray",
       "pattern": "(?i)^(?!.*(?:\\buhd\\b|\\bultra[\\s._-]?hd\\b|\\b2160[pi]?\\b|\\b4k\\b))(?!.*(?:remux\\b|\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\buhd[\\s._-]?iso\\b|原盘)).*\\b(?:blu[\\s._-]?ray|bluray|bd[\\s._-]?rip|bdrip|brrip)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-bluray.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-bluray.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -196,11 +196,11 @@
       "type": "filter"
     },
     {
-      "id": "src-web-dl",
+      "id": "pxl3-src-web-dl",
       "groupId": "gs",
       "name": "WEB-DL",
       "pattern": "(?i)^(?!.*(?:remux\\b|\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\buhd[\\s._-]?iso\\b|原盘))(?!.*\\b(?:blu[\\s._-]?ray|bluray)\\b).*\\b(?:web[\\s._-]?dl|webdl)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-web-dl.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-web-dl.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -209,11 +209,11 @@
       "type": "filter"
     },
     {
-      "id": "src-webrip",
+      "id": "pxl3-src-webrip",
       "groupId": "gs",
       "name": "WEBRip",
       "pattern": "(?i)^(?!.*(?:remux\\b|\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\buhd[\\s._-]?iso\\b|原盘))(?!.*\\b(?:web[\\s._-]?dl|webdl|blu[\\s._-]?ray|bluray)\\b).*\\b(?:web[\\s._-]?rip|webrip)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-webrip.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-webrip.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -222,11 +222,11 @@
       "type": "filter"
     },
     {
-      "id": "src-web",
+      "id": "pxl3-src-web",
       "groupId": "gs",
       "name": "WEB Stream",
       "pattern": "(?i)^(?!.*(?:remux\\b|\\bbdmv\\b|\\bbd[\\s._-]?iso\\b|\\buhd[\\s._-]?iso\\b|原盘))(?!.*\\b(?:web[\\s._-]?dl|webdl|web[\\s._-]?rip|webrip|blu[\\s._-]?ray|bluray|hdtv|uhdtv)\\b).*\\bweb\\b(?![\\s._-]?(?:dl|rip|m))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-web.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-web.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -235,11 +235,11 @@
       "type": "filter"
     },
     {
-      "id": "src-uhdtv",
+      "id": "pxl3-src-uhdtv",
       "groupId": "gs",
       "name": "UHDTV 4K Broadcast",
       "pattern": "(?i)(?:\\buhd[\\s._-]?tv\\b|\\buhdtv\\b|\\bbs4k\\b|4k电视)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhdtv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-uhdtv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -248,11 +248,11 @@
       "type": "filter"
     },
     {
-      "id": "src-hdtv",
+      "id": "pxl3-src-hdtv",
       "groupId": "gs",
       "name": "HDTV",
       "pattern": "(?i)^(?!.*\\b(?:uhd[\\s._-]?tv|uhdtv|bs4k)\\b).*\\b(?:hd[\\s._-]?tv|hdtv|pdtv|dsr|satrip)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hdtv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hdtv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -261,11 +261,11 @@
       "type": "filter"
     },
     {
-      "id": "src-hdrip",
+      "id": "pxl3-src-hdrip",
       "groupId": "gs",
       "name": "HDRip",
       "pattern": "(?i)^(?!.*\\b(?:hc[\\s._-]?hdrip)\\b).*\\b(?:hd[\\s._-]?rip|hdrip)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hdrip.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hdrip.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -274,11 +274,11 @@
       "type": "filter"
     },
     {
-      "id": "src-dvd",
+      "id": "pxl3-src-dvd",
       "groupId": "gs",
       "name": "DVD",
       "pattern": "(?i)^(?!.*\\bdvd[\\s._-]?(?:remux|scr)\\b).*\\b(?:dvd[\\s._-]?rip|dvdrip|dvdr|dvd[59]|ntsc[\\s._-]?dvd)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-dvd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-dvd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -287,11 +287,11 @@
       "type": "filter"
     },
     {
-      "id": "src-laserdisc",
+      "id": "pxl3-src-laserdisc",
       "groupId": "gs",
       "name": "LaserDisc",
       "pattern": "(?i)\\b(?:laser[\\s._-]?disc|ld[\\s._-]?rip)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-laserdisc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-laserdisc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -300,11 +300,11 @@
       "type": "filter"
     },
     {
-      "id": "src-vhs",
+      "id": "pxl3-src-vhs",
       "groupId": "gs",
       "name": "VHS Tape",
       "pattern": "(?i)\\b(?:vhs[\\s._-]?rip|vhs)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-vhs.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-vhs.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -313,11 +313,11 @@
       "type": "filter"
     },
     {
-      "id": "src-hc",
+      "id": "pxl3-src-hc",
       "groupId": "gs",
       "name": "Hardcoded Sub",
       "pattern": "(?i)(?:\\bhc[\\s._-]?hdrip\\b|\\bhard[\\s._-]?sub(?:bed)?\\b|\\bhc[\\s._-]?rip\\b|硬字幕)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-hc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -326,11 +326,11 @@
       "type": "filter"
     },
     {
-      "id": "src-scr",
+      "id": "pxl3-src-scr",
       "groupId": "gs",
       "name": "Screener",
       "pattern": "(?i)\\b(?:dvd[\\s._-]?scr|bd[\\s._-]?scr|screener|web[\\s._-]?scr)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-scr.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-scr.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -339,11 +339,11 @@
       "type": "filter"
     },
     {
-      "id": "src-tc",
+      "id": "pxl3-src-tc",
       "groupId": "gs",
       "name": "Telecine",
       "pattern": "(?i)\\b(?:hd[\\s._-]?tc|telecine)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-tc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-tc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -352,11 +352,11 @@
       "type": "filter"
     },
     {
-      "id": "src-ts",
+      "id": "pxl3-src-ts",
       "groupId": "gs",
       "name": "Telesync",
       "pattern": "(?i)\\b(?:hd[\\s._-]?ts|telesync)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-ts.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-ts.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -365,11 +365,11 @@
       "type": "filter"
     },
     {
-      "id": "src-cam",
+      "id": "pxl3-src-cam",
       "groupId": "gs",
       "name": "CAM / HDCAM",
       "pattern": "(?i)\\b(?:hd[\\s._-]?cam|cam[\\s._-]?rip|cam)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-cam.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/src-cam.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -378,11 +378,11 @@
       "type": "filter"
     },
     {
-      "id": "disc-bd100",
+      "id": "pxl3-disc-bd100",
       "groupId": "gdisc",
       "name": "BD-100 Triple Layer",
       "pattern": "(?i)\\bbd[\\s._-]?100\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd100.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd100.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -391,11 +391,11 @@
       "type": "filter"
     },
     {
-      "id": "disc-bd66",
+      "id": "pxl3-disc-bd66",
       "groupId": "gdisc",
       "name": "BD-66 Dual Layer UHD",
       "pattern": "(?i)\\bbd[\\s._-]?66\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd66.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd66.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -404,11 +404,11 @@
       "type": "filter"
     },
     {
-      "id": "disc-bd50",
+      "id": "pxl3-disc-bd50",
       "groupId": "gdisc",
       "name": "BD-50 Dual Layer",
       "pattern": "(?i)\\bbd[\\s._-]?50\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd50.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd50.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -417,11 +417,11 @@
       "type": "filter"
     },
     {
-      "id": "disc-bd25",
+      "id": "pxl3-disc-bd25",
       "groupId": "gdisc",
       "name": "BD-25 Single Layer",
       "pattern": "(?i)\\bbd[\\s._-]?25\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd25.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/disc-bd25.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -430,11 +430,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-dv-hdr10p",
+      "id": "pxl3-vis-dv-hdr10p",
       "groupId": "gv",
       "name": "Dolby Vision + HDR10+",
       "pattern": "(?i)^(?=.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?!d|[\\s._-]?rip)|杜比视界))(?=.*(?:hdr[\\s._-]?10[\\s._-]*(?:\\+|plus)))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv-hdr10p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv-hdr10p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -443,11 +443,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-dv-hdr10",
+      "id": "pxl3-vis-dv-hdr10",
       "groupId": "gv",
       "name": "Dolby Vision + HDR10",
       "pattern": "(?i)^(?=.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?!d|[\\s._-]?rip)|杜比视界))(?=.*\\bhdr(?:10)?\\b)(?!.*hdr[\\s._-]?10[\\s._-]*(?:\\+|plus))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv-hdr10.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv-hdr10.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -456,11 +456,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-dv",
+      "id": "pxl3-vis-dv",
       "groupId": "gv",
       "name": "Dolby Vision",
       "pattern": "(?i)^(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b)).*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-dv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -469,11 +469,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hdr10p-adapt",
+      "id": "pxl3-vis-hdr10p-adapt",
       "groupId": "gv",
       "name": "HDR10+ Adaptive",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界)).*hdr[\\s._-]?10[\\s._-]*(?:\\+|plus)[\\s._-]*adaptive\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10p-adapt.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10p-adapt.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -482,11 +482,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hdr10p",
+      "id": "pxl3-vis-hdr10p",
       "groupId": "gv",
       "name": "HDR10+",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*hdr[\\s._-]?10[\\s._-]*(?:\\+|plus)[\\s._-]*adaptive).*(?:\\bhdr[\\s._-]?10[\\s._-]*(?:\\+|plus)\\b|hdr10\\+)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10p.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10p.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -495,11 +495,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hdr-vivid",
+      "id": "pxl3-vis-hdr-vivid",
       "groupId": "gv",
       "name": "HDR Vivid 菁彩HDR",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界)).*(?:\\bhdr[\\s._-]?vivid\\b|\\bcuva[\\s._-]?hdr\\b|菁彩[\\s._-]?hdr|菁彩视界)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr-vivid.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr-vivid.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -508,11 +508,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hdr10",
+      "id": "pxl3-vis-hdr10",
       "groupId": "gv",
       "name": "HDR10",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:hdr[\\s._-]?10[\\s._-]*(?:\\+|plus)|\\bhdr[\\s._-]?vivid\\b|菁彩)).*\\bhdr[\\s._-]?10\\b(?![\\s._-]*(?:\\+|plus))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr10.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -521,11 +521,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hlg",
+      "id": "pxl3-vis-hlg",
       "groupId": "gv",
       "name": "HLG HDR",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b)).*\\bhlg\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hlg.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hlg.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -534,11 +534,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-hdr",
+      "id": "pxl3-vis-hdr",
       "groupId": "gv",
       "name": "HDR",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b)).*\\b(?:hdr|pq10)\\b(?!ip)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-hdr.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -547,11 +547,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-ai",
+      "id": "pxl3-vis-ai",
       "groupId": "gv",
       "name": "AI 4K Upscale",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b)).*(?:\\bai[\\s._-]*(?:upscale|enhanced|4k|remaster)\\b|ai修复|ai超分)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-ai.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-ai.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -560,11 +560,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-3d-hsbs",
+      "id": "pxl3-vis-3d-hsbs",
       "groupId": "gv",
       "name": "3D Half-SBS",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b)).*\\b(?:h[\\s._-]?sbs|half[\\s._-]?sbs|sbs[\\s._-]?3d|3d[\\s._-]?sbs)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d-hsbs.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d-hsbs.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -573,11 +573,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-3d-hou",
+      "id": "pxl3-vis-3d-hou",
       "groupId": "gv",
       "name": "3D Half-OU",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b)).*\\b(?:h[\\s._-]?ou|half[\\s._-]?ou|h[\\s._-]?tab|3d[\\s._-]?ou)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d-hou.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d-hou.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -586,11 +586,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-3d",
+      "id": "pxl3-vis-3d",
       "groupId": "gv",
       "name": "3D MVC Stereo",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b))(?!.*\\b(?:h[\\s._-]?sbs|half[\\s._-]?sbs|sbs|h[\\s._-]?ou|half[\\s._-]?ou|h[\\s._-]?tab)\\b).*\\b(?:3d|mvc[\\s._-]?3d|bluray[\\s._-]?3d)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-3d.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -599,11 +599,11 @@
       "type": "filter"
     },
     {
-      "id": "vis-sdr",
+      "id": "pxl3-vis-sdr",
       "groupId": "gv",
       "name": "SDR",
       "pattern": "(?i)^(?!.*(?:\\bdolby[\\s._-]?vision\\b|\\bdovi\\b|\\bdbv\\b|\\bdv\\b(?![\\s._-]*(?:rip|d))|杜比视界))(?!.*(?:\\bhdr[\\s._-]?10|\\bhdr[\\s._-]?vivid\\b|菁彩|\\bhlg\\b|\\bhdr\\b(?!ip)|\\bpq10\\b)).*\\bsdr\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-sdr.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vis-sdr.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -612,11 +612,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p7-fel",
+      "id": "pxl3-dv-p7-fel",
       "groupId": "gdv",
       "name": "Dolby Vision P7 FEL",
       "pattern": "(?i)(?:(?:p|profile)[\\s._-]?0?7[\\s._-]*fel|\\bfel[\\s._-]*(?:p|profile)?0?7\\b|\\bdv[\\s._-]*fel\\b|\\bfel\\b(?=.*(?:dv|dovi|dolby|p7|profile[\\s._-]?7)))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7-fel.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7-fel.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -625,11 +625,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p7-mel",
+      "id": "pxl3-dv-p7-mel",
       "groupId": "gdv",
       "name": "Dolby Vision P7 MEL",
       "pattern": "(?i)^(?!.*\\bfel\\b).*(?:(?:p|profile)[\\s._-]?0?7[\\s._-]*mel|\\bmel[\\s._-]*(?:p|profile)?0?7\\b|\\bdv[\\s._-]*mel\\b|\\bmel\\b(?=.*(?:dv|dovi|dolby|p7|profile[\\s._-]?7)))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7-mel.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7-mel.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -638,11 +638,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p7",
+      "id": "pxl3-dv-p7",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 7",
       "pattern": "(?i)^(?!.*\\b(?:fel|mel)\\b).*(?:dvhe\\.07|dvh1\\.07|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?7|p[\\s._-]?0?7)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p7.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -651,11 +651,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p81",
+      "id": "pxl3-dv-p81",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 8.1",
       "pattern": "(?i)(?:dvhe\\.08\\.01|dvh1\\.08\\.01|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?8\\.1|p[\\s._-]?0?8\\.1)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p81.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p81.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -664,11 +664,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p84",
+      "id": "pxl3-dv-p84",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 8.4",
       "pattern": "(?i)(?:dvhe\\.08\\.04|dvh1\\.08\\.04|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?8\\.4|p[\\s._-]?0?8\\.4)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p84.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p84.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -677,11 +677,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p8",
+      "id": "pxl3-dv-p8",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 8",
       "pattern": "(?i)^(?!.*(?:0?8\\.[14]|08\\.0[14])).*(?:dvhe\\.08|dvh1\\.08|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?8|p[\\s._-]?0?8)\\b(?![.\\d]))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p8.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p8.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -690,11 +690,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p5",
+      "id": "pxl3-dv-p5",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 5",
       "pattern": "(?i)(?:dvhe\\.05|dvh1\\.05|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?5|p[\\s._-]?0?5)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p5.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p5.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -703,11 +703,11 @@
       "type": "filter"
     },
     {
-      "id": "dv-p4",
+      "id": "pxl3-dv-p4",
       "groupId": "gdv",
       "name": "Dolby Vision Profile 4",
       "pattern": "(?i)(?:dvhe\\.04|dvh1\\.04|\\b(?:dv|dovi|dbv)?[\\s._-]*(?:profile[\\s:_ -]*0?4|p[\\s._-]?0?4)\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p4.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/dv-p4.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -716,11 +716,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-vvc",
+      "id": "pxl3-vc-vvc",
       "groupId": "gvc",
       "name": "VVC / H.266",
       "pattern": "(?i)(?:\\bvvc\\b|\\b[hx][\\s._-]?266\\b|\\bvvc1\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vvc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vvc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -729,11 +729,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-av1",
+      "id": "pxl3-vc-av1",
       "groupId": "gvc",
       "name": "AV1",
       "pattern": "(?i)\\b(?:av1|av01)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-av1.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-av1.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -742,11 +742,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-hevc",
+      "id": "pxl3-vc-hevc",
       "groupId": "gvc",
       "name": "HEVC / H.265",
       "pattern": "(?i)(?:\\bhevc\\b|\\b[hx][\\s._-]?265\\b|\\bhvc1\\b|\\bhev1\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-hevc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-hevc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -755,11 +755,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-avc",
+      "id": "pxl3-vc-avc",
       "groupId": "gvc",
       "name": "AVC / H.264",
       "pattern": "(?i)(?:\\bavc\\b|\\b[hx][\\s._-]?264\\b|\\bavc1\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-avc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-avc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -768,11 +768,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-vp9",
+      "id": "pxl3-vc-vp9",
       "groupId": "gvc",
       "name": "VP9",
       "pattern": "(?i)\\b(?:vp9|vp09)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vp9.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vp9.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -781,11 +781,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-vp8",
+      "id": "pxl3-vc-vp8",
       "groupId": "gvc",
       "name": "VP8",
       "pattern": "(?i)\\b(?:vp8|vp08)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vp8.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vp8.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -794,11 +794,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-prores",
+      "id": "pxl3-vc-prores",
       "groupId": "gvc",
       "name": "Apple ProRes",
       "pattern": "(?i)\\bprores\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-prores.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-prores.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -807,11 +807,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-vc1",
+      "id": "pxl3-vc-vc1",
       "groupId": "gvc",
       "name": "VC-1",
       "pattern": "(?i)\\bvc[\\s._-]?1\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vc1.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-vc1.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -820,11 +820,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-mpeg4",
+      "id": "pxl3-vc-mpeg4",
       "groupId": "gvc",
       "name": "MPEG-4",
       "pattern": "(?i)\\b(?:mpeg[\\s._-]?4|mp4v)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-mpeg4.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-mpeg4.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -833,11 +833,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-mpeg2",
+      "id": "pxl3-vc-mpeg2",
       "groupId": "gvc",
       "name": "MPEG-2",
       "pattern": "(?i)\\b(?:mpeg[\\s._-]?2|mpeg2|h\\.?262)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-mpeg2.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-mpeg2.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -846,11 +846,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-xvid",
+      "id": "pxl3-vc-xvid",
       "groupId": "gvc",
       "name": "XviD / DivX",
       "pattern": "(?i)\\b(?:xvid|divx)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-xvid.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-xvid.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -859,11 +859,11 @@
       "type": "filter"
     },
     {
-      "id": "vc-wmv",
+      "id": "pxl3-vc-wmv",
       "groupId": "gvc",
       "name": "WMV",
       "pattern": "(?i)\\bwmv[1-9]?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-wmv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/vc-wmv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -872,11 +872,11 @@
       "type": "filter"
     },
     {
-      "id": "bd-12bit",
+      "id": "pxl3-bd-12bit",
       "groupId": "gbd",
       "name": "12-Bit Color",
       "pattern": "(?i)(?:\\b12[\\s._-]?bit\\b|\\bhi12p\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-12bit.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-12bit.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -885,11 +885,11 @@
       "type": "filter"
     },
     {
-      "id": "bd-10bit",
+      "id": "pxl3-bd-10bit",
       "groupId": "gbd",
       "name": "10-Bit Color",
       "pattern": "(?i)^(?!.*(?:\\b12[\\s._-]?bit\\b|\\bhi12p\\b)).*(?:\\b10[\\s._-]?bit\\b|\\bhi10p\\b|\\bmain10\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-10bit.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-10bit.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -898,11 +898,11 @@
       "type": "filter"
     },
     {
-      "id": "bd-8bit",
+      "id": "pxl3-bd-8bit",
       "groupId": "gbd",
       "name": "8-Bit Color",
       "pattern": "(?i)^(?!.*(?:\\b12[\\s._-]?bit\\b|\\b10[\\s._-]?bit\\b|\\bhi10p\\b)).*\\b8[\\s._-]?bit\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-8bit.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/bd-8bit.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -911,11 +911,11 @@
       "type": "filter"
     },
     {
-      "id": "cs-bt2020",
+      "id": "pxl3-cs-bt2020",
       "groupId": "gcs",
       "name": "BT.2020 Wide Gamut",
       "pattern": "(?i)\\b(?:bt[\\s._-]?2020|rec[\\s._-]?2020)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-bt2020.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-bt2020.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -924,11 +924,11 @@
       "type": "filter"
     },
     {
-      "id": "cs-dcip3",
+      "id": "pxl3-cs-dcip3",
       "groupId": "gcs",
       "name": "DCI-P3 Cinema Gamut",
       "pattern": "(?i)\\b(?:dci[\\s._-]?p3|display[\\s._-]?p3)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-dcip3.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-dcip3.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -937,11 +937,11 @@
       "type": "filter"
     },
     {
-      "id": "cs-bt709",
+      "id": "pxl3-cs-bt709",
       "groupId": "gcs",
       "name": "BT.709 Broadcast",
       "pattern": "(?i)\\b(?:bt[\\s._-]?709|rec[\\s._-]?709)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-bt709.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-bt709.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -950,11 +950,11 @@
       "type": "filter"
     },
     {
-      "id": "cs-444",
+      "id": "pxl3-cs-444",
       "groupId": "gcs",
       "name": "4:4:4 Full Chroma",
       "pattern": "(?i)\\b(?:4:4:4|yuv444p?\\d*)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-444.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-444.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -963,11 +963,11 @@
       "type": "filter"
     },
     {
-      "id": "cs-422",
+      "id": "pxl3-cs-422",
       "groupId": "gcs",
       "name": "4:2:2 Studio Chroma",
       "pattern": "(?i)\\b(?:4:2:2|yuv422p?\\d*)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-422.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/cs-422.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -976,11 +976,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-atmos-thd",
+      "id": "pxl3-aud-atmos-thd",
       "groupId": "ga",
       "name": "Dolby Atmos · TrueHD",
       "pattern": "(?i)^(?=.*\\batmos\\b)(?=.*\\btrue[\\s._-]?hd\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos-thd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos-thd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -989,11 +989,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-atmos-ddp",
+      "id": "pxl3-aud-atmos-ddp",
       "groupId": "ga",
       "name": "Dolby Atmos · DD+",
       "pattern": "(?i)^(?!.*\\btrue[\\s._-]?hd\\b)(?=.*\\batmos\\b)(?=.*(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos-ddp.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos-ddp.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1002,11 +1002,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-atmos",
+      "id": "pxl3-aud-atmos",
       "groupId": "ga",
       "name": "Dolby Atmos",
       "pattern": "(?i)^(?!.*\\btrue[\\s._-]?hd\\b)(?!.*(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b)).*(?:\\bdolby[\\s._-]?atmos\\b|\\batmos\\b|杜比全景声)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-atmos.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1015,11 +1015,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-auro3d",
+      "id": "pxl3-aud-auro3d",
       "groupId": "ga",
       "name": "Auro-3D",
       "pattern": "(?i)\\bauro[\\s._-]?3d\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-auro3d.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-auro3d.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1028,11 +1028,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dtsx-ma",
+      "id": "pxl3-aud-dtsx-ma",
       "groupId": "ga",
       "name": "DTS:X · Master Audio",
       "pattern": "(?i)^(?=.*\\bdts[\\s.:_-]?x\\b)(?=.*(?:\\bdts[\\s._-]?hd[\\s._-]*(?:ma|master[\\s._-]?audio)\\b|\\bma\\b|\\bmaster[\\s._-]?audio\\b))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtsx-ma.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtsx-ma.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1041,11 +1041,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dtsx",
+      "id": "pxl3-aud-dtsx",
       "groupId": "ga",
       "name": "DTS:X",
       "pattern": "(?i)^(?!.*(?:\\bdts[\\s._-]?hd[\\s._-]*(?:ma|master[\\s._-]?audio)\\b|\\bmaster[\\s._-]?audio\\b)).*\\bdts[\\s.:_-]?x\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtsx.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtsx.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1054,11 +1054,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-truehd",
+      "id": "pxl3-aud-truehd",
       "groupId": "ga",
       "name": "Dolby TrueHD",
       "pattern": "(?i)^(?!.*\\batmos\\b).*\\btrue[\\s._-]?hd\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-truehd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-truehd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1067,11 +1067,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dtshd-ma",
+      "id": "pxl3-aud-dtshd-ma",
       "groupId": "ga",
       "name": "DTS-HD Master Audio",
       "pattern": "(?i)^(?!.*\\bdts[\\s.:_-]?x\\b).*(?:\\bdts[\\s._-]?hd[\\s._-]*(?:ma|master[\\s._-]?audio)\\b|\\bdts[\\s._-]?ma\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd-ma.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd-ma.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1080,11 +1080,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dtshd-hra",
+      "id": "pxl3-aud-dtshd-hra",
       "groupId": "ga",
       "name": "DTS-HD HRA",
       "pattern": "(?i)^(?!.*\\bdts[\\s.:_-]?x\\b)(?!.*\\bdts[\\s._-]?(?:hd[\\s._-]*)?(?:ma|master[\\s._-]?audio)\\b).*\\bdts[\\s._-]?hd[\\s._-]*(?:hra|hr|high[\\s._-]?res)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd-hra.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd-hra.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1093,11 +1093,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dtshd",
+      "id": "pxl3-aud-dtshd",
       "groupId": "ga",
       "name": "DTS-HD",
       "pattern": "(?i)^(?!.*\\bdts[\\s.:_-]?x\\b)(?!.*\\bdts[\\s._-]?hd[\\s._-]*(?:ma|master[\\s._-]?audio|hra|hr|high[\\s._-]?res)\\b).*\\bdts[\\s._-]?hd\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dtshd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1106,11 +1106,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dts-9624",
+      "id": "pxl3-aud-dts-9624",
       "groupId": "ga",
       "name": "DTS 96/24",
       "pattern": "(?i)\\bdts[\\s._-]?96[\\s/_-]?24\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-9624.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-9624.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1119,11 +1119,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dts-neo",
+      "id": "pxl3-aud-dts-neo",
       "groupId": "ga",
       "name": "DTS Neo:X",
       "pattern": "(?i)\\bdts[\\s._-]?neo(?:[\\s.:_-]?[x6])?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-neo.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-neo.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1132,11 +1132,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dts-es",
+      "id": "pxl3-aud-dts-es",
       "groupId": "ga",
       "name": "DTS-ES",
       "pattern": "(?i)^(?!.*\\bdts[\\s.:_-]?(?:x|hd)\\b).*\\bdts[\\s._-]?es\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-es.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts-es.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1145,11 +1145,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dts",
+      "id": "pxl3-aud-dts",
       "groupId": "ga",
       "name": "DTS",
       "pattern": "(?i)^(?!.*\\bdts[\\s.:_-]?x\\b)(?!.*\\bdts[\\s._-]?(?:hd|ma|es|96|neo)\\b).*\\bdts\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dts.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1158,11 +1158,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-ac4",
+      "id": "pxl3-aud-ac4",
       "groupId": "ga",
       "name": "Dolby AC-4",
       "pattern": "(?i)^(?!.*\\batmos\\b)(?!.*\\btrue[\\s._-]?hd\\b).*\\b(?:dolby[\\s._-]?)?ac[\\s._-]?4\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ac4.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ac4.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1171,11 +1171,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-ddp",
+      "id": "pxl3-aud-ddp",
       "groupId": "ga",
       "name": "Dolby Digital Plus",
       "pattern": "(?i)^(?!.*\\batmos\\b)(?!.*\\btrue[\\s._-]?hd\\b).*(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ddp.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ddp.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1184,11 +1184,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dd-ex",
+      "id": "pxl3-aud-dd-ex",
       "groupId": "ga",
       "name": "Dolby Digital EX",
       "pattern": "(?i)^(?!.*\\batmos\\b)(?!.*\\btrue[\\s._-]?hd\\b).*\\b(?:dd[\\s._-]?ex|dolby[\\s._-]?digital[\\s._-]?ex)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dd-ex.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dd-ex.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1197,11 +1197,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dd",
+      "id": "pxl3-aud-dd",
       "groupId": "ga",
       "name": "Dolby Digital",
       "pattern": "(?i)^(?!.*\\batmos\\b)(?!.*\\btrue[\\s._-]?hd\\b)(?!.*(?:\\bdd\\+|(?:\\bddp|\\be[\\s._-]?ac[\\s._-]?3|\\beac3|\\bec3|\\bdolby[\\s._-]?digital[\\s._-]?(?:plus|\\+))(?:[\\s._-]*(?:7\\.1|5\\.1|2\\.0|1\\.0))?\\b))(?!.*\\b(?:dd[\\s._-]?ex|dolby[\\s._-]?digital[\\s._-]?ex)\\b).*(?:\\bdolby[\\s._-]?digital\\b(?![\\s._-]*(?:plus|\\+|ex))|\\bac[\\s._-]?3(?:[\\s._-]*(?:5\\.1|2\\.0|1\\.0))?\\b|\\bdd(?:[\\s._-]*(?:5\\.1|2\\.0|1\\.0))?\\b(?!\\+))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1210,11 +1210,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-vivid",
+      "id": "pxl3-aud-vivid",
       "groupId": "ga",
       "name": "Audio Vivid 菁彩声",
       "pattern": "(?i)(?:\\baudio[\\s._-]?vivid\\b|菁彩声)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-vivid.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-vivid.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1223,11 +1223,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-dsd",
+      "id": "pxl3-aud-dsd",
       "groupId": "ga",
       "name": "DSD / SACD",
       "pattern": "(?i)\\b(?:dsd(?:64|128|256|512)?|sacd)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dsd.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-dsd.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1236,11 +1236,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-lpcm",
+      "id": "pxl3-aud-lpcm",
       "groupId": "ga",
       "name": "LPCM",
       "pattern": "(?i)\\b(?:l?pcm)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-lpcm.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-lpcm.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1249,11 +1249,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-flac",
+      "id": "pxl3-aud-flac",
       "groupId": "ga",
       "name": "FLAC",
       "pattern": "(?i)\\bflac\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-flac.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-flac.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1262,11 +1262,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-alac",
+      "id": "pxl3-aud-alac",
       "groupId": "ga",
       "name": "Apple Lossless ALAC",
       "pattern": "(?i)\\b(?:alac|apple[\\s._-]?lossless)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-alac.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-alac.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1275,11 +1275,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-ape",
+      "id": "pxl3-aud-ape",
       "groupId": "ga",
       "name": "APE Lossless",
       "pattern": "(?i)\\b(?:ape[\\s._-]?audio|monkey'?s?[\\s._-]?audio)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ape.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ape.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1288,11 +1288,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-wav",
+      "id": "pxl3-aud-wav",
       "groupId": "ga",
       "name": "WAV Audio",
       "pattern": "(?i)\\bwav\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-wav.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-wav.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1301,11 +1301,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-opus",
+      "id": "pxl3-aud-opus",
       "groupId": "ga",
       "name": "OPUS",
       "pattern": "(?i)\\bopus\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-opus.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-opus.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1314,11 +1314,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-heaac",
+      "id": "pxl3-aud-heaac",
       "groupId": "ga",
       "name": "HE-AAC",
       "pattern": "(?i)\\bhe[\\s._-]?aac(?:[\\s._-]?v?[12])?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-heaac.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-heaac.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1327,11 +1327,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-aac",
+      "id": "pxl3-aud-aac",
       "groupId": "ga",
       "name": "AAC",
       "pattern": "(?i)^(?!.*\\bhe[\\s._-]?aac\\b).*\\baac(?:[\\s._-]?2\\.0|[\\s._-]?5\\.1)?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-aac.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-aac.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1340,11 +1340,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-ogg",
+      "id": "pxl3-aud-ogg",
       "groupId": "ga",
       "name": "OGG Vorbis",
       "pattern": "(?i)\\b(?:vorbis|ogg)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ogg.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-ogg.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1353,11 +1353,11 @@
       "type": "filter"
     },
     {
-      "id": "aud-mp3",
+      "id": "pxl3-aud-mp3",
       "groupId": "ga",
       "name": "MP3",
       "pattern": "(?i)\\bmp3\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-mp3.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/aud-mp3.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1366,11 +1366,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-916",
+      "id": "pxl3-ch-916",
       "groupId": "gc",
       "name": "9.1.6 Spatial",
       "pattern": "(?i)\\b9\\.1\\.6\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-916.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-916.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1379,11 +1379,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-914",
+      "id": "pxl3-ch-914",
       "groupId": "gc",
       "name": "9.1.4 Spatial",
       "pattern": "(?i)\\b9\\.1\\.4\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-914.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-914.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1392,11 +1392,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-714",
+      "id": "pxl3-ch-714",
       "groupId": "gc",
       "name": "7.1.4 Spatial",
       "pattern": "(?i)\\b7\\.1\\.4\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-714.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-714.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1405,11 +1405,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-712",
+      "id": "pxl3-ch-712",
       "groupId": "gc",
       "name": "7.1.2 Spatial",
       "pattern": "(?i)\\b7\\.1\\.2\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-712.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-712.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1418,11 +1418,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-71",
+      "id": "pxl3-ch-71",
       "groupId": "gc",
       "name": "7.1 Surround",
       "pattern": "(?i)(?:\\b7\\.1\\b(?!\\.[24])|\\b8ch\\b|(?<=[a-z+])7\\.1\\b(?!\\.[24]))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-71.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-71.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1431,11 +1431,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-61",
+      "id": "pxl3-ch-61",
       "groupId": "gc",
       "name": "6.1 Surround",
       "pattern": "(?i)(?:\\b6\\.1\\b|\\b7ch\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-61.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-61.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1444,11 +1444,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-514",
+      "id": "pxl3-ch-514",
       "groupId": "gc",
       "name": "5.1.4 Spatial",
       "pattern": "(?i)\\b5\\.1\\.4\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-514.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-514.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1457,11 +1457,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-512",
+      "id": "pxl3-ch-512",
       "groupId": "gc",
       "name": "5.1.2 Spatial",
       "pattern": "(?i)\\b5\\.1\\.2\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-512.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-512.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1470,11 +1470,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-51",
+      "id": "pxl3-ch-51",
       "groupId": "gc",
       "name": "5.1 Surround",
       "pattern": "(?i)(?:\\b5\\.1\\b(?!\\.[24])|\\b6ch\\b|(?<=[a-z+])5\\.1\\b(?!\\.[24]))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-51.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-51.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1483,11 +1483,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-40",
+      "id": "pxl3-ch-40",
       "groupId": "gc",
       "name": "4.0 Quad",
       "pattern": "(?i)(?:\\b4\\.0\\b|\\b4ch\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-40.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-40.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1496,11 +1496,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-31",
+      "id": "pxl3-ch-31",
       "groupId": "gc",
       "name": "3.1 Channel",
       "pattern": "(?i)\\b3\\.1\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-31.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-31.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1509,11 +1509,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-21",
+      "id": "pxl3-ch-21",
       "groupId": "gc",
       "name": "2.1 Stereo Sub",
       "pattern": "(?i)\\b2\\.1\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-21.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-21.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1522,11 +1522,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-20",
+      "id": "pxl3-ch-20",
       "groupId": "gc",
       "name": "2.0 Stereo",
       "pattern": "(?i)(?:\\b2\\.0\\b|\\bstereo\\b|\\b2ch\\b|(?<=[a-z+])2\\.0\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-20.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-20.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1535,11 +1535,11 @@
       "type": "filter"
     },
     {
-      "id": "ch-10",
+      "id": "pxl3-ch-10",
       "groupId": "gc",
       "name": "1.0 Mono",
       "pattern": "(?i)(?:\\b1\\.0\\b|\\bmono\\b|\\b1ch\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-10.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ch-10.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1548,11 +1548,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-144",
+      "id": "pxl3-fps-144",
       "groupId": "gfps",
       "name": "144 FPS",
       "pattern": "(?i)\\b144[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-144.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-144.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1561,11 +1561,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-120",
+      "id": "pxl3-fps-120",
       "groupId": "gfps",
       "name": "120 FPS",
       "pattern": "(?i)\\b120[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-120.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-120.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1574,11 +1574,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-90",
+      "id": "pxl3-fps-90",
       "groupId": "gfps",
       "name": "90 FPS",
       "pattern": "(?i)\\b90[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-90.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-90.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1587,11 +1587,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-60",
+      "id": "pxl3-fps-60",
       "groupId": "gfps",
       "name": "60 FPS",
       "pattern": "(?i)(?:\\b(?:60|59\\.94)[\\s._-]?(?:fps|hz)\\b|\\bhfr\\b|60帧)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-60.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-60.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1600,11 +1600,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-50",
+      "id": "pxl3-fps-50",
       "groupId": "gfps",
       "name": "50 FPS",
       "pattern": "(?i)\\b50[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-50.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-50.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1613,11 +1613,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-48",
+      "id": "pxl3-fps-48",
       "groupId": "gfps",
       "name": "48 FPS",
       "pattern": "(?i)\\b48[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-48.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-48.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1626,11 +1626,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-30",
+      "id": "pxl3-fps-30",
       "groupId": "gfps",
       "name": "30 FPS",
       "pattern": "(?i)\\b(?:30|29\\.97)[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-30.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-30.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1639,11 +1639,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-25",
+      "id": "pxl3-fps-25",
       "groupId": "gfps",
       "name": "25 FPS",
       "pattern": "(?i)\\b25[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-25.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-25.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1652,11 +1652,11 @@
       "type": "filter"
     },
     {
-      "id": "fps-24",
+      "id": "pxl3-fps-24",
       "groupId": "gfps",
       "name": "24 FPS Cinema",
       "pattern": "(?i)\\b(?:24|23\\.976|23\\.98)[\\s._-]?(?:fps|hz)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-24.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/fps-24.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1665,11 +1665,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-imax-e",
+      "id": "pxl3-ed-imax-e",
       "groupId": "ged",
       "name": "IMAX Enhanced",
       "pattern": "(?i)(?:\\bimax[\\s._-]?enhanced\\b|^(?=.*\\b(?:dsnp|disney\\+|bcore)\\b)(?=.*\\bweb[\\s._-]?(?:dl|rip)\\b)(?=.*\\b(?<!non[\\s._-])imax\\b))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-imax-e.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-imax-e.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1678,11 +1678,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-imax",
+      "id": "pxl3-ed-imax",
       "groupId": "ged",
       "name": "IMAX",
       "pattern": "(?i)^(?!.*\\bimax[\\s._-]?enhanced\\b)(?!.*(?:\\b(?:dsnp|disney\\+|bcore)\\b(?=.*\\bweb[\\s._-]?(?:dl|rip)\\b))).*\\b(?<!non[\\s._-])imax\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-imax.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-imax.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1691,11 +1691,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-openmatte",
+      "id": "pxl3-ed-openmatte",
       "groupId": "ged",
       "name": "Open Matte",
       "pattern": "(?i)\\bopen[\\s._-]?matte\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-openmatte.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-openmatte.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1704,11 +1704,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-criterion",
+      "id": "pxl3-ed-criterion",
       "groupId": "ged",
       "name": "Criterion Collection",
       "pattern": "(?i)(?:\\bcriterion\\b|\\bcc[\\s._-]?edition\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-criterion.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-criterion.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1717,11 +1717,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-film",
+      "id": "pxl3-ed-film",
       "groupId": "ged",
       "name": "35mm / 70mm Film Scan",
       "pattern": "(?i)\\b(?:35mm|70mm|16mm)[\\s._-]?(?:scan|print|film)?\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-film.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-film.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1730,11 +1730,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-seadex",
+      "id": "pxl3-ed-seadex",
       "groupId": "ged",
       "name": "SeaDex Best Anime",
       "pattern": "(?i)\\bseadex\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-seadex.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-seadex.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1743,11 +1743,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-dircut",
+      "id": "pxl3-ed-dircut",
       "groupId": "ged",
       "name": "Director's Cut",
       "pattern": "(?i)(?:\\bdirector'?s?[\\s._-]?cut\\b|导演剪辑版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-dircut.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-dircut.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1756,11 +1756,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-finalcut",
+      "id": "pxl3-ed-finalcut",
       "groupId": "ged",
       "name": "Final Cut",
       "pattern": "(?i)(?:\\bfinal[\\s._-]?cut\\b|终剪版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-finalcut.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-finalcut.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1769,11 +1769,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-extended",
+      "id": "pxl3-ed-extended",
       "groupId": "ged",
       "name": "Extended Edition",
       "pattern": "(?i)(?:\\bextended(?:[\\s._-]?(?:cut|edition))?\\b|加长版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-extended.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-extended.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1782,11 +1782,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-unrated",
+      "id": "pxl3-ed-unrated",
       "groupId": "ged",
       "name": "Unrated Edition",
       "pattern": "(?i)(?:\\bunrated\\b|未分级版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-unrated.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-unrated.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1795,11 +1795,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-uncut",
+      "id": "pxl3-ed-uncut",
       "groupId": "ged",
       "name": "Uncut Edition",
       "pattern": "(?i)(?:\\buncut\\b|未删减版?)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-uncut.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-uncut.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1808,11 +1808,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-theatrical",
+      "id": "pxl3-ed-theatrical",
       "groupId": "ged",
       "name": "Theatrical Cut",
       "pattern": "(?i)(?:\\btheatrical(?:[\\s._-]?(?:cut|edition))?\\b|院线版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-theatrical.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-theatrical.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1821,11 +1821,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-special",
+      "id": "pxl3-ed-special",
       "groupId": "ged",
       "name": "Special / Collector's Edition",
       "pattern": "(?i)(?:\\b(?:special|collector'?s?|anniversary)[\\s._-]?edition\\b|收藏版|纪念版|特别版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-special.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-special.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1834,11 +1834,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-bw",
+      "id": "pxl3-ed-bw",
       "groupId": "ged",
       "name": "B&W / Noir Edition",
       "pattern": "(?i)(?:\\b(?:b&w|black[\\s._-]?and[\\s._-]?white|noir[\\s._-]?edition|chrome[\\s._-]?edition)\\b|黑白版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-bw.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-bw.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1847,11 +1847,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-remastered",
+      "id": "pxl3-ed-remastered",
       "groupId": "ged",
       "name": "Remastered",
       "pattern": "(?i)^(?!.*\\bcriterion\\b).*(?:\\b(?:remastered|restored|4k[\\s._-]?restoration)\\b|重制版|修复版)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-remastered.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-remastered.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1860,11 +1860,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-hybrid",
+      "id": "pxl3-ed-hybrid",
       "groupId": "ged",
       "name": "Hybrid",
       "pattern": "(?i)\\bhybrid\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-hybrid.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-hybrid.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1873,11 +1873,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-repack",
+      "id": "pxl3-ed-repack",
       "groupId": "ged",
       "name": "Repack",
       "pattern": "(?i)\\brepack\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-repack.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-repack.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1886,11 +1886,11 @@
       "type": "filter"
     },
     {
-      "id": "ed-proper",
+      "id": "pxl3-ed-proper",
       "groupId": "ged",
       "name": "Proper",
       "pattern": "(?i)^(?!.*\\brepack\\b).*\\bproper\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-proper.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/ed-proper.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1899,11 +1899,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-bcore",
+      "id": "pxl3-sp-bcore",
       "groupId": "gsp",
       "name": "Sony Bravia Core",
       "pattern": "(?i)\\b(?:bcore|bravia[\\s._-]?core|sony[\\s._-]?core)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bcore.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bcore.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1912,11 +1912,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-netflix",
+      "id": "pxl3-sp-netflix",
       "groupId": "gsp",
       "name": "Netflix",
       "pattern": "(?i)\\b(?:netflix|nf)\\b(?=(?:[\\s._-]|$))",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-netflix.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-netflix.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1925,11 +1925,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-apple",
+      "id": "pxl3-sp-apple",
       "groupId": "gsp",
       "name": "Apple TV+",
       "pattern": "(?i)\\b(?:atvp|apple[\\s._-]?tv\\+?)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-apple.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-apple.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1938,11 +1938,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-disney",
+      "id": "pxl3-sp-disney",
       "groupId": "gsp",
       "name": "Disney+",
       "pattern": "(?i)\\b(?:dsnp|disney\\+?|ds\\+)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-disney.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-disney.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1951,11 +1951,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-max",
+      "id": "pxl3-sp-max",
       "groupId": "gsp",
       "name": "Max / HBO",
       "pattern": "(?i)\\b(?:hmax|hbo[\\s._-]?max|max[\\s._-]?web)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-max.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-max.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1964,11 +1964,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-prime",
+      "id": "pxl3-sp-prime",
       "groupId": "gsp",
       "name": "Prime Video",
       "pattern": "(?i)\\b(?:amzn|amazon|prime[\\s._-]?video)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-prime.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-prime.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1977,11 +1977,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-ma",
+      "id": "pxl3-sp-ma",
       "groupId": "gsp",
       "name": "Movies Anywhere",
       "pattern": "(?i)\\b(?:movies[\\s._-]?anywhere|ma[\\s._-]?web[\\s._-]?dl)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-ma.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-ma.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -1990,11 +1990,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-itunes",
+      "id": "pxl3-sp-itunes",
       "groupId": "gsp",
       "name": "iTunes",
       "pattern": "(?i)\\b(?:itunes|it[\\s._-]?web[\\s._-]?dl)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-itunes.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-itunes.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2003,11 +2003,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-hulu",
+      "id": "pxl3-sp-hulu",
       "groupId": "gsp",
       "name": "Hulu",
       "pattern": "(?i)\\bhulu\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-hulu.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-hulu.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2016,11 +2016,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-paramount",
+      "id": "pxl3-sp-paramount",
       "groupId": "gsp",
       "name": "Paramount+",
       "pattern": "(?i)\\b(?:pmtp|paramount\\+?)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-paramount.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-paramount.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2029,11 +2029,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-peacock",
+      "id": "pxl3-sp-peacock",
       "groupId": "gsp",
       "name": "Peacock",
       "pattern": "(?i)\\b(?:pcok|peacock)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-peacock.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-peacock.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2042,11 +2042,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-crunchy",
+      "id": "pxl3-sp-crunchy",
       "groupId": "gsp",
       "name": "Crunchyroll",
       "pattern": "(?i)\\b(?:crunchyroll|cr[\\s._-]?web)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-crunchy.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-crunchy.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2055,11 +2055,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-youtube",
+      "id": "pxl3-sp-youtube",
       "groupId": "gsp",
       "name": "YouTube",
       "pattern": "(?i)\\b(?:youtube|yt[\\s._-]?web)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-youtube.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-youtube.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2068,11 +2068,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-mubi",
+      "id": "pxl3-sp-mubi",
       "groupId": "gsp",
       "name": "MUBI",
       "pattern": "(?i)\\bmubi\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-mubi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-mubi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2081,11 +2081,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-bbc",
+      "id": "pxl3-sp-bbc",
       "groupId": "gsp",
       "name": "BBC iPlayer",
       "pattern": "(?i)\\b(?:iplayer|bbc[\\s._-]?iplayer)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bbc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bbc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2094,11 +2094,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-nhk",
+      "id": "pxl3-sp-nhk",
       "groupId": "gsp",
       "name": "NHK",
       "pattern": "(?i)\\bnhk\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-nhk.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-nhk.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2107,11 +2107,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-wowow",
+      "id": "pxl3-sp-wowow",
       "groupId": "gsp",
       "name": "WOWOW",
       "pattern": "(?i)\\bwowow\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-wowow.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-wowow.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2120,11 +2120,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-amc",
+      "id": "pxl3-sp-amc",
       "groupId": "gsp",
       "name": "AMC+",
       "pattern": "(?i)\\b(?:amcp|amc\\+)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-amc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-amc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2133,11 +2133,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-showtime",
+      "id": "pxl3-sp-showtime",
       "groupId": "gsp",
       "name": "Showtime",
       "pattern": "(?i)\\b(?:showtime|sho[\\s._-]?web)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-showtime.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-showtime.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2146,11 +2146,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-starz",
+      "id": "pxl3-sp-starz",
       "groupId": "gsp",
       "name": "STARZ",
       "pattern": "(?i)\\b(?:starz|stz[\\s._-]?web)\\b",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-starz.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-starz.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2159,11 +2159,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-bilibili",
+      "id": "pxl3-sp-bilibili",
       "groupId": "gsp",
       "name": "Bilibili 哔哩哔哩",
       "pattern": "(?i)(?:\\bbilibili\\b|\\bb[\\s._-]?global\\b|哔哩哔哩|b站)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bilibili.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-bilibili.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2172,11 +2172,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-iqiyi",
+      "id": "pxl3-sp-iqiyi",
       "groupId": "gsp",
       "name": "爱奇艺 iQIYI",
       "pattern": "(?i)(?:\\biqiyi\\b|\\biq[\\s._-]?web\\b|爱奇艺)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-iqiyi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-iqiyi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2185,11 +2185,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-wetv",
+      "id": "pxl3-sp-wetv",
       "groupId": "gsp",
       "name": "腾讯视频 WeTV",
       "pattern": "(?i)(?:\\bwetv\\b|\\btencent\\b|腾讯视频)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-wetv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-wetv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2198,11 +2198,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-youku",
+      "id": "pxl3-sp-youku",
       "groupId": "gsp",
       "name": "优酷 YOUKU",
       "pattern": "(?i)(?:\\byouku\\b|优酷)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-youku.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-youku.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2211,11 +2211,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-mgtv",
+      "id": "pxl3-sp-mgtv",
       "groupId": "gsp",
       "name": "芒果TV MGTV",
       "pattern": "(?i)(?:\\bmgtv\\b|芒果tv|芒果)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-mgtv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-mgtv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2224,11 +2224,11 @@
       "type": "filter"
     },
     {
-      "id": "sp-cctv",
+      "id": "pxl3-sp-cctv",
       "groupId": "gsp",
       "name": "CCTV 4K",
       "pattern": "(?i)(?:\\bcctv[\\s._-]?(?:4k|8k|6|1)?\\b|央视)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-cctv.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sp-cctv.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2237,11 +2237,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-mc",
+      "id": "pxl3-lang-mc",
       "groupId": "gla",
       "name": "国粤双语",
       "pattern": "(?i)(?:国粤|粤国|国粤双语|国配.*粤配|mandarin.*cantonese|cantonese.*mandarin)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-mc.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-mc.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2250,11 +2250,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-shangyi",
+      "id": "pxl3-lang-shangyi",
       "groupId": "gla",
       "name": "上译经典配音",
       "pattern": "(?i)(?:上译|上海电影译制厂|上译国配)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-shangyi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-shangyi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2263,11 +2263,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-tw",
+      "id": "pxl3-lang-tw",
       "groupId": "gla",
       "name": "台配国语",
       "pattern": "(?i)(?:台配|台湾国语|台配国语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-tw.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-tw.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2276,11 +2276,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-theatrical-zh",
+      "id": "pxl3-lang-theatrical-zh",
       "groupId": "gla",
       "name": "公映国语",
       "pattern": "(?i)(?:公映国语|公映国配|院线国语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-theatrical-zh.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-theatrical-zh.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2289,11 +2289,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-zh",
+      "id": "pxl3-lang-zh",
       "groupId": "gla",
       "name": "国语配音",
       "pattern": "(?i)^(?!.*(?:国粤|粤国|粤语|粤配|上译|台配|公映国语|公映国配|院线国语|\\bcantonese\\b)).*(?:国语|国配|普通话|\\bmandarin\\b|\\bcmn\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-zh.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-zh.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2302,11 +2302,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-yue",
+      "id": "pxl3-lang-yue",
       "groupId": "gla",
       "name": "粤语配音",
       "pattern": "(?i)^(?!.*(?:国粤|粤国|国语|国配|\\bmandarin\\b)).*(?:粤语|粤配|\\bcantonese\\b|\\byue\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-yue.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-yue.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2315,11 +2315,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-multi",
+      "id": "pxl3-lang-multi",
       "groupId": "gla",
       "name": "Multi / Dual Audio",
       "pattern": "(?i)(?:\\bmulti\\b|\\bdual[\\s._-]?audio\\b|多音轨|双音轨)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-multi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-multi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2328,11 +2328,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-en",
+      "id": "pxl3-lang-en",
       "groupId": "gla",
       "name": "English Audio",
       "pattern": "(?i)(?:\\benglish\\b|\\beng\\b|英语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-en.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-en.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2341,11 +2341,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-ja",
+      "id": "pxl3-lang-ja",
       "groupId": "gla",
       "name": "Japanese Audio",
       "pattern": "(?i)(?:\\bjapanese\\b|\\bjpn\\b|\\bjap\\b|日语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ja.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ja.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2354,11 +2354,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-ko",
+      "id": "pxl3-lang-ko",
       "groupId": "gla",
       "name": "Korean Audio",
       "pattern": "(?i)(?:\\bkorean\\b|\\bkor\\b|韩语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ko.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ko.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2367,11 +2367,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-fr",
+      "id": "pxl3-lang-fr",
       "groupId": "gla",
       "name": "French Audio",
       "pattern": "(?i)(?:\\bfrench\\b|\\bfra\\b|\\bfre\\b|\\bvff\\b|\\btruefrench\\b|法语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-fr.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-fr.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2380,11 +2380,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-de",
+      "id": "pxl3-lang-de",
       "groupId": "gla",
       "name": "German Audio",
       "pattern": "(?i)(?:\\bgerman\\b|\\bdeu\\b|\\bger\\b|德语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-de.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-de.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2393,11 +2393,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-es",
+      "id": "pxl3-lang-es",
       "groupId": "gla",
       "name": "Spanish Audio",
       "pattern": "(?i)(?:\\bspanish\\b|\\besp\\b|\\bspa\\b|\\blatino\\b|西语|西班牙语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-es.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-es.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2406,11 +2406,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-it",
+      "id": "pxl3-lang-it",
       "groupId": "gla",
       "name": "Italian Audio",
       "pattern": "(?i)(?:\\bitalian\\b|\\bita\\b|意语|意大利语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-it.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-it.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2419,11 +2419,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-ru",
+      "id": "pxl3-lang-ru",
       "groupId": "gla",
       "name": "Russian Audio",
       "pattern": "(?i)(?:\\brussian\\b|\\brus\\b|俄语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ru.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ru.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2432,11 +2432,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-pt",
+      "id": "pxl3-lang-pt",
       "groupId": "gla",
       "name": "Portuguese Audio",
       "pattern": "(?i)(?:\\bportuguese\\b|\\bpor\\b|\\bpt[\\s._-]?br\\b|葡语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-pt.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-pt.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2445,11 +2445,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-th",
+      "id": "pxl3-lang-th",
       "groupId": "gla",
       "name": "Thai Audio",
       "pattern": "(?i)(?:\\bthai\\b|\\btha\\b|泰语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-th.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-th.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2458,11 +2458,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-hi",
+      "id": "pxl3-lang-hi",
       "groupId": "gla",
       "name": "Hindi Audio",
       "pattern": "(?i)(?:\\bhindi\\b|\\bhin\\b|印地语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-hi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-hi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2471,11 +2471,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-ar",
+      "id": "pxl3-lang-ar",
       "groupId": "gla",
       "name": "Arabic Audio",
       "pattern": "(?i)(?:\\barabic\\b|\\bara\\b|阿语|阿拉伯语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ar.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-ar.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2484,11 +2484,11 @@
       "type": "filter"
     },
     {
-      "id": "lang-vi",
+      "id": "pxl3-lang-vi",
       "groupId": "gla",
       "name": "Vietnamese Audio",
       "pattern": "(?i)(?:\\bvietnamese\\b|\\bvie\\b|越语|越南语)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-vi.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/lang-vi.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2497,11 +2497,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-ass",
+      "id": "pxl3-sub-ass",
       "groupId": "gsub",
       "name": "特效字幕 ASS",
       "pattern": "(?i)(?:特效字幕|特效简繁|简繁特效|\\bass[\\s._-]?sub\\b|特效中字)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-ass.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-ass.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2510,11 +2510,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-chs-eng",
+      "id": "pxl3-sub-chs-eng",
       "groupId": "gsub",
       "name": "简英双语字幕",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|特效中字)).*(?:简英|简英双语|简英字幕|chs[\\s._&-]?eng)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-chs-eng.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-chs-eng.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2523,11 +2523,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-cht-eng",
+      "id": "pxl3-sub-cht-eng",
       "groupId": "gsub",
       "name": "繁英双语字幕",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|特效中字|简英)).*(?:繁英|繁英双语|繁英字幕|cht[\\s._&-]?eng)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-cht-eng.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-cht-eng.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2536,11 +2536,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-bilingual",
+      "id": "pxl3-sub-bilingual",
       "groupId": "gsub",
       "name": "双语字幕",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|\\bass[\\s._-]?sub\\b|特效中字|简英|繁英)).*(?:双语字幕|中英双字|中英字幕|英中|中日双字|中韩双字)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-bilingual.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-bilingual.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2549,11 +2549,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-official",
+      "id": "pxl3-sub-official",
       "groupId": "gsub",
       "name": "官译中字",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|特效中字|双语字幕|简英|繁英)).*(?:官译|官方中字|官中|台版中字|港版中字)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-official.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-official.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2562,11 +2562,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-chs-cht",
+      "id": "pxl3-sub-chs-cht",
       "groupId": "gsub",
       "name": "简繁内封字幕",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|特效中字|双语字幕|简英|繁英|官译|官方中字|官中)).*(?:简繁内封|简繁中字|简繁字幕|简繁|chs[\\s._&-]?cht)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-chs-cht.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-chs-cht.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2575,11 +2575,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-zh",
+      "id": "pxl3-sub-zh",
       "groupId": "gsub",
       "name": "中文字幕",
       "pattern": "(?i)^(?!.*(?:特效字幕|特效简繁|简繁特效|\\bass[\\s._-]?sub\\b|特效中字|双语字幕|中英双字|中英字幕|简英|繁英|英中|官译|官方中字|官中|简繁)).*(?:中字|中文字幕|简体|繁体|内封中字|内嵌中字|\\bchs\\b|\\bcht\\b|\\bchi\\b|\\bchinese[\\s._-]?sub\\b)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-zh.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-zh.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",
@@ -2588,11 +2588,11 @@
       "type": "filter"
     },
     {
-      "id": "sub-raw",
+      "id": "pxl3-sub-raw",
       "groupId": "gsub",
       "name": "无字 Raw",
       "pattern": "(?i)(?:\\braws?\\b(?!.*(?:pcm|lpcm))|无字幕|生肉)",
-      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-raw.png?v=v3",
+      "imageURL": "https://cdn.jsdelivr.net/gh/ReDeasney/bandages@00e5ad1/assets/png/pixel-retro/sub-raw.png",
       "tagColor": "#00000000",
       "borderColor": "#00000000",
       "textColor": "#FFFFFF",

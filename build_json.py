@@ -15,31 +15,31 @@ from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature"),
-    ("cinema-glass",  "Glass"),
-    ("floating-logo", "Floating"),
-    ("studio-pro",    "Simple"),
-    ("pixel-retro",   "Pixel"),
+    ("signature-art", "Signature", "sig3"),
+    ("cinema-glass",  "Glass",     "gls3"),
+    ("floating-logo", "Floating",  "flt3"),
+    ("studio-pro",    "Simple",    "smp3"),
+    ("pixel-retro",   "Pixel",     "pxl3"),
 ]
 
 
-def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str, rev: str = "v3", cdn_ref: str = None) -> str:
+def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str, asset_ref: str = "00e5ad1") -> str:
     rel = f"assets/{fmt}/{style}/{badge_id}.{fmt}"
+    ref = asset_ref or branch
     if cdn == "jsdelivr":
-        ref = cdn_ref or branch
-        return f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{rel}?v={rev}"
-    return f"https://raw.githubusercontent.com/{repo}/refs/heads/{branch}/{rel}?v={rev}"
+        return f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{rel}"
+    return f"https://raw.githubusercontent.com/{repo}/{ref}/{rel}"
 
 
-def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, nuvio_groups: list, rev: str = "v3", cdn_ref: str = None) -> dict:
+def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, id_prefix: str, nuvio_groups: list, asset_ref: str = "00e5ad1") -> dict:
     filters = []
     for b in BADGES:
         filters.append({
-            "id": b["id"],
+            "id": f"{id_prefix}-{b['id']}",
             "groupId": b["group"],
             "name": b["name"],
             "pattern": b["pattern"],
-            "imageURL": make_image_url(repo, branch, cdn, fmt, style, b["id"], rev=rev, cdn_ref=cdn_ref),
+            "imageURL": make_image_url(repo, branch, cdn, fmt, style, b["id"], asset_ref=asset_ref),
             "tagColor": "#00000000",
             "borderColor": "#00000000",
             "textColor": "#FFFFFF",
@@ -50,7 +50,7 @@ def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, nuvio_
     return {"filters": filters, "groups": nuvio_groups}
 
 
-def generate_jsons(repo: str, branch: str, rev: str = "v3", cdn_ref: str = None):
+def generate_jsons(repo: str, branch: str, asset_ref: str = "00e5ad1"):
     nuvio_groups = [
         {
             "id": g["id"],
@@ -72,27 +72,27 @@ def generate_jsons(repo: str, branch: str, rev: str = "v3", cdn_ref: str = None)
         stale.unlink()
 
     count = 0
-    for style, short_name in STYLES:
+    for style, short_name, id_prefix in STYLES:
         # 1. Default PNG (GitHub Raw) -> root short name (e.g. Simple.json) + legacy badges-*.json
-        raw_png = json.dumps(build_payload(repo, branch, "raw", "png", style, nuvio_groups, rev=rev), ensure_ascii=False, indent=2)
+        raw_png = json.dumps(build_payload(repo, branch, "raw", "png", style, id_prefix, nuvio_groups, asset_ref=asset_ref), ensure_ascii=False, indent=2)
         (ROOT / f"{short_name}.json").write_text(raw_png, encoding="utf-8")
         (ROOT / f"badges-{style}.json").write_text(raw_png, encoding="utf-8")
         (presets_dir / "raw" / f"badges-{style}.json").write_text(raw_png, encoding="utf-8")
         count += 1
 
         # 2. CDN PNG (jsDelivr) -> cdn/{short_name}.json + presets/cdn/badges-*.json
-        cdn_png = json.dumps(build_payload(repo, branch, "jsdelivr", "png", style, nuvio_groups, rev=rev, cdn_ref=cdn_ref), ensure_ascii=False, indent=2)
+        cdn_png = json.dumps(build_payload(repo, branch, "jsdelivr", "png", style, id_prefix, nuvio_groups, asset_ref=asset_ref), ensure_ascii=False, indent=2)
         (cdn_dir / f"{short_name}.json").write_text(cdn_png, encoding="utf-8")
         (presets_dir / "cdn" / f"badges-{style}.json").write_text(cdn_png, encoding="utf-8")
         count += 1
 
         # 3 & 4. SVG presets (only for styles that have SVG directory)
         if (ROOT / "assets" / "svg" / style).exists():
-            raw_svg = json.dumps(build_payload(repo, branch, "raw", "svg", style, nuvio_groups, rev=rev), ensure_ascii=False, indent=2)
+            raw_svg = json.dumps(build_payload(repo, branch, "raw", "svg", style, f"{id_prefix}s", nuvio_groups, asset_ref=asset_ref), ensure_ascii=False, indent=2)
             (presets_dir / "svg" / f"badges-{style}.json").write_text(raw_svg, encoding="utf-8")
             count += 1
 
-            cdn_svg = json.dumps(build_payload(repo, branch, "jsdelivr", "svg", style, nuvio_groups, rev=rev, cdn_ref=cdn_ref), ensure_ascii=False, indent=2)
+            cdn_svg = json.dumps(build_payload(repo, branch, "jsdelivr", "svg", style, f"{id_prefix}s", nuvio_groups, asset_ref=asset_ref), ensure_ascii=False, indent=2)
             (presets_dir / "cdn-svg" / f"badges-{style}.json").write_text(cdn_svg, encoding="utf-8")
             count += 1
 
@@ -231,9 +231,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate Nuvio badge JSON presets.")
     parser.add_argument("--repo", default="ReDeasney/bandages", help="GitHub repo (owner/name)")
     parser.add_argument("--branch", default="main", help="Git branch name")
-    parser.add_argument("--rev", default="v3", help="Cache-busting query token appended to imageURL")
-    parser.add_argument("--cdn-ref", default="00e5ad1", help="Immutable git commit ref for jsDelivr CDN assets")
+    parser.add_argument("--asset-ref", default="00e5ad1", help="Immutable git commit ref for asset URLs")
     args = parser.parse_args()
 
     run_regex_tests()
-    generate_jsons(args.repo, args.branch, rev=args.rev, cdn_ref=args.cdn_ref)
+    generate_jsons(args.repo, args.branch, asset_ref=args.asset_ref)
