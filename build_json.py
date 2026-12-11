@@ -14,7 +14,7 @@ from pathlib import Path
 from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
-STYLES = ["cinema-glass", "floating-logo", "studio-pro"]
+STYLES = ["cinema-glass", "floating-logo", "studio-pro", "pixel-retro"]
 
 
 def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str) -> str:

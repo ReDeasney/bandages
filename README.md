@@ -2,12 +2,12 @@
 
 # CineBadges · 旗舰影院徽章包
 
-**108 枚高精度影视规格徽章 · 13 个互不冲突分组 · 3 套高定视觉主题**  
+**108 枚高精度影视规格徽章 · 13 个互不冲突分组 · 4 套高定视觉主题**  
 专为 **Nuvio / Fusion** 流媒体与影音播放器打造，同时兼容国际场景（Scene / P2P）与中文 PT / NAS 命名规则
 
 ![Badges](https://img.shields.io/badge/Badges-108-F5C451?style=flat-square)
 ![Groups](https://img.shields.io/badge/Groups-13-38BDF8?style=flat-square)
-![Themes](https://img.shields.io/badge/Themes-3%20Styles-C084FC?style=flat-square)
+![Themes](https://img.shields.io/badge/Themes-4%20Styles-C084FC?style=flat-square)
 ![Format](https://img.shields.io/badge/Format-128px%204x%20PNG%20%2B%20SVG-34D399?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)
 
@@ -15,9 +15,9 @@
 
 ---
 
-## 三套视觉方案横向对比
+## 四套视觉方案横向对比
 
-![CineBadges 三大视觉方案横向对比](./previews/showcase-comparison.png)
+![CineBadges 四大视觉方案横向对比](./previews/showcase-comparison.png)
 
 ---
 
@@ -32,6 +32,7 @@
 | **Cinema Glass（影院暗黑微光胶囊）** | 曜石微透玻璃 + 语义金属描边 + 顶部微光，类似 Apple TV+ / Infuse Pro | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-cinema-glass.json` |
 | **Floating Wordmark（纯品牌悬浮字标）** | 无外框悬浮字标 + 统一光学高度与金属/棱镜渐变，干净通透 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-floating-logo.json` |
 | **Studio Pro（高端极简双色块）** | 监视器双仓精密分割，左侧高饱和色标 + 右侧深炭黑参数，电视远距秒辨 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-studio-pro.json` |
+| **Pixel Retro（复古 16-bit 像素影院）** | 纯手工像素点阵、11×11 复古图标精灵 + 街机斜角高光边框，独一无二 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-pixel-retro.json` |
 
 ### 国内加速版（jsDelivr CDN · 128px 4× 高清透明 PNG）
 
@@ -42,6 +43,7 @@
 | **Cinema Glass (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-cinema-glass.json` |
 | **Floating Wordmark (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-floating-logo.json` |
 | **Studio Pro (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-studio-pro.json` |
+| **Pixel Retro (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-pixel-retro.json` |
 
 <details>
 <summary>矢量 SVG 版 JSON 预设（可选，适合支持 SVG 渲染的客户端）</summary>
@@ -49,6 +51,7 @@
 - **Cinema Glass (SVG · CDN)**：`https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn-svg/badges-cinema-glass.json`
 - **Floating Wordmark (SVG · CDN)**：`https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn-svg/badges-floating-logo.json`
 - **Studio Pro (SVG · CDN)**：`https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn-svg/badges-studio-pro.json`
+- **Pixel Retro (SVG · CDN)**：`https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn-svg/badges-pixel-retro.json`
 
 </details>
 
@@ -74,6 +77,13 @@
 <summary><strong>方案三 · Studio Pro 高端极简双色块（108 枚全览）</strong></summary>
 
 ![Studio Pro 108 Badges](./previews/showcase-studio-pro.png)
+
+</details>
+
+<details open>
+<summary><strong>方案四 · Pixel Retro 复古 16-bit 像素影院（108 枚全览）</strong></summary>
+
+![Pixel Retro 108 Badges](./previews/showcase-pixel-retro.png)
 
 </details>
 
@@ -118,18 +128,20 @@ bandages/
 ├── badges-cinema-glass.json      # 方案一（默认 GitHub Raw PNG）
 ├── badges-floating-logo.json     # 方案二（默认 GitHub Raw PNG）
 ├── badges-studio-pro.json        # 方案三（默认 GitHub Raw PNG）
+├── badges-pixel-retro.json       # 方案四（默认 GitHub Raw PNG · 复古像素风）
 ├── presets/
 │   ├── raw/                      # GitHub Raw PNG 预设
 │   ├── cdn/                      # jsDelivr 加速 PNG 预设
 │   ├── svg/                      # GitHub Raw SVG 预设
 │   └── cdn-svg/                  # jsDelivr 加速 SVG 预设
 ├── assets/
-│   ├── png/{cinema-glass,floating-logo,studio-pro}/   # 324 枚 128px 高清透明 PNG
-│   └── svg/{cinema-glass,floating-logo,studio-pro}/   # 324 枚矢量 SVG
+│   ├── png/{cinema-glass,floating-logo,studio-pro,pixel-retro}/  # 432 枚 128px 高清透明 PNG
+│   └── svg/{cinema-glass,floating-logo,studio-pro,pixel-retro}/  # 432 枚矢量 SVG
 ├── previews/                     # 对比预览图与各方案 108 枚全景图
 ├── preview.html                  # 本地交互式正则测试与主题切换器
 ├── catalog.py                    # 108 枚徽章定义、分组与正则库
-├── renderer.py                   # Playwright + Pillow 三主题渲染引擎
+├── renderer.py                   # Playwright 现代三主题渲染引擎
+├── pixel_renderer.py             # 16-bit 复古像素风渲染引擎（Pillow 点阵）
 ├── build_json.py                 # 预设生成与正则回归测试脚本
 └── build_showcase.py             # 全景预览图与交互页生成器
 ```
