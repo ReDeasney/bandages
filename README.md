@@ -30,10 +30,10 @@
 | 风格 | 简介 | 导入链接（复制整行） |
 | :--- | :--- | :--- |
 | **Signature**（主推） | 独立精雕影院艺术品牌标，95% 满画幅占高 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Signature.json` |
-| **Glass** | 暗黑微透玻璃胶囊 + 细金属描边 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Glass.json` |
+| **Glass** | 真·全半圆液态玻璃胶囊（去生硬外框，Apple VisionOS 风格） | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Glass.json` |
 | **Floating** | 纯悬浮品牌字标 + 金属/棱镜渐变 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Floating.json` |
-| **Simple** | 极简左右双色块，电视远距秒辨 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Simple.json` |
-| **Pixel** | 16-bit 复古手工像素点阵 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Pixel.json` |
+| **Simple** | 无框极简双色：左侧语义色块 + 右侧悬浮锐利字标 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Simple.json` |
+| **Pixel** | 无框纯 16-bit 悬浮像素精灵与街机点阵字标 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Pixel.json` |
 
 ### 国内加速版（jsDelivr CDN · 图片加载更快）
 

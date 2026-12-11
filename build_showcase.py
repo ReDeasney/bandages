@@ -16,10 +16,10 @@ from build_json import simulate_nuvio_match
 ROOT = Path(__file__).resolve().parent
 STYLES = [
     ("signature-art", "Signature · 影院艺术标", "零外框独立精雕 · 满画幅占高 · 还原杜比 / DTS / HDR 棱镜 / 蓝光 / IMAX / 流媒体原生字标"),
-    ("cinema-glass",  "Glass · 微光胶囊", "暗黑微透曜石胶囊 · 极细语义金属描边 · 已放大至 95% 满高"),
-    ("floating-logo", "Floating · 悬浮字标", "无外框纯悬浮字标 · 统一光学高度与金属渐变 · 已放大至 95% 满高"),
-    ("studio-pro",    "Simple · 极简双色", "左右双仓极简分割 · 左侧语义色标 + 右侧深黑参数 · 已放大至 95% 满高"),
-    ("pixel-retro",   "Pixel · 复古像素", "16-bit 手工像素点阵 · 11×11 复古图标精灵 · 已放大至 91% 满高"),
+    ("cinema-glass",  "Glass · 液态玻璃胶囊", "真·全半圆液态玻璃药丸 · 去生硬方框 · 极细顶部玻璃折射高光与语义微光晕"),
+    ("floating-logo", "Floating · 悬浮字标", "无外框纯悬浮字标 · 统一光学高度与金属渐变 · 95% 满高"),
+    ("studio-pro",    "Simple · 极简无框双色", "彻底去除外框 · 左侧圆润语义色标 + 右侧无框纯白锐利字标，极度清爽"),
+    ("pixel-retro",   "Pixel · 无框复古像素", "彻底去除外框 · 纯粹 16-bit 悬浮像素精灵与街机双色点阵字标 + 1px 暗影描边"),
 ]
 
 SAMPLE_STREAMS = [

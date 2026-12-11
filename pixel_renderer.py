@@ -587,7 +587,46 @@ def draw_sprite(px, x0: int, y0: int, sprite_key: str, accent_rgb, accent2_rgb):
             px[x0 + xx, y0 + yy] = rgba(col)
 
 
+def add_pixel_outline_and_shadow(img: Image.Image, outline_rgba=(7, 9, 16, 255), shadow_rgba=(0, 0, 0, 175)):
+    """Adds a crisp 1px retro arcade dark pixel contour around EVERY sprite/letter + 1px bottom-right drop shadow!"""
+    w, h = img.size
+    src = img.load()
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dst = out.load()
+
+    # Pass 1: pixel drop shadow (+1, +2)
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] > 0:
+                if x + 1 < w and y + 2 < h:
+                    dst[x + 1, y + 2] = shadow_rgba
+                if x + 2 < w and y + 2 < h:
+                    dst[x + 2, y + 2] = shadow_rgba
+
+    # Pass 2: 8-neighbor crisp 1px arcade contour outline
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] > 0:
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < w and 0 <= ny < h and src[nx, ny][3] == 0:
+                            dst[nx, ny] = outline_rgba
+
+    # Pass 3: copy crisp foreground artwork on top
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] > 0:
+                dst[x, y] = src[x, y]
+    return out
+
+
 def build_pixel_badge(badge: dict):
+    """
+    Frameless 16-bit Arcade Floating Pixel Art!
+    ZERO rectangular box — pure floating pixel sprites + bold 2-tone arcade pixel typography
+    with crisp 1px dark arcade contour outline & drop shadow, scaled up to fill 92% of 128px height!
+    """
     label = badge["label"]
     sub = badge.get("sub", "")
     accent_rgb = hex_rgb(badge["accent"])
@@ -595,146 +634,119 @@ def build_pixel_badge(badge: dict):
     tier = badge.get("tier", "accent")
     icon_key = badge["icon"]
 
-    # Measure text widths on the 32px logical pixel grid
     main_is_cjk = has_cjk(label)
     sub_is_cjk = has_cjk(sub) if sub else False
 
+    # Use a compact 16px-tall logical pixel canvas -> 8x nearest-neighbor upscale -> 128px exact height!
+    # Wait: 16px logical height at 8x makes EVERY pixel HUGE, chunky, bold, readable & true retro 8/16-bit!
+    # For stacked/CJK badges, 18px-20px logical height scaled cleanly to 128px gives super lush 16-bit detail!
+    LH = 18
     main_w = measure_pixel_text(label, FONT_6X9, tracking=1)
     sub_w = measure_pixel_text(sub, FONT_4X6, tracking=1) if sub else 0
 
-    # Layout horizontal geometry (in logical pixels)
-    pad_outer = 1
-    bay_w = 17  # left icon chamber width
-    text_pad_l = 5
-    text_pad_r = 6
-    sub_gap = 5 if sub else 0
-    sub_pill_pad = 3 if sub else 0
-    sub_total_w = (sub_gap + sub_w + sub_pill_pad * 2) if sub else 0
+    pad_x = 2
+    sprite_w = 11
+    gap_icon = 3
+    gap_sub = 3 if sub else 0
 
-    box_w = 2 + bay_w + 1 + text_pad_l + main_w + sub_total_w + text_pad_r + 2
-    canvas_w = pad_outer * 2 + box_w
+    # If resolution or fps or has short sub, stack sub neatly OR place cleanly beside without any box!
+    stack_sub = bool(sub) and (not sub_is_cjk) and (not main_is_cjk) and (badge["group"] in ("gr", "gdv") or len(label) <= 6)
+    if stack_sub:
+        LH = 20
+        text_block_w = max(main_w, sub_w)
+        canvas_w = pad_x * 2 + sprite_w + gap_icon + text_block_w + 2
+    else:
+        LH = 18 if (main_is_cjk or sub_is_cjk) else 16
+        canvas_w = pad_x * 2 + sprite_w + gap_icon + main_w + (gap_sub + sub_w if sub else 0) + 2
 
-    img = Image.new("RGBA", (canvas_w, LOGICAL_H), (0, 0, 0, 0))
-    px = img.load()
+    raw = Image.new("RGBA", (canvas_w, LH), (0, 0, 0, 0))
+    px = raw.load()
 
-    # Vertical badge box: y = 1..29 (29px tall out of 32px = 91% full-bleed!), leaving 1px top & 2px bottom shadow
-    x1 = 1
-    x2 = canvas_w - 2
-    y1 = 1
-    y2 = 29
-
-    outline = (6, 8, 14, 255)
-    shadow = (0, 0, 0, 140)
-    bevel_hi = rgba(lighten(accent_rgb, 0.35))
-    bevel_mid = rgba(accent_rgb)
-    bevel_lo = rgba(darken(accent_rgb, 0.42))
-    bay_bg = rgba(mix((18, 22, 34), accent_rgb, 0.16))
-    bay_bg_hi = rgba(mix((26, 31, 46), accent_rgb, 0.24))
-    body_bg = (16, 19, 30, 246)
-    body_top = (25, 30, 45, 248)
-    body_bot = (11, 13, 21, 250)
-
-    def in_chamfer(x, y):
-        # 2-pixel stepped arcade corner chamfer
-        dx = min(x - x1, x2 - x)
-        dy = min(y - y1, y2 - y)
-        return (dx + dy) < 2
-
-    # 1. Drop shadow (+0, +2)
-    for y in range(y1, y2 + 1):
-        for x in range(x1, x2 + 1):
-            if not in_chamfer(x, y):
-                if y + 2 < LOGICAL_H:
-                    px[x, y + 2] = shadow
-
-    # 2. Fill outer pixel outline + interior
-    sep_x = x1 + 2 + bay_w
-    for y in range(y1, y2 + 1):
-        for x in range(x1, x2 + 1):
-            if in_chamfer(x, y):
+    # 1. Draw crisp 11x11 pixel sprite (no shadow yet — global arcade outline pass handles it!)
+    sprite_y = (LH - 11) // 2
+    grid = SPRITES.get(icon_key, SPRITES["star"])
+    hi = lighten(accent_rgb, 0.45)
+    lo = darken(accent2_rgb, 0.25)
+    for yy, row in enumerate(grid):
+        for xx, ch in enumerate(row):
+            if ch == ".":
                 continue
-            dx = min(x - x1, x2 - x)
-            dy = min(y - y1, y2 - y)
-            # Outer 1px black pixel outline
-            if dx == 0 or dy == 0 or (dx + dy) == 2:
-                px[x, y] = outline
-                continue
-            # Inner 1px semantic bevel border
-            if y == y1 + 1 or x == x1 + 1 or (x == x1 + 2 and y == y1 + 2):
-                px[x, y] = bevel_hi
-                continue
-            if y == y2 - 1 or x == x2 - 1 or (x == x2 - 2 and y == y2 - 2):
-                px[x, y] = bevel_lo
-                continue
-            if (x == x2 - 2 and y == y1 + 2) or (x == x1 + 2 and y == y2 - 2):
-                px[x, y] = bevel_mid
-                continue
-
-            # Vertical divider between sprite bay and text bay
-            if x == sep_x:
-                px[x, y] = rgba(darken(accent_rgb, 0.55)) if y % 2 == 0 else rgba(darken(accent_rgb, 0.35))
-                continue
-
-            # Left sprite chamber fill (with subtle retro dither at top)
-            if x < sep_x:
-                if y <= y1 + 4 and (x + y) % 2 == 0:
-                    px[x, y] = bay_bg_hi
-                else:
-                    px[x, y] = bay_bg
+            elif ch in PRISM_COLORS:
+                col = PRISM_COLORS[ch]
+            elif ch == "+":
+                col = hi
+            elif ch == "-":
+                col = lo
             else:
-                # Right text bay fill (CRT stepped top sheen + bottom recess)
-                if y == y1 + 2 or (y == y1 + 3 and (x + y) % 2 == 0):
-                    px[x, y] = body_top
-                elif y >= y2 - 3:
-                    px[x, y] = body_bot
-                else:
-                    px[x, y] = body_bg
+                col = accent_rgb
+            px[pad_x + xx, sprite_y + yy] = rgba(col)
 
-    # 3. Draw 11x11 pixel sprite centered in left bay
-    sprite_x = x1 + 2 + (bay_w - 11) // 2
-    sprite_y = y1 + (y2 - y1 + 1 - 11) // 2
-    draw_sprite(px, sprite_x, sprite_y, icon_key, accent_rgb, accent2_rgb)
-
-    # 4. Draw main label pixel text
+    # 2. Text color palette (vibrant 16-bit 2-tone vertical shading!)
     if tier == "gold":
-        txt_top = (255, 250, 224)
+        txt_top = (255, 252, 224)
         txt_bot = (245, 196, 81)
+    elif tier == "prism":
+        txt_top = (255, 255, 255)
+        txt_bot = lighten(accent_rgb, 0.35)
     elif tier == "warn":
         txt_top = (255, 232, 236)
         txt_bot = (251, 113, 133)
     else:
         txt_top = (255, 255, 255)
-        txt_bot = (206, 218, 234)
+        txt_bot = (205, 220, 240)
 
-    tx = sep_x + 1 + text_pad_l
-    ty = (y1 + 8) if main_is_cjk else (y1 + 10)
-    draw_pixel_text(px, tx, ty, label, FONT_6X9, txt_top, txt_bot, tracking=1)
+    def draw_raw_text(x0, y0, txt, fdict, t_rgb, b_rgb):
+        if has_cjk(txt):
+            bm = render_cjk_bitmap(txt)
+            bw, bh = bm.size
+            for yy in range(bh):
+                col = t_rgb if yy < bh // 2 else b_rgb
+                for xx in range(bw):
+                    if bm.getpixel((xx, yy)) and 0 <= x0 + xx < canvas_w and 0 <= y0 + yy < LH:
+                        px[x0 + xx, y0 + yy] = rgba(col)
+            return bw
+        cx = x0
+        for i, ch in enumerate(txt):
+            g = fdict.get(ch) or fdict.get(ch.upper()) or fdict[" "]
+            gh, gw = len(g), len(g[0])
+            for yy, row in enumerate(g):
+                col = t_rgb if yy < (gh + 1) // 2 else b_rgb
+                for xx, c in enumerate(row):
+                    if c == "#" and 0 <= cx + xx < canvas_w and 0 <= y0 + yy < LH:
+                        px[cx + xx, y0 + yy] = rgba(col)
+            cx += gw + (1 if i < len(txt) - 1 else 0)
+        return cx - x0
 
-    # 5. Draw optional recessed sub-tag pill
-    if sub:
-        sx = tx + main_w + sub_gap
-        pill_w = sub_w + sub_pill_pad * 2
-        py1 = (y1 + 7) if sub_is_cjk else (y1 + 9)
-        py2 = (y2 - 7) if sub_is_cjk else (y2 - 9)
-        pill_bg = rgba(mix((14, 17, 26), accent_rgb, 0.22))
-        pill_bd = rgba(mix((20, 24, 38), accent_rgb, 0.65))
-        for yy in range(py1, py2 + 1):
-            for xx in range(sx, sx + pill_w):
-                if yy in (py1, py2) or xx in (sx, sx + pill_w - 1):
-                    # Chamfered micro corner
-                    if (yy in (py1, py2)) and (xx in (sx, sx + pill_w - 1)):
-                        continue
-                    px[xx, yy] = pill_bd
-                else:
-                    px[xx, yy] = pill_bg
-        sub_y = (py1 + 1) if sub_is_cjk else (py1 + 3)
-        sub_top = lighten(accent_rgb, 0.45)
-        sub_bot = accent_rgb
-        draw_pixel_text(px, sx + sub_pill_pad, sub_y, sub, FONT_4X6, sub_top, sub_bot, tracking=1)
+    tx = pad_x + sprite_w + gap_icon
+    if stack_sub:
+        draw_raw_text(tx, 1, label, FONT_6X9, txt_top, txt_bot)
+        draw_raw_text(tx, 12, sub, FONT_4X6, lighten(accent_rgb, 0.45), accent_rgb)
+    else:
+        ty = (LH - 13) // 2 if main_is_cjk else (LH - 9) // 2
+        draw_raw_text(tx, ty, label, FONT_6X9, txt_top, txt_bot)
+        if sub:
+            sx = tx + main_w + gap_sub
+            sy = (LH - 13) // 2 if sub_is_cjk else (LH - 6) // 2 + 1
+            draw_raw_text(sx, sy, sub, FONT_4X6, lighten(accent_rgb, 0.45), accent_rgb)
 
-    # Upscale 4x with crisp nearest-neighbor
-    img_4x = img.resize((canvas_w * SCALE, LOGICAL_H * SCALE), Image.NEAREST)
-    return img, img_4x
+    # 3. Wrap EVERY floating pixel element in crisp 1px arcade contour + drop shadow!
+    outlined = add_pixel_outline_and_shadow(raw)
+
+    # 4. Tight crop + nearest-neighbor integer/crisp upscale to exact 128px height!
+    bbox = outlined.getbbox()
+    if bbox:
+        outlined = outlined.crop((max(0, bbox[0] - 1), max(0, bbox[1] - 1), min(outlined.width, bbox[2] + 1), min(outlined.height, bbox[3] + 1)))
+
+    # Scale with Image.NEAREST so every single pixel remains a razor-sharp chunky arcade square!
+    target_h = 128
+    pad_y = 4
+    inner_h = target_h - pad_y * 2
+    scale_f = inner_h / outlined.height
+    new_w = max(1, int(round(outlined.width * scale_f)))
+    hi_core = outlined.resize((new_w, inner_h), Image.NEAREST)
+    hi = Image.new("RGBA", (new_w + 8, target_h), (0, 0, 0, 0))
+    hi.paste(hi_core, (4, pad_y), hi_core)
+    return outlined, hi
 
 
 def pixel_image_to_svg(img: Image.Image, scale: int = SCALE) -> str:

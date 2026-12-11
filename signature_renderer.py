@@ -908,8 +908,8 @@ def render_signature_html(badge: dict) -> str:
         gtxt = "linear-gradient(180deg,#FFFFFF 0%,#BAE6FD 65%,#38BDF8 100%)" if is_hi else "linear-gradient(180deg,#FFFFFF 0%,#CBD5E1 100%)"
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:flex-start;line-height:0.84;">
-            <span class="f-wide" style="font-size:84px;font-style:italic;letter-spacing:-0.03em;background:{gtxt};-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:4px;">{num}</span>
-            <span class="f-wide" style="font-size:25px;color:{accent};letter-spacing:0.04em;margin-top:8px;">FPS</span>
+            <span class="f-wide" style="font-size:84px;font-style:italic;letter-spacing:-0.02em;background:{gtxt};-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:18px;">{num}</span>
+            <span class="f-wide" style="font-size:26px;color:{accent};letter-spacing:0.06em;margin-top:8px;margin-left:2px;">FPS</span>
           </div>
         </div>"""
 
@@ -1345,16 +1345,20 @@ def tight_normalize_png(png_path: Path, target_h: int = TARGET_H, pad_y: int = 4
     return canvas.width
 
 
-def render_signature_pack():
+def render_signature_pack(only_group: str = None):
     png_dir = ROOT / "assets" / "png" / "signature-art"
     png_dir.mkdir(parents=True, exist_ok=True)
-    # Remove any stale files if badge list changed
-    valid_ids = {b["id"] for b in BADGES}
-    for old in png_dir.glob("*.png"):
-        if old.stem not in valid_ids:
-            old.unlink()
+    if not only_group:
+        valid_ids = {b["id"] for b in BADGES}
+        for old in png_dir.glob("*.png"):
+            if old.stem not in valid_ids:
+                old.unlink()
 
-    widths = {}
+    dim_path = ROOT / "assets" / "dimensions.json"
+    dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
+    widths = dims.get("signature-art", {}) if only_group else {}
+    targets = [b for b in BADGES if (not only_group or b["group"] == only_group)]
+
     with sync_playwright() as p:
         exe_candidates = [
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -1366,7 +1370,7 @@ def render_signature_pack():
         page = browser.new_page(viewport={"width": 1600, "height": CANVAS_H}, device_scale_factor=2)
         page.set_content(f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body>{SHARED_DEFS}<div id='mount'></div></body></html>")
 
-        for b in BADGES:
+        for b in targets:
             snippet = render_signature_html(b)
             page.evaluate("(html) => { document.getElementById('mount').innerHTML = html; }", snippet)
             el = page.locator("#badge")
@@ -1376,12 +1380,12 @@ def render_signature_pack():
 
         browser.close()
 
-    dim_path = ROOT / "assets" / "dimensions.json"
-    dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
     dims["signature-art"] = widths
     dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
-    print(f"Done signature-art: {len(BADGES)} full-bleed 128px sculptural PNG badges!")
+    print(f"Done signature-art: {len(targets)} full-bleed 128px sculptural PNG badges!")
 
 
 if __name__ == "__main__":
-    render_signature_pack()
+    import sys
+    grp = sys.argv[2] if len(sys.argv) >= 3 and sys.argv[1] == "--group" else None
+    render_signature_pack(grp)

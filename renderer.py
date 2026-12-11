@@ -284,57 +284,49 @@ def build_badge_html(badge: dict, style: str) -> str:
     sub_font_cls = "font-cjk" if is_cjk_sub else "font-din"
 
     # =========================================================================
-    # STYLE 1: CINEMA GLASS (影院暗黑微光胶囊)
+    # STYLE 1: GLASS (真·液态玻璃胶囊 — Full semicircular pill, zero harsh outline!)
     # =========================================================================
     if style == "cinema-glass":
-        icon_svg = get_icon_svg(icon_key, accent, accent2, size=42, uid=f"cg_{bid}")
-        # Subtle metallic text for gold / prism tiers
+        icon_svg = get_icon_svg(icon_key, accent, accent2, size=48, uid=f"cg_{bid}")
         if tier == "gold":
-            txt_style = "background: linear-gradient(180deg, #FFFDF5 0%, #FCE5A8 55%, #E6B84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
-            border_rgba = f"{accent}B8"
-            glow = f"0 0 18px {accent}38, 0 6px 14px rgba(0,0,0,0.58), inset 0 1.5px 0 rgba(255,248,225,0.34)"
-        elif tier == "prism":
-            txt_style = "color: #FFFFFF;"
-            border_rgba = f"{accent}AA"
-            glow = f"0 0 18px {accent}34, 0 6px 14px rgba(0,0,0,0.58), inset 0 1.5px 0 rgba(255,255,255,0.26)"
+            txt_style = "background: linear-gradient(180deg, #FFFFFF 0%, #FDE68A 65%, #F59E0B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
         elif tier == "warn":
             txt_style = "color: #FFE4E6;"
-            border_rgba = f"{accent}B0"
-            glow = f"0 0 16px {accent}30, 0 6px 14px rgba(0,0,0,0.58), inset 0 1.5px 0 rgba(255,200,210,0.24)"
         else:
-            txt_style = "color: #F8FAFC;"
-            border_rgba = f"{accent}82"
-            glow = f"0 0 14px {accent}22, 0 6px 14px rgba(0,0,0,0.55), inset 0 1.5px 0 rgba(255,255,255,0.22)"
+            txt_style = "color: #FFFFFF;"
 
         sub_html = ""
         if sub:
-            sub_fs = "26px" if is_cjk_sub else "27px"
+            sub_fs = "28px" if is_cjk_sub else "30px"
             sub_html = f"""
-            <span style="width:2px;height:40px;background:linear-gradient(180deg,transparent,{accent}99,transparent);margin:0 16px;flex-shrink:0;"></span>
-            <span class="{sub_font_cls}" style="font-size:{sub_fs};font-weight:700;letter-spacing:0.06em;color:{accent};line-height:1;white-space:nowrap;">{sub}</span>
+            <span class="{sub_font_cls}" style="font-size:{sub_fs};font-weight:700;letter-spacing:0.06em;color:{accent};margin-left:14px;opacity:0.95;line-height:1;white-space:nowrap;">{sub}</span>
             """
 
-        main_fs = "44px" if is_cjk_main else "48px"
+        main_fs = "48px" if is_cjk_main else "54px"
+        # True full-pill capsule: border-radius: 9999px, airy VisionOS liquid glass sheen, NO heavy border!
         return f"""
         <div class="stage" id="badge">
           <div style="
             position:relative;
             display:inline-flex;
             align-items:center;
-            height:96px;
-            padding:0 28px 0 22px;
-            border-radius:26px;
+            height:108px;
+            padding:0 38px 0 30px;
+            border-radius:9999px;
             background:
-              radial-gradient(ellipse 55% 90% at 14% 50%, {accent}2B 0%, transparent 72%),
-              linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 44%, rgba(0,0,0,0.0) 45%),
-              linear-gradient(165deg, rgba(24,28,39,0.94) 0%, rgba(11,13,20,0.97) 100%);
-            border: 2.2px solid {border_rgba};
-            box-shadow: {glow};
+              radial-gradient(ellipse 65% 110% at 16% 50%, {accent}42 0%, transparent 72%),
+              linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 44%, rgba(255,255,255,0.02) 52%, rgba(255,255,255,0.07) 100%),
+              rgba(18, 22, 34, 0.72);
+            border: 1.5px solid rgba(255,255,255,0.24);
+            box-shadow:
+              inset 0 2px 1px rgba(255,255,255,0.34),
+              inset 0 -2px 4px rgba(0,0,0,0.35),
+              0 6px 16px rgba(0,0,0,0.45);
           ">
-            <span style="display:inline-flex;align-items:center;justify-content:center;margin-right:15px;filter:drop-shadow(0 0 8px {accent}55);flex-shrink:0;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;margin-right:16px;filter:drop-shadow(0 0 10px {accent}75);flex-shrink:0;">
               {icon_svg}
             </span>
-            <span class="{main_font_cls}" style="font-size:{main_fs};font-weight:700;letter-spacing:0.03em;line-height:1;white-space:nowrap;{txt_style}">{label}</span>
+            <span class="{main_font_cls}" style="font-size:{main_fs};font-weight:700;letter-spacing:0.02em;line-height:1;white-space:nowrap;{txt_style}">{label}</span>
             {sub_html}
           </div>
         </div>
@@ -422,28 +414,23 @@ def build_badge_html(badge: dict, style: str) -> str:
         """
 
     # =========================================================================
-    # STYLE 3: STUDIO PRO TAG (高端极简双色块 — 监视器/专业工程风)
+    # STYLE 3: SIMPLE (去框极简双色 — Frameless duo-tone chip + floating crisp text!)
     # =========================================================================
     else:
         ink = contrast_ink(accent)
-        # Left chamber shows high-contrast vector icon OR compact tag_left if resolution/fps/dv-profile
         use_text_left = badge["group"] in ("gr", "gdv", "gfps", "gc") or badge["id"] in ("aud-atmos-thd", "aud-atmos-ddp", "ed-imax-e")
         if use_text_left and tag_left:
-            left_fs = "34px" if len(tag_left) <= 3 else "28px"
+            left_fs = "42px" if len(tag_left) <= 3 else "34px"
             left_cls = "font-cjk" if has_cjk(tag_left) else "font-din"
-            left_content = f'<span class="{left_cls}" style="font-size:{left_fs};font-weight:800;letter-spacing:0.04em;color:{ink};line-height:1;white-space:nowrap;">{tag_left}</span>'
-            left_pad = "0 20px"
-            # For resolution/fps/channels/atmos combo, show the complementary text on the right!
+            left_content = f'<span class="{left_cls}" style="font-size:{left_fs};font-weight:800;letter-spacing:0.03em;color:{ink};line-height:1;white-space:nowrap;">{tag_left}</span>'
+            left_pad = "0 22px"
             if badge["group"] == "gr":
                 right_text = sub if (sub and sub != tag_left) else label
                 right_is_cjk = has_cjk(right_text)
             elif badge["group"] == "gdv":
-                # e.g., left=P7, right=DV FEL or DOLBY VISION
                 right_text = label.replace(f" {tag_left}", "").replace(tag_left, "").strip()
                 if right_text == "DV" or not right_text:
-                    right_text = "DOLBY VISION"
-                elif right_text.startswith("DV "):
-                    right_text = right_text
+                    right_text = "VISION"
                 right_is_cjk = False
             elif badge["group"] == "gfps":
                 right_text = label
@@ -458,57 +445,46 @@ def build_badge_html(badge: dict, style: str) -> str:
                 right_text = label
                 right_is_cjk = is_cjk_main
         else:
-            left_icon = get_icon_svg(icon_key, ink, ink, size=40, uid=f"sp_{bid}")
+            left_icon = get_icon_svg(icon_key, ink, ink, size=48, uid=f"sp_{bid}")
             left_content = f'<span style="display:inline-flex;align-items:center;justify-content:center;">{left_icon}</span>'
             left_pad = "0 18px"
             right_text = f"{label} {sub}".strip() if (sub and len(label) + len(sub) <= 10 and not has_cjk(sub)) else label
             right_is_cjk = has_cjk(right_text)
 
         right_cls = "font-cjk" if right_is_cjk else "font-din"
-        right_fs = "40px" if right_is_cjk else "44px"
-        # Special case for HDR prism icon in studio-pro so prism keeps colorful bars on dark tint!
-        if icon_key == "prism" and not use_text_left:
-            left_bg = "linear-gradient(160deg, #1E2433 0%, #10131C 100%)"
-            left_icon = get_icon_svg(icon_key, accent, accent2, size=42, uid=f"sp_{bid}")
-            left_content = f'<span style="display:inline-flex;align-items:center;justify-content:center;">{left_icon}</span>'
-            divider = f"border-right: 2px solid {accent}88;"
-        else:
-            left_bg = f"linear-gradient(155deg, {accent} 0%, {accent2} 100%)"
-            divider = ""
+        right_fs = "52px" if right_is_cjk else "58px"
 
+        if icon_key == "prism" and not use_text_left:
+            chip_bg = "rgba(255,255,255,0.10)"
+            left_icon = get_icon_svg(icon_key, accent, accent2, size=50, uid=f"sp_{bid}")
+            left_content = f'<span style="display:inline-flex;align-items:center;justify-content:center;">{left_icon}</span>'
+        else:
+            chip_bg = f"linear-gradient(145deg, {accent} 0%, {accent2} 100%)"
+
+        # ZERO outer box! Crisp left accent pill/badge + frameless bold floating text!
         return f"""
         <div class="stage" id="badge">
           <div style="
             display:inline-flex;
-            align-items:stretch;
-            height:90px;
-            border-radius:16px;
-            overflow:hidden;
-            border: 2.2px solid {accent}CC;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.55), 0 0 12px {accent}22;
-            background: #0F121A;
+            align-items:center;
+            gap:18px;
+            padding:0 10px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
           ">
             <div style="
               display:inline-flex;
               align-items:center;
               justify-content:center;
+              height:84px;
+              min-width:84px;
               padding:{left_pad};
-              min-width:74px;
-              background:{left_bg};
-              {divider}
+              border-radius:22px;
+              background:{chip_bg};
               flex-shrink:0;
             ">
               {left_content}
             </div>
-            <div style="
-              display:inline-flex;
-              align-items:center;
-              justify-content:center;
-              padding:0 24px 0 22px;
-              background: linear-gradient(180deg, #191E2A 0%, #0E1118 100%);
-            ">
-              <span class="{right_cls}" style="font-size:{right_fs};font-weight:700;letter-spacing:0.04em;color:#F8FAFC;line-height:1;white-space:nowrap;">{right_text}</span>
-            </div>
+            <span class="{right_cls}" style="font-size:{right_fs};font-weight:700;letter-spacing:0.03em;color:#F8FAFC;line-height:1;white-space:nowrap;">{right_text}</span>
           </div>
         </div>
         """
