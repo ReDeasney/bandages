@@ -14,7 +14,13 @@ from pathlib import Path
 from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
-STYLES = ["signature-art", "cinema-glass", "floating-logo", "studio-pro", "pixel-retro"]
+STYLES = [
+    ("signature-art", "Signature"),
+    ("cinema-glass",  "Glass"),
+    ("floating-logo", "Floating"),
+    ("studio-pro",    "Simple"),
+    ("pixel-retro",   "Pixel"),
+]
 
 
 def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str) -> str:
@@ -55,23 +61,27 @@ def generate_jsons(repo: str, branch: str):
         for g in GROUPS
     ]
 
-    # Clean old presets folder files before regenerating
+    # Clean short-name directories (root + cdn/) AND legacy presets/ for compatibility
     presets_dir = ROOT / "presets"
+    cdn_dir = ROOT / "cdn"
+    cdn_dir.mkdir(parents=True, exist_ok=True)
     for sub in ("raw", "cdn", "svg", "cdn-svg"):
         (presets_dir / sub).mkdir(parents=True, exist_ok=True)
     for stale in presets_dir.glob("*.json"):
         stale.unlink()
 
     count = 0
-    for style in STYLES:
-        # 1. Default PNG (GitHub Raw) -> root + presets/raw/
+    for style, short_name in STYLES:
+        # 1. Default PNG (GitHub Raw) -> root short name (e.g. Simple.json) + legacy badges-*.json
         raw_png = json.dumps(build_payload(repo, branch, "raw", "png", style, nuvio_groups), ensure_ascii=False, indent=2)
+        (ROOT / f"{short_name}.json").write_text(raw_png, encoding="utf-8")
         (ROOT / f"badges-{style}.json").write_text(raw_png, encoding="utf-8")
         (presets_dir / "raw" / f"badges-{style}.json").write_text(raw_png, encoding="utf-8")
         count += 1
 
-        # 2. CDN PNG (jsDelivr) -> presets/cdn/
+        # 2. CDN PNG (jsDelivr) -> cdn/{short_name}.json + presets/cdn/badges-*.json
         cdn_png = json.dumps(build_payload(repo, branch, "jsdelivr", "png", style, nuvio_groups), ensure_ascii=False, indent=2)
+        (cdn_dir / f"{short_name}.json").write_text(cdn_png, encoding="utf-8")
         (presets_dir / "cdn" / f"badges-{style}.json").write_text(cdn_png, encoding="utf-8")
         count += 1
 
@@ -85,7 +95,7 @@ def generate_jsons(repo: str, branch: str):
             (presets_dir / "cdn-svg" / f"badges-{style}.json").write_text(cdn_svg, encoding="utf-8")
             count += 1
 
-    print(f"Generated {count} JSON presets (Raw PNG, jsDelivr PNG, Raw SVG, jsDelivr SVG for all 3 styles) for '{repo}@{branch}'.")
+    print(f"Generated {count} JSON presets (including short names: Signature/Glass/Floating/Simple/Pixel) for '{repo}@{branch}'.")
 
 
 def simulate_nuvio_match(title: str):
@@ -129,7 +139,7 @@ def run_regex_tests():
         ),
         (
             "Severance.S02E01.2160p.ATVP.WEB-DL.DDP5.1.Atmos.DV.P8.1.HDR10+.AV1.10bit-NTb",
-            {"res-4k", "src-web-dl", "vis-dv-hdr10p", "dv-p8", "vc-av1", "bd-10bit", "aud-atmos-ddp", "ch-51", "sp-apple"},
+            {"res-4k", "src-web-dl", "vis-dv-hdr10p", "dv-p81", "vc-av1", "bd-10bit", "aud-atmos-ddp", "ch-51", "sp-apple"},
         ),
         (
             "Stranger.Things.S04.2160p.NF.WEB-DL.HDR10.H265.DDP5.1.Atmos.Multi-FLUX",
@@ -162,6 +172,39 @@ def run_regex_tests():
         (
             "BBC.Planet.Earth.III.2160p.HDTV.HLG.50fps.HEVC.10bit.AAC.2.0.ENG",
             {"res-4k", "src-hdtv", "vis-hlg", "vc-hevc", "bd-10bit", "aud-aac", "ch-20", "fps-50", "lang-en"},
+        ),
+        # Grand Slam new format tests
+        (
+            "Blade.Runner.2049.2160p.UHD.BDMV.BD100.BT.2020.DV.P7.MEL.HDR10+.Auro-3D.9.1.6.HEVC.12bit.上译.简英双语",
+            {"res-4k", "src-uhd-bdmv", "disc-bd100", "cs-bt2020", "vis-dv-hdr10p", "dv-p7-mel", "aud-auro3d", "ch-916", "vc-hevc", "bd-12bit", "lang-shangyi", "sub-chs-eng"},
+        ),
+        (
+            "Spider-Man.2023.2160p.BCORE.WEB-DL.IMAX.Enhanced.DTS-X.Master.Audio.7.1.2.DCI-P3.VVC.10bit.官译",
+            {"res-4k", "src-web-dl", "sp-bcore", "ed-imax-e", "aud-dtsx-ma", "ch-712", "cs-dcip3", "vc-vvc", "bd-10bit", "sub-official"},
+        ),
+        (
+            "Mad.Max.Fury.Road.Black.and.White.2160p.BluRay.BD66.HDR10.ALAC.5.1.4.4:4:4.FRA.简繁内封",
+            {"res-4k", "src-uhd-bluray", "disc-bd66", "vis-hdr10", "aud-alac", "ch-514", "cs-444", "lang-fr", "sub-chs-cht", "ed-bw"},
+        ),
+        (
+            "Pulp.Fiction.1994.35mm.Scan.1080p.BluRay.DTS-HD.MA.5.1.AVC.ENG",
+            {"res-1080p", "src-bluray", "ed-film", "aud-dtshd-ma", "ch-51", "vc-avc", "lang-en"},
+        ),
+        (
+            "狂飙.2023.4K.UHDTV.CCTV4K.HDR.Vivid.HE-AAC.5.1.60fps.公映国语.RAW",
+            {"res-4k", "src-uhdtv", "sp-cctv", "vis-hdr-vivid", "aud-heaac", "ch-51", "fps-60", "lang-theatrical-zh", "sub-raw"},
+        ),
+        (
+            "Evangelion.1080p.SeaDex.BD50.BluRay.FLAC.2.0.10bit.HEVC.JPN.无字幕",
+            {"res-1080p", "src-bluray", "disc-bd50", "ed-seadex", "aud-flac", "ch-20", "bd-10bit", "vc-hevc", "lang-ja", "sub-raw"},
+        ),
+        (
+            "Star.Wars.1977.480p.LaserDisc.LPCM.2.0.MPEG-2.ENG",
+            {"res-480p", "src-laserdisc", "aud-lpcm", "ch-20", "vc-mpeg2", "lang-en"},
+        ),
+        (
+            "庆余年.2024.2160p.WeTV.WEB-DL.HDR10+.Adaptive.Dolby.AC-4.5.1.H265.台配.繁英双语",
+            {"res-4k", "src-web-dl", "sp-wetv", "vis-hdr10p-adapt", "aud-ac4", "ch-51", "vc-hevc", "lang-tw", "sub-cht-eng"},
         ),
     ]
 

@@ -1,16 +1,13 @@
 """
-CineBadges — Style 5: Signature Art (影院典藏艺术版)
-Zero-template, family-by-family individually art-directed cinema logos!
-Every single badge fills 85-95% of vertical canvas height with bespoke typography,
-mixed weights (ultra-bold + hairline, wide + condensed, knockout blocks, superscripts),
-lush prismatic/metallic shading, and authentic cinema brand silhouettes.
-
-Renders crisp 144px-height transparent RGBA PNGs + clean standalone SVGs.
+CineBadges Grand Slam — Style 5: Signature Art (200 枚影院艺术品牌标)
+Zero-template, family-by-family individually art-directed sculptural cinema logos!
+Every single badge is rendered at 2x scale, pixel-tight cropped, and normalized to
+128px height (~94% full-bleed vertical fill) so it stays bold, spacious, and razor-sharp
+at 22-26dp in-app display height.
 """
 
 import os
 import json
-import math
 import html as html_lib
 from pathlib import Path
 from PIL import Image
@@ -21,63 +18,24 @@ ROOT = Path(__file__).resolve().parent
 CANVAS_H = 180
 TARGET_H = 128
 
-# Shared SVG <defs> with lush studio-grade gradients & glow filters
 SHARED_DEFS = """
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
-    <linearGradient id="sg-gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFF7D1"/>
-      <stop offset="45%" stop-color="#F6C851"/>
-      <stop offset="100%" stop-color="#C88212"/>
-    </linearGradient>
-    <linearGradient id="sg-prism-h" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FF3B5C"/>
-      <stop offset="22%" stop-color="#FF9F1C"/>
-      <stop offset="46%" stop-color="#FFE66D"/>
-      <stop offset="68%" stop-color="#2EC4B6"/>
-      <stop offset="86%" stop-color="#3A86FF"/>
-      <stop offset="100%" stop-color="#C77DFF"/>
-    </linearGradient>
-    <linearGradient id="sg-prism-diag" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF4D6D"/>
-      <stop offset="28%" stop-color="#FFB703"/>
-      <stop offset="56%" stop-color="#38D39F"/>
-      <stop offset="82%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#C084FC"/>
-    </linearGradient>
     <linearGradient id="sg-blue-bd" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="55%" stop-color="#0284C7"/>
       <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="sg-dts-orange" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD166"/>
-      <stop offset="50%" stop-color="#F77F00"/>
-      <stop offset="100%" stop-color="#D62828"/>
+    <linearGradient id="sg-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7D1"/>
+      <stop offset="50%" stop-color="#F6C851"/>
+      <stop offset="100%" stop-color="#C88212"/>
     </linearGradient>
-    <linearGradient id="sg-dv-violet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="45%" stop-color="#E9D5FF"/>
-      <stop offset="100%" stop-color="#A855F7"/>
-    </linearGradient>
-    <linearGradient id="sg-silver" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="65%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#94A3B8"/>
-    </linearGradient>
-    <linearGradient id="sg-emerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="55%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-    <linearGradient id="sg-vivid" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FF5E9C"/>
-      <stop offset="50%" stop-color="#FFB347"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
-    </linearGradient>
-    <linearGradient id="sg-crimson" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF6B81"/>
-      <stop offset="100%" stop-color="#BE123C"/>
+    <linearGradient id="sg-prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="33%" stop-color="#FFB703"/>
+      <stop offset="66%" stop-color="#2EC4B6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
     </linearGradient>
   </defs>
 </svg>
@@ -109,9 +67,6 @@ html, body {
 """
 
 
-# ---------------------------------------------------------------------------
-# Sculptural Reusable Sub-Marks (Hand-Drawn Vector Art)
-# ---------------------------------------------------------------------------
 def svg_dolby_dd(h=54, fill="#FFFFFF"):
     w = int(round(h * 1.38))
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 76 54" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -121,7 +76,6 @@ def svg_dolby_dd(h=54, fill="#FFFFFF"):
 
 
 def svg_dts_rings(h=54):
-    """Iconic 3D stacked elliptical luminous orange acoustic rings (DTS-HD / DTS)."""
     w = int(round(h * 1.48))
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 88 58" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -140,17 +94,12 @@ def svg_dts_rings(h=54):
 
 
 def svg_hdr_ribbon(h=66):
-    """Lush overlapping spectral wave ribbon (HDR10+)."""
     w = int(round(h * 1.35))
     bars = [
-        (4, 20, 9, 34, "#D9264E"),
-        (13, 15, 9, 44, "#F45B2A"),
-        (22, 11, 9, 52, "#F7981D"),
-        (31, 8, 9, 58, "#FCD12A"),
-        (40, 5, 9, 64, "#7ED957"),
-        (49, 8, 9, 58, "#1EC8B8"),
-        (58, 12, 9, 50, "#2B8CFF"),
-        (67, 17, 9, 40, "#8E5BFF"),
+        (4, 20, 9, 34, "#D9264E"), (13, 15, 9, 44, "#F45B2A"),
+        (22, 11, 9, 52, "#F7981D"), (31, 8, 9, 58, "#FCD12A"),
+        (40, 5, 9, 64, "#7ED957"), (49, 8, 9, 58, "#1EC8B8"),
+        (58, 12, 9, 50, "#2B8CFF"), (67, 17, 9, 40, "#8E5BFF"),
     ]
     rects = "".join(
         f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3.2" fill="{c}" opacity="0.94"/>'
@@ -160,15 +109,7 @@ def svg_hdr_ribbon(h=66):
 
 
 def svg_hdr_star(h=62):
-    """Sculptural 6-petal luminous prismatic light-burst star (HDR10 / HDR)."""
-    petals = [
-        (0, "#FF4D6D"),
-        (60, "#FF9F1C"),
-        (120, "#FFE066"),
-        (180, "#2EC4B6"),
-        (240, "#3A86FF"),
-        (300, "#B5179E"),
-    ]
+    petals = [(0, "#FF4D6D"), (60, "#FF9F1C"), (120, "#FFE066"), (180, "#2EC4B6"), (240, "#3A86FF"), (300, "#B5179E")]
     g = "".join(
         f'<ellipse cx="36" cy="16" rx="8.5" ry="17" fill="{c}" opacity="0.92" transform="rotate({deg} 36 36)"/>'
         for deg, c in petals
@@ -177,7 +118,6 @@ def svg_hdr_star(h=62):
 
 
 def svg_bluray_swoosh(h=52):
-    """Iconic flowing Blu-ray curved 'b' & optical disc arc."""
     w = int(round(h * 1.45))
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -193,10 +133,15 @@ def svg_bluray_swoosh(h=52):
 
 
 def svg_surround_dome(ch_text: str, accent: str, height_dots: int = 0):
-    """Sculptural acoustic surround headphone/dome arching around channel numerals!"""
-    is_spatial = height_dots > 0
     dots = ""
-    if is_spatial:
+    if height_dots == 4:
+        dots = (
+            f'<circle cx="34" cy="18" r="5" fill="{accent}"/>'
+            f'<circle cx="58" cy="8" r="4.8" fill="#FFFFFF"/>'
+            f'<circle cx="82" cy="8" r="4.8" fill="#FFFFFF"/>'
+            f'<circle cx="106" cy="18" r="5" fill="{accent}"/>'
+        )
+    elif height_dots > 0:
         dots = (
             f'<circle cx="44" cy="14" r="5" fill="{accent}"/>'
             f'<circle cx="96" cy="14" r="5" fill="{accent}"/>'
@@ -206,24 +151,17 @@ def svg_surround_dome(ch_text: str, accent: str, height_dots: int = 0):
     return f"""
     <svg width="146" height="106" viewBox="0 0 140 102" fill="none" xmlns="http://www.w3.org/2000/svg">
       {dots}
-      <!-- Outer surround arch -->
       <path d="M22 76C22 44 43 22 70 22C97 22 118 44 118 76" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
-      <!-- Inner sound wave arcs -->
       <path d="M32 75C32 51 49 34 70 34C91 34 108 51 108 75" stroke="{accent}" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
-      <!-- Left & Right driver pods -->
       <rect x="8" y="60" width="12" height="30" rx="6" fill="{accent}"/>
       <rect x="23" y="54" width="9" height="38" rx="4.5" fill="#FFFFFF"/>
       <rect x="120" y="60" width="12" height="30" rx="6" fill="{accent}"/>
       <rect x="108" y="54" width="9" height="38" rx="4.5" fill="#FFFFFF"/>
-      <!-- Channel number nestled cleanly inside dome -->
       <text x="70" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Bahnschrift, Arial Black, sans-serif" font-size="{fs}" font-weight="800" letter-spacing="0.5">{ch_text}</text>
     </svg>
     """
 
 
-# ---------------------------------------------------------------------------
-# Individual Art-Directed Badge Builders (Bespoke per family & flagship!)
-# ---------------------------------------------------------------------------
 def render_signature_html(badge: dict) -> str:
     bid = badge["id"]
     grp = badge["group"]
@@ -231,7 +169,7 @@ def render_signature_html(badge: dict) -> str:
     accent2 = badge["accent2"]
 
     # =========================================================================
-    # 1. RESOLUTION — Sculptural Blu-ray Slipcover / Broadcast Stamp Wordmarks
+    # 1. RESOLUTION
     # =========================================================================
     if bid == "res-8k":
         return """<div class="wrap" id="badge">
@@ -266,7 +204,7 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid in ("res-1080p", "res-720p", "res-576p", "res-480p", "res-360p"):
+    if grp == "gr":
         num_map = {
             "res-1080p": ("1080", "FULL", "HD", "#FFFFFF", "#38BDF8"),
             "res-720p":  ("720",  "READY", "HD", "#F1F5F9", "#94A3B8"),
@@ -286,12 +224,12 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 2. SOURCE & RELEASE — Authentic Disc Plaques, Swooshes & Master Seals
+    # 2. SOURCE & RELEASE
     # =========================================================================
     if bid == "src-uhd-remux":
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;flex-direction:column;align-items:center;">
-            <div style="display:flex;align-items:center;gap:0;border-radius:10px;overflow:hidden;border:2.5px solid #38BDF8;">
+            <div style="display:flex;align-items:center;border-radius:10px;overflow:hidden;border:2.5px solid #38BDF8;">
               <span class="f-wide" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFFFFF;font-size:38px;padding:4px 16px;letter-spacing:0.06em;line-height:1;">ULTRA HD</span>
               <span class="f-wide" style="background:linear-gradient(135deg,#FFF3B0,#F5C451);color:#090D16;font-size:38px;padding:4px 16px;letter-spacing:0.06em;line-height:1;">REMUX</span>
             </div>
@@ -316,6 +254,14 @@ def render_signature_html(badge: dict) -> str:
               <span class="f-wide" style="font-size:58px;letter-spacing:0.05em;background:linear-gradient(180deg,#FFFFFF 0%,#BAE6FD 65%,#38BDF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">REMUX</span>
               <span class="f-din" style="font-size:19px;font-weight:700;letter-spacing:0.28em;color:#7DD3FC;margin-top:5px;">BLU-RAY LOSSLESS</span>
             </div>
+          </div>
+        </div>"""
+
+    if bid == "src-dvd-remux":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="font-size:52px;font-style:italic;color:#CBD5E1;line-height:1;">DVD</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,#E2E8F0,#60A5FA);color:#090D16;font-size:40px;padding:5px 14px;border-radius:9px;line-height:1;letter-spacing:0.05em;">REMUX</span>
           </div>
         </div>"""
 
@@ -348,7 +294,6 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     if bid == "src-uhd-bluray":
-        # Authentic Ultra HD Blu-ray blue plaque + italic Blu-ray underneath!
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;flex-direction:column;align-items:center;">
             <div class="f-wide" style="background:linear-gradient(180deg,#1CB5F0 0%,#0284C7 100%);color:#06121E;font-size:44px;padding:6px 22px;border-radius:10px;letter-spacing:0.04em;line-height:1;box-shadow:inset 0 2px 0 rgba(255,255,255,0.45);">ULTRA HD</div>
@@ -364,10 +309,11 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid in ("src-web-dl", "src-webrip"):
-        tag = "DL" if bid == "src-web-dl" else "RIP"
-        c_top = "#2DD4BF" if bid == "src-web-dl" else "#38BDF8"
-        c_bot = "#0D9488" if bid == "src-web-dl" else "#0284C7"
+    if bid in ("src-web-dl", "src-webrip", "src-web"):
+        tag = {"src-web-dl": "DL", "src-webrip": "RIP", "src-web": "STREAM"}[bid]
+        c_top = {"src-web-dl": "#2DD4BF", "src-webrip": "#38BDF8", "src-web": "#67E8F9"}[bid]
+        c_bot = {"src-web-dl": "#0D9488", "src-webrip": "#0284C7", "src-web": "#0891B2"}[bid]
+        tfs = "38px" if tag == "STREAM" else "52px"
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:8px;">
             <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
@@ -376,20 +322,24 @@ def render_signature_html(badge: dict) -> str:
               <circle cx="27" cy="40" r="6" fill="#FFFFFF"/>
             </svg>
             <span class="f-wide" style="font-size:62px;color:#FFFFFF;letter-spacing:0.02em;line-height:1;">WEB</span>
-            <span class="f-wide" style="background:linear-gradient(135deg,{c_top},{c_bot});color:#041517;font-size:52px;padding:6px 15px;border-radius:12px;line-height:1;letter-spacing:0.03em;">{tag}</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,{c_top},{c_bot});color:#041517;font-size:{tfs};padding:6px 15px;border-radius:12px;line-height:1;letter-spacing:0.03em;">{tag}</span>
           </div>
         </div>"""
 
-    if bid == "src-hdtv":
-        # Stylized slanted luminous green-lime broadcast emblem (refined HDTV!)
-        return """<div class="wrap" id="badge">
+    if bid in ("src-uhdtv", "src-hdtv"):
+        is_uhd = bid == "src-uhdtv"
+        box_txt = "UHD" if is_uhd else "HD"
+        grad = "linear-gradient(135deg,#6EE7B7 0%,#22D3EE 55%,#0284C7 100%)" if is_uhd else "linear-gradient(135deg,#D9F99D 0%,#84CC16 55%,#16A34A 100%)"
+        sub_c = "#67E8F9" if is_uhd else "#A3E635"
+        sub_t = "4K BROADCAST" if is_uhd else "BROADCAST"
+        return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
-            <div style="position:relative;background:linear-gradient(135deg,#D9F99D 0%,#84CC16 55%,#16A34A 100%);padding:8px 18px;border-radius:12px;transform:skewX(-10deg);box-shadow:inset 0 2px 0 rgba(255,255,255,0.5);">
-              <span class="f-wide" style="display:inline-block;transform:skewX(10deg);font-size:52px;color:#0A1806;line-height:1;letter-spacing:0.02em;">HD</span>
+            <div style="background:{grad};padding:8px 18px;border-radius:12px;transform:skewX(-10deg);box-shadow:inset 0 2px 0 rgba(255,255,255,0.5);">
+              <span class="f-wide" style="display:inline-block;transform:skewX(10deg);font-size:50px;color:#081612;line-height:1;letter-spacing:0.02em;">{box_txt}</span>
             </div>
             <div style="display:flex;flex-direction:column;line-height:0.9;">
               <span class="f-wide" style="font-size:56px;color:#FFFFFF;letter-spacing:0.04em;">TV</span>
-              <span class="f-din" style="font-size:17px;font-weight:700;letter-spacing:0.24em;color:#A3E635;margin-top:3px;">BROADCAST</span>
+              <span class="f-din" style="font-size:17px;font-weight:700;letter-spacing:0.2em;color:{sub_c};margin-top:3px;">{sub_t}</span>
             </div>
           </div>
         </div>"""
@@ -414,20 +364,88 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid == "src-cam":
+    if bid == "src-laserdisc":
         return """<div class="wrap" id="badge">
-          <div style="display:inline-flex;align-items:center;gap:12px;border:3px solid #FB7185;border-radius:12px;padding:8px 18px;background:rgba(190,18,60,0.22);">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M20 4L37 35H3L20 4Z" stroke="#FB7185" stroke-width="3.5" stroke-linejoin="round" fill="rgba(251,113,133,0.18)"/>
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="url(#sg-prism)" stroke-width="5"/>
+              <circle cx="32" cy="32" r="18" stroke="#F5C451" stroke-width="2" opacity="0.6"/>
+              <circle cx="32" cy="32" r="8" fill="#F5C451"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.9;">
+              <span class="f-gill" style="font-size:48px;font-weight:700;font-style:italic;background:linear-gradient(90deg,#FFF5B8,#F5C451,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">LaserDisc</span>
+              <span class="f-din" style="font-size:17px;font-weight:700;letter-spacing:0.3em;color:#CBD5E1;margin-top:4px;">ANALOG ARCHIVE</span>
+            </div>
+          </div>
+        </div>"""
+
+    if bid == "src-vhs":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;flex-direction:column;align-items:center;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <span style="width:26px;height:7px;background:#EF4444;border-radius:2px;"></span>
+                <span style="width:26px;height:7px;background:#F97316;border-radius:2px;"></span>
+                <span style="width:26px;height:7px;background:#FACC15;border-radius:2px;"></span>
+              </div>
+              <span class="f-wide" style="font-size:66px;color:#FFFFFF;letter-spacing:0.08em;line-height:0.9;">VHS</span>
+            </div>
+          </div>
+        </div>"""
+
+    if bid in ("src-hc", "src-scr", "src-tc", "src-ts", "src-cam"):
+        wmap = {
+            "src-hc":  ("HC SUB", "BURN-IN", "#F59E0B"),
+            "src-scr": ("SCR", "SCREENER", "#FB7185"),
+            "src-tc":  ("TC", "TELECINE", "#FB7185"),
+            "src-ts":  ("TS", "TELESYNC", "#FB7185"),
+            "src-cam": ("CAM", "HDCAM", "#F43F5E"),
+        }
+        w1, w2, wc = wmap[bid]
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;border:3px solid {wc};border-radius:12px;padding:7px 16px;background:rgba(190,18,60,0.22);">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <path d="M20 4L37 35H3L20 4Z" stroke="{wc}" stroke-width="3.5" stroke-linejoin="round" fill="rgba(251,113,133,0.18)"/>
               <rect x="18" y="15" width="4" height="10" rx="2" fill="#FFE4E6"/>
               <circle cx="20" cy="30" r="2.4" fill="#FFE4E6"/>
             </svg>
-            <span class="f-wide" style="font-size:46px;color:#FFE4E6;letter-spacing:0.05em;line-height:1;">CAM·TS</span>
+            <div style="display:flex;flex-direction:column;line-height:0.92;">
+              <span class="f-wide" style="font-size:44px;color:#FFE4E6;letter-spacing:0.05em;">{w1}</span>
+              <span class="f-din" style="font-size:16px;font-weight:700;letter-spacing:0.2em;color:{wc};margin-top:3px;">{w2}</span>
+            </div>
           </div>
         </div>"""
 
     # =========================================================================
-    # 3. DYNAMIC RANGE & HDR — Explosive Prismatic Ribbons, Stars & Official Dolby
+    # 3. BLU-RAY DISC CAPACITY (BD100 / BD66 / BD50 / BD25)
+    # =========================================================================
+    if grp == "gdisc":
+        dcfg = {
+            "disc-bd100": ("100", "TRIPLE LAYER", "#F5C451", "#38BDF8"),
+            "disc-bd66":  ("66",  "DUAL LAYER UHD", "#38BDF8", "#6366F1"),
+            "disc-bd50":  ("50",  "DUAL LAYER", "#60A5FA", "#2563EB"),
+            "disc-bd25":  ("25",  "SINGLE LAYER", "#CBD5E1", "#64748B"),
+        }
+        cap, dsub, c1, c2 = dcfg[bid]
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="{c1}" stroke-width="4.5" fill="rgba(56,189,248,0.1)"/>
+              <circle cx="32" cy="32" r="10" stroke="{c2}" stroke-width="3.5"/>
+              <path d="M44 16L38 24M20 48L26 40" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.88;">
+              <div style="display:flex;align-items:baseline;">
+                <span class="f-wide" style="font-size:56px;color:#FFFFFF;letter-spacing:0.02em;">BD</span>
+                <span class="f-wide" style="font-size:58px;background:linear-gradient(180deg,#FFFFFF,{c1});-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-left:3px;">{cap}</span>
+              </div>
+              <span class="f-din" style="font-size:16px;font-weight:700;letter-spacing:0.18em;color:{c1};margin-top:4px;">{dsub}</span>
+            </div>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 4. DYNAMIC RANGE & 3D
     # =========================================================================
     if bid in ("vis-dv-hdr10p", "vis-dv-hdr10"):
         hdr_t = "HDR10+" if bid == "vis-dv-hdr10p" else "HDR10"
@@ -459,19 +477,23 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid == "vis-hdr10p":
+    if bid in ("vis-hdr10p-adapt", "vis-hdr10p"):
+        sub_ad = '<span class="f-din" style="font-size:20px;font-weight:700;letter-spacing:0.34em;color:#FBCFE8;margin-top:2px;">ADAPTIVE</span>' if bid == "vis-hdr10p-adapt" else ""
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
             {svg_hdr_ribbon(74)}
-            <div style="display:flex;align-items:baseline;">
-              <span class="f-din" style="font-size:74px;font-weight:700;letter-spacing:0.06em;color:#FFFFFF;line-height:1;">HDR</span>
-              <span class="f-wide" style="font-size:50px;margin-left:4px;background:linear-gradient(135deg,#FF5E7E 0%,#FCD34D 45%,#2EC4B6 80%,#818CF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">10+</span>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;line-height:0.9;">
+              <div style="display:flex;align-items:baseline;">
+                <span class="f-din" style="font-size:74px;font-weight:700;letter-spacing:0.06em;color:#FFFFFF;line-height:0.95;">HDR</span>
+                <span class="f-wide" style="font-size:50px;margin-left:4px;background:linear-gradient(135deg,#FF5E7E 0%,#FCD34D 45%,#2EC4B6 80%,#818CF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:0.95;">10+</span>
+              </div>
+              {sub_ad}
             </div>
           </div>
         </div>"""
 
     if bid == "vis-hdr-vivid":
-        return f"""<div class="wrap" id="badge">
+        return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:12px;">
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
               <defs><linearGradient id="vvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF4D8D"/><stop offset="50%" stop-color="#FFB703"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
@@ -500,7 +522,7 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     if bid == "vis-hlg":
-        return f"""<div class="wrap" id="badge">
+        return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
             <svg width="56" height="58" viewBox="0 0 56 58" fill="none">
               <path d="M6 48C14 46 22 36 28 24C34 12 42 8 50 8" stroke="#34D399" stroke-width="5.5" stroke-linecap="round"/>
@@ -522,13 +544,28 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid == "vis-3d":
+    if bid == "vis-ai":
         return """<div class="wrap" id="badge">
-          <div style="display:inline-flex;align-items:center;gap:8px;">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+              <path d="M29 4L35 23L54 29L35 35L29 54L23 35L4 29L23 23L29 4Z" fill="url(#sg-prism)"/>
+              <circle cx="48" cy="12" r="4" fill="#67E8F9"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.9;">
+              <span class="f-wide" style="font-size:58px;background:linear-gradient(90deg,#FFFFFF,#C4B5FD,#22D3EE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.04em;">AI 4K</span>
+              <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.26em;color:#67E8F9;margin-top:4px;">NEURAL UPSCALE</span>
+            </div>
+          </div>
+        </div>"""
+
+    if bid in ("vis-3d-hsbs", "vis-3d-hou", "vis-3d"):
+        sub_l = {"vis-3d-hsbs": ("HALF", "SBS"), "vis-3d-hou": ("HALF", "OU"), "vis-3d": ("STEREO", "MVC")}[bid]
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
             <span class="f-wide" style="font-size:84px;line-height:0.9;color:#FFFFFF;text-shadow:-5px 0 0 #22D3EE, 5px 0 0 #F43F5E;letter-spacing:0.04em;">3D</span>
             <div style="display:flex;flex-direction:column;line-height:1;margin-left:6px;">
-              <span class="f-din" style="font-size:22px;font-weight:800;color:#22D3EE;letter-spacing:0.12em;">STEREO</span>
-              <span class="f-din" style="font-size:22px;font-weight:800;color:#FB7185;letter-spacing:0.12em;">MVC</span>
+              <span class="f-din" style="font-size:22px;font-weight:800;color:#22D3EE;letter-spacing:0.12em;">{sub_l[0]}</span>
+              <span class="f-din" style="font-size:24px;font-weight:800;color:#FB7185;letter-spacing:0.12em;">{sub_l[1]}</span>
             </div>
           </div>
         </div>"""
@@ -542,19 +579,22 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 4. DOLBY VISION PROFILES — Official Dolby Vision + Glowing Superscript P7/P8/P5
+    # 5. DOLBY VISION PROFILES
     # =========================================================================
     if grp == "gdv":
         cfg = {
             "dv-p7-fel": ("P7", "FEL", "linear-gradient(135deg,#FF5E9C 0%,#FCD34D 50%,#38BDF8 100%)", "#FDE68A"),
             "dv-p7-mel": ("P7", "MEL", "linear-gradient(135deg,#E879F9 0%,#818CF8 100%)", "#E9D5FF"),
             "dv-p7":     ("P7", "",    "linear-gradient(135deg,#FCD34D 0%,#34D399 55%,#C084FC 100%)", "#E9D5FF"),
+            "dv-p81":    ("P8.1", "",  "linear-gradient(135deg,#FFFFFF 0%,#C4B5FD 55%,#F5C451 100%)", "#DDD6FE"),
+            "dv-p84":    ("P8.4", "",  "linear-gradient(135deg,#FFFFFF 0%,#6EE7B7 55%,#818CF8 100%)", "#A7F3D0"),
             "dv-p8":     ("P8", "",    "linear-gradient(180deg,#FFFFFF 0%,#C4B5FD 100%)", "#DDD6FE"),
             "dv-p5":     ("P5", "",    "linear-gradient(180deg,#FFFFFF 0%,#7DD3FC 100%)", "#BAE6FD"),
             "dv-p4":     ("P4", "",    "linear-gradient(180deg,#E2E8F0 0%,#94A3B8 100%)", "#CBD5E1"),
         }
         pnum, layer, pgrad, lcol = cfg[bid]
         layer_badge = f'<span class="f-wide" style="font-size:21px;background:{pgrad};color:#0A0D16;padding:3px 9px;border-radius:6px;letter-spacing:0.06em;margin-top:4px;line-height:1;">{layer}</span>' if layer else ""
+        pfs = "40px" if len(pnum) > 2 else "46px"
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:flex-start;gap:10px;">
             <div style="display:flex;flex-direction:column;align-items:center;">
@@ -565,15 +605,23 @@ def render_signature_html(badge: dict) -> str:
               <span class="f-din" style="font-size:22px;font-weight:700;letter-spacing:0.34em;margin-right:-0.34em;color:{lcol};margin-top:5px;">VISION</span>
             </div>
             <div style="display:flex;flex-direction:column;align-items:center;margin-top:-2px;">
-              <span class="f-wide" style="font-size:46px;line-height:0.9;background:{pgrad};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">{pnum}</span>
+              <span class="f-wide" style="font-size:{pfs};line-height:0.9;background:{pgrad};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">{pnum}</span>
               {layer_badge}
             </div>
           </div>
         </div>"""
 
     # =========================================================================
-    # 5. VIDEO CODEC — Broadcast Studio Codec Stamps (Knockout / Sliced / Metallic)
+    # 6. VIDEO CODEC
     # =========================================================================
+    if bid == "vc-vvc":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="font-size:66px;background:linear-gradient(135deg,#FFFFFF,#22D3EE,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.03em;line-height:1;">VVC</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,#22D3EE,#A855F7);color:#060A14;font-size:34px;padding:7px 14px;border-radius:10px;line-height:1;">H.266</span>
+          </div>
+        </div>"""
+
     if bid == "vc-av1":
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
@@ -619,7 +667,7 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 6. BIT DEPTH — Sculpted Color-Gradient Stepped Bars + Huge Numerals
+    # 7. BIT DEPTH
     # =========================================================================
     if grp == "gbd":
         num = badge["label"].split("-")[0]
@@ -637,7 +685,43 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 7. AUDIO CODECS — Official Dolby, TrueHD Knockout, DTS:X, DTS Rings, Hi-Res Gold!
+    # 8. COLOR SPACE & CHROMA SUBSAMPLING (CIE Gamut Triangle + Chroma Matrix!)
+    # =========================================================================
+    if grp == "gcs":
+        if bid in ("cs-bt2020", "cs-dcip3", "cs-bt709"):
+            lbl = badge["label"]
+            sub = badge["sub"]
+            return f"""<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="60" height="58" viewBox="0 0 60 58" fill="none">
+                  <polygon points="30,4 56,52 4,52" stroke="url(#sg-prism)" stroke-width="5" stroke-linejoin="round" fill="rgba(255,255,255,0.06)"/>
+                  <circle cx="30" cy="11" r="4.5" fill="#34D399"/>
+                  <circle cx="11" cy="48" r="4.5" fill="#38BDF8"/>
+                  <circle cx="49" cy="48" r="4.5" fill="#F43F5E"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.9;">
+                  <span class="f-wide" style="font-size:52px;color:#FFFFFF;letter-spacing:0.02em;">{lbl}</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.26em;color:{accent};margin-top:4px;">{sub} GAMUT</span>
+                </div>
+              </div>
+            </div>"""
+        else:
+            # 4:4:4 / 4:2:2 pixel-chroma sampling grid!
+            lbl = badge["label"]
+            cols = ["#F43F5E", "#F5C451", "#34D399", "#38BDF8"] if bid == "cs-444" else ["#34D399", "#34D399", "#38BDF8", "#38BDF8"]
+            dots = "".join(f'<rect x="{(i%4)*14}" y="{(i//4)*16}" width="10" height="12" rx="2.5" fill="{cols[i%4]}"/>' for i in range(8))
+            return f"""<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="54" height="32" viewBox="0 0 54 32">{dots}</svg>
+                <div style="display:flex;flex-direction:column;line-height:0.9;">
+                  <span class="f-wide" style="font-size:56px;color:#FFFFFF;letter-spacing:0.04em;">{lbl}</span>
+                  <span class="f-din" style="font-size:16px;font-weight:700;letter-spacing:0.22em;color:{accent};margin-top:4px;">CHROMA</span>
+                </div>
+              </div>
+            </div>"""
+
+    # =========================================================================
+    # 9. AUDIO CODECS
     # =========================================================================
     if bid == "aud-atmos-thd":
         return f"""<div class="wrap" id="badge">
@@ -681,8 +765,22 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
+    if bid == "aud-auro3d":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <path d="M8 48C8 24 20 10 32 10C44 10 56 24 56 48" stroke="#F5C451" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M16 48C16 32 23 22 32 22C41 22 48 32 48 48" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="44" r="6" fill="#FFFFFF"/>
+            </svg>
+            <div style="display:flex;align-items:baseline;">
+              <span class="f-wide" style="font-size:56px;color:#FFFFFF;letter-spacing:0.06em;line-height:0.95;">AURO</span>
+              <span class="f-wide" style="font-size:56px;background:linear-gradient(135deg,#FDE68A,#F43F5E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-left:6px;line-height:0.95;">3D</span>
+            </div>
+          </div>
+        </div>"""
+
     if bid == "aud-truehd":
-        # Authentic iconic cyan TRUE + inverted block HD!
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;line-height:1;">
             <span class="f-wide" style="font-size:66px;color:#1CB5F0;letter-spacing:0.01em;">TRUE</span>
@@ -690,48 +788,47 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid == "aud-ddp":
+    if bid in ("aud-ac4", "aud-ddp", "aud-dd-ex", "aud-dd"):
+        sub_map = {
+            "aud-ac4":   ("AC-4", "#67E8F9"),
+            "aud-ddp":   ("DIGITAL PLUS", "#A5B4FC"),
+            "aud-dd-ex": ("DIGITAL EX", "#CBD5E1"),
+            "aud-dd":    ("DIGITAL", "#CBD5E1"),
+        }
+        st, sc = sub_map[bid]
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;flex-direction:column;align-items:center;">
             <div style="display:flex;align-items:center;gap:10px;">
               {svg_dolby_dd(48, "#FFFFFF")}
               <span class="f-gill" style="font-size:56px;font-weight:700;color:#FFFFFF;line-height:0.88;">Dolby</span>
             </div>
-            <span class="f-din" style="font-size:21px;font-weight:700;letter-spacing:0.22em;margin-right:-0.22em;color:#A5B4FC;margin-top:6px;">DIGITAL PLUS</span>
+            <span class="f-din" style="font-size:21px;font-weight:700;letter-spacing:0.24em;margin-right:-0.24em;color:{sc};margin-top:6px;">{st}</span>
           </div>
         </div>"""
 
-    if bid == "aud-dd":
+    if bid in ("aud-dtsx-ma", "aud-dtsx"):
+        ma_tag = '<span class="f-gill" style="font-size:22px;font-weight:700;color:#FDE68A;letter-spacing:0.08em;margin-left:8px;border-left:2.5px solid #F59E0B;padding-left:10px;line-height:1.1;">Master<br>Audio</span>' if bid == "aud-dtsx-ma" else ""
         return f"""<div class="wrap" id="badge">
-          <div style="display:inline-flex;flex-direction:column;align-items:center;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              {svg_dolby_dd(48, "#FFFFFF")}
-              <span class="f-gill" style="font-size:56px;font-weight:700;color:#FFFFFF;line-height:0.88;">Dolby</span>
-            </div>
-            <span class="f-din" style="font-size:22px;font-weight:700;letter-spacing:0.32em;margin-right:-0.32em;color:#CBD5E1;margin-top:6px;">DIGITAL</span>
-          </div>
-        </div>"""
-
-    if bid == "aud-dtsx":
-        # Authentic chunky lowercase 'dts' + massive diagonal golden-amber 'X'!
-        return """<div class="wrap" id="badge">
-          <div style="display:inline-flex;align-items:center;gap:10px;">
+          <div style="display:inline-flex;align-items:center;gap:8px;">
             <span class="f-wide" style="font-size:74px;color:#FFFFFF;letter-spacing:-0.04em;line-height:0.85;">dts</span>
             <svg width="68" height="72" viewBox="0 0 68 72" fill="none">
               <defs><linearGradient id="dxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="50%" stop-color="#FF9F1C"/><stop offset="100%" stop-color="#EA580C"/></linearGradient></defs>
               <path d="M8 6L24 6L60 66H44L8 6Z" fill="url(#dxg)"/>
               <path d="M58 6L43 6L8 66H23L58 6Z" fill="url(#dxg)" opacity="0.92"/>
             </svg>
+            {ma_tag}
           </div>
         </div>"""
 
-    if bid in ("aud-dtshd-ma", "aud-dtshd-hra", "aud-dtshd", "aud-dts-es", "aud-dts"):
+    if bid in ("aud-dtshd-ma", "aud-dtshd-hra", "aud-dtshd", "aud-dts-9624", "aud-dts-neo", "aud-dts-es", "aud-dts"):
         sub_map = {
             "aud-dtshd-ma":  ("dts-HD", "Master Audio"),
             "aud-dtshd-hra": ("dts-HD", "High Resolution"),
             "aud-dtshd":     ("dts-HD", ""),
+            "aud-dts-9624":  ("dts", "96 / 24"),
+            "aud-dts-neo":   ("dts", "Neo:X"),
             "aud-dts-es":    ("dts-ES", ""),
-            "aud-dts":       ("dts",    ""),
+            "aud-dts":       ("dts", ""),
         }
         main_t, sub_t = sub_map[bid]
         sub_html = f'<span class="f-gill" style="font-size:24px;font-weight:600;letter-spacing:0.06em;color:#FED7AA;margin-top:3px;line-height:1;">{sub_t}</span>' if sub_t else ""
@@ -762,46 +859,52 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid in ("aud-flac", "aud-lpcm"):
-        # Iconic Sony-style Black & Gold Hi-Res Audio double-tier plaque!
-        lbl = "FLAC" if bid == "aud-flac" else "LPCM"
-        sub = "LOSSLESS" if bid == "aud-flac" else "UNCOMPRESSED"
+    if bid in ("aud-dsd", "aud-lpcm", "aud-flac", "aud-alac", "aud-ape", "aud-wav"):
+        hmap = {
+            "aud-dsd":  ("DSD",  "SACD DIRECT", "#F5C451"),
+            "aud-lpcm": ("LPCM", "UNCOMPRESSED", "#F5C451"),
+            "aud-flac": ("FLAC", "LOSSLESS", "#F5C451"),
+            "aud-alac": ("ALAC", "APPLE LOSSLESS", "#F472B6"),
+            "aud-ape":  ("APE",  "MONKEY'S AUDIO", "#FBBF24"),
+            "aud-wav":  ("WAV",  "STUDIO PCM", "#38BDF8"),
+        }
+        lbl, sub, col = hmap[bid]
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:12px;">
-            <div style="display:flex;flex-direction:column;border:2.5px solid #F5C451;border-radius:8px;overflow:hidden;line-height:1;">
-              <span class="f-wide" style="background:#0B0E16;color:#F5C451;font-size:18px;padding:4px 9px;letter-spacing:0.06em;text-align:center;">Hi-Res</span>
-              <span class="f-wide" style="background:linear-gradient(135deg,#FDE68A,#D97706);color:#090C12;font-size:17px;padding:4px 9px;letter-spacing:0.08em;text-align:center;">AUDIO</span>
+            <div style="display:flex;flex-direction:column;border:2.5px solid {col};border-radius:8px;overflow:hidden;line-height:1;">
+              <span class="f-wide" style="background:#0B0E16;color:{col};font-size:18px;padding:4px 9px;letter-spacing:0.06em;text-align:center;">Hi-Res</span>
+              <span class="f-wide" style="background:{col};color:#090C12;font-size:17px;padding:4px 9px;letter-spacing:0.08em;text-align:center;">AUDIO</span>
             </div>
             <div style="display:flex;flex-direction:column;line-height:0.9;">
-              <span class="f-wide" style="font-size:58px;background:linear-gradient(180deg,#FFFBEB,#F5C451);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.04em;">{lbl}</span>
-              <span class="f-din" style="font-size:16px;font-weight:700;letter-spacing:0.2em;color:#FDE68A;margin-top:4px;">{sub}</span>
+              <span class="f-wide" style="font-size:58px;background:linear-gradient(180deg,#FFFFFF,{col});-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.04em;">{lbl}</span>
+              <span class="f-din" style="font-size:16px;font-weight:700;letter-spacing:0.18em;color:{col};margin-top:4px;">{sub}</span>
             </div>
           </div>
         </div>"""
 
-    if bid in ("aud-opus", "aud-aac", "aud-mp3"):
+    if grp == "ga":
         lbl = badge["label"]
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:8px;">
-            <span class="f-wide" style="font-size:66px;color:#F8FAFC;letter-spacing:0.04em;line-height:0.9;">{lbl}</span>
+            <span class="f-wide" style="font-size:64px;color:#F8FAFC;letter-spacing:0.04em;line-height:0.9;">{lbl}</span>
             <span style="width:12px;height:12px;border-radius:50%;background:{accent};align-self:flex-end;margin-bottom:10px;"></span>
           </div>
         </div>"""
 
     # =========================================================================
-    # 8. AUDIO CHANNELS — Sculptural Surround Acoustic Dome cradling the numbers!
+    # 10. AUDIO CHANNELS
     # =========================================================================
     if grp == "gc":
-        hdots = 3 if bid in ("ch-714", "ch-512") else 0
-        col = "#F5C451" if bid in ("ch-714", "ch-71") else ("#38BDF8" if bid in ("ch-512", "ch-51", "ch-61") else "#94A3B8")
+        hdots = 4 if bid in ("ch-916", "ch-914") else (3 if bid in ("ch-714", "ch-712", "ch-514", "ch-512") else 0)
+        col = "#F5C451" if bid in ("ch-916", "ch-914", "ch-714", "ch-712", "ch-71") else ("#38BDF8" if bid in ("ch-514", "ch-512", "ch-51", "ch-61") else "#94A3B8")
         return f'<div class="wrap" id="badge">{svg_surround_dome(badge["label"], col, hdots)}</div>'
 
     # =========================================================================
-    # 9. FRAME RATE — Ultra-Wide Sculpted Racing-Cinema Numerals + Superscript FPS!
+    # 11. FRAME RATE
     # =========================================================================
     if grp == "gfps":
         num = badge["label"]
-        is_hi = num in ("120", "60", "50")
+        is_hi = num in ("144", "120", "90", "60", "50")
         gtxt = "linear-gradient(180deg,#FFFFFF 0%,#BAE6FD 65%,#38BDF8 100%)" if is_hi else "linear-gradient(180deg,#FFFFFF 0%,#CBD5E1 100%)"
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:flex-start;line-height:0.84;">
@@ -811,7 +914,7 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 10. EDITION & IMAX — True Theatrical Wordmarks (IMAX, Open Matte, Criterion...)
+    # 12. EDITION & IMAX
     # =========================================================================
     if bid == "ed-imax-e":
         return """<div class="wrap" id="badge">
@@ -829,26 +932,19 @@ def render_signature_html(badge: dict) -> str:
     if bid == "ed-openmatte":
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
-            <svg width="24" height="78" viewBox="0 0 24 78" fill="none">
-              <path d="M22 4H6V74H22" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="square"/>
-            </svg>
+            <svg width="24" height="78" viewBox="0 0 24 78" fill="none"><path d="M22 4H6V74H22" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="square"/></svg>
             <div style="display:flex;flex-direction:column;align-items:center;line-height:0.9;">
               <span class="f-wide" style="font-size:38px;color:#FFFFFF;letter-spacing:0.1em;">OPEN</span>
               <span class="f-din" style="font-size:30px;font-weight:700;color:#7DD3FC;letter-spacing:0.16em;margin-top:3px;">MATTE</span>
             </div>
-            <svg width="24" height="78" viewBox="0 0 24 78" fill="none">
-              <path d="M2 4H18V74H2" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="square"/>
-            </svg>
+            <svg width="24" height="78" viewBox="0 0 24 78" fill="none"><path d="M2 4H18V74H2" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="square"/></svg>
           </div>
         </div>"""
 
     if bid == "ed-criterion":
-        # Iconic art-house Criterion bold broken 'C' emblem!
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:12px;">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-              <path d="M51 19A24 24 0 1 0 51 45" stroke="#F5C451" stroke-width="9" stroke-linecap="butt"/>
-            </svg>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M51 19A24 24 0 1 0 51 45" stroke="#F5C451" stroke-width="9" stroke-linecap="butt"/></svg>
             <div style="display:flex;flex-direction:column;line-height:0.95;">
               <span class="f-serif" style="font-size:44px;font-weight:700;letter-spacing:0.08em;color:#FFFFFF;">CRITERION</span>
               <span class="f-din" style="font-size:17px;font-weight:600;letter-spacing:0.32em;color:#F5C451;margin-top:4px;">COLLECTION</span>
@@ -856,11 +952,45 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
+    if bid == "ed-film":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+              <rect x="4" y="8" width="50" height="42" rx="4" stroke="#F5C451" stroke-width="3.5"/>
+              <rect x="10" y="13" width="6" height="6" fill="#F5C451"/><rect x="26" y="13" width="6" height="6" fill="#F5C451"/><rect x="42" y="13" width="6" height="6" fill="#F5C451"/>
+              <rect x="10" y="39" width="6" height="6" fill="#F5C451"/><rect x="26" y="39" width="6" height="6" fill="#F5C451"/><rect x="42" y="39" width="6" height="6" fill="#F5C451"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.9;">
+              <span class="f-wide" style="font-size:50px;color:#FFFBEB;letter-spacing:0.05em;">35MM</span>
+              <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.26em;color:#F5C451;margin-top:4px;">FILM SCAN</span>
+            </div>
+          </div>
+        </div>"""
+
+    if bid == "ed-seadex":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <polygon points="28,4 52,28 28,52 4,28" stroke="#22D3EE" stroke-width="4.5" fill="rgba(34,211,238,0.14)"/>
+              <path d="M16 30C22 22 34 36 40 26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="f-wide" style="font-size:54px;background:linear-gradient(90deg,#FFFFFF,#22D3EE,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.05em;line-height:1;">SeaDex</span>
+          </div>
+        </div>"""
+
+    if bid == "ed-bw":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;border:3px solid #FFFFFF;border-radius:8px;overflow:hidden;line-height:1;">
+            <span class="f-wide" style="background:#FFFFFF;color:#050608;font-size:48px;padding:6px 14px;letter-spacing:0.04em;">B&amp;W</span>
+            <span class="f-serif" style="background:#0A0C10;color:#FFFFFF;font-size:44px;font-weight:700;padding:6px 16px;letter-spacing:0.12em;">NOIR</span>
+          </div>
+        </div>"""
+
     if grp == "ged":
         lbl = html_lib.escape(badge["label"])
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;flex-direction:column;align-items:center;">
-            <span class="f-serif" style="font-size:44px;font-weight:700;letter-spacing:0.08em;background:linear-gradient(180deg,#FFFBEB,#F5C451);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">{lbl}</span>
+            <span class="f-serif" style="font-size:44px;font-weight:700;letter-spacing:0.08em;background:linear-gradient(180deg,#FFFFFF,{accent});-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">{lbl}</span>
             <div style="display:flex;align-items:center;gap:8px;margin-top:6px;width:100%;">
               <span style="flex:1;height:2px;background:linear-gradient(90deg,transparent,{accent});"></span>
               <span style="color:{accent};font-size:14px;">✦</span>
@@ -870,8 +1000,16 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 11. STREAMING PLATFORMS — Authentic Brand Wordmarks (Zero generic boxes!)
+    # 13. STREAMING PLATFORMS (26 Authentic Brand Logos!)
     # =========================================================================
+    if bid == "sp-bcore":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;flex-direction:column;align-items:center;line-height:0.88;">
+            <span class="f-serif" style="font-size:20px;font-weight:700;letter-spacing:0.42em;margin-right:-0.42em;color:#F5C451;">SONY</span>
+            <span class="f-wide" style="font-size:48px;color:#FFFFFF;letter-spacing:0.08em;margin-top:3px;">BRAVIA <span style="color:#38BDF8;">CORE</span></span>
+          </div>
+        </div>"""
+
     if bid == "sp-netflix":
         return """<div class="wrap" id="badge">
           <span class="f-imp" style="font-size:78px;letter-spacing:0.06em;background:linear-gradient(180deg,#FF1E27 0%,#E50914 60%,#990007 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:0.92;">NETFLIX</span>
@@ -890,13 +1028,13 @@ def render_signature_html(badge: dict) -> str:
 
     if bid == "sp-disney":
         return """<div class="wrap" id="badge">
-          <div style="position:relative;display:inline-flex;flex-direction:column;align-items:center;">
+          <div style="display:inline-flex;flex-direction:column;align-items:center;">
             <svg width="168" height="32" viewBox="0 0 168 32" fill="none" style="margin-bottom:-10px;">
               <defs><linearGradient id="dsg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>
               <path d="M12 28C48 2 118 2 152 24" stroke="url(#dsg)" stroke-width="4" stroke-linecap="round"/>
             </svg>
             <div style="display:flex;align-items:baseline;">
-              <span class="f-serif" style="font-size:58px;font-weight:700;font-style:italic;color:#FFFFFF;letter-spacing:0.01em;line-height:0.95;">Disney</span>
+              <span class="f-serif" style="font-size:58px;font-weight:700;font-style:italic;color:#FFFFFF;line-height:0.95;">Disney</span>
               <span class="f-wide" style="font-size:56px;color:#38BDF8;margin-left:3px;line-height:0.9;">+</span>
             </div>
           </div>
@@ -910,11 +1048,34 @@ def render_signature_html(badge: dict) -> str:
     if bid == "sp-prime":
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;flex-direction:column;align-items:center;">
-            <span class="f-gill" style="font-size:58px;font-weight:700;color:#FFFFFF;letter-spacing:0.01em;line-height:0.86;">prime</span>
+            <span class="f-gill" style="font-size:58px;font-weight:700;color:#FFFFFF;line-height:0.86;">prime</span>
             <svg width="136" height="24" viewBox="0 0 136 24" fill="none" style="margin-top:2px;">
               <path d="M12 6C44 22 92 22 122 8" stroke="#00A8E1" stroke-width="5.5" stroke-linecap="round"/>
               <path d="M111 4L126 7L119 20" stroke="#00A8E1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
+          </div>
+        </div>"""
+
+    if bid == "sp-ma":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="background:linear-gradient(135deg,#38BDF8,#2563EB);color:#FFFFFF;font-size:44px;padding:7px 14px;border-radius:12px;line-height:1;">MA</span>
+            <div style="display:flex;flex-direction:column;line-height:1;">
+              <span class="f-din" style="font-size:24px;font-weight:800;color:#FFFFFF;letter-spacing:0.08em;">MOVIES</span>
+              <span class="f-din" style="font-size:20px;font-weight:700;color:#7DD3FC;letter-spacing:0.08em;">ANYWHERE</span>
+            </div>
+          </div>
+        </div>"""
+
+    if bid == "sp-itunes":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+              <circle cx="26" cy="26" r="24" fill="url(#sg-prism)"/>
+              <path d="M21 35V18L36 15V32" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="17.5" cy="35" r="4.5" fill="#FFFFFF"/><circle cx="32.5" cy="32" r="4.5" fill="#FFFFFF"/>
+            </svg>
+            <span class="f-gill" style="font-size:60px;font-weight:700;color:#FFFFFF;line-height:0.9;">iTunes</span>
           </div>
         </div>"""
 
@@ -942,7 +1103,7 @@ def render_signature_html(badge: dict) -> str:
         )
         return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
-            <span class="f-gill" style="font-size:62px;font-weight:700;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;">peacock</span>
+            <span class="f-gill" style="font-size:62px;font-weight:700;color:#FFFFFF;line-height:0.9;">peacock</span>
             <svg width="36" height="54" viewBox="0 0 36 54">{dots}</svg>
           </div>
         </div>"""
@@ -955,8 +1116,74 @@ def render_signature_html(badge: dict) -> str:
               <circle cx="30" cy="26" r="14" fill="#0A0D16"/>
               <circle cx="35" cy="26" r="8" fill="#F97316"/>
             </svg>
-            <span class="f-gill" style="font-size:48px;font-weight:700;color:#FB923C;letter-spacing:0.01em;line-height:0.95;">crunchyroll</span>
+            <span class="f-gill" style="font-size:48px;font-weight:700;color:#FB923C;line-height:0.95;">crunchyroll</span>
           </div>
+        </div>"""
+
+    if bid == "sp-youtube":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="68" height="48" viewBox="0 0 68 48" fill="none">
+              <rect x="2" y="2" width="64" height="44" rx="13" fill="#FF0033"/>
+              <polygon points="27,14 47,24 27,34" fill="#FFFFFF"/>
+            </svg>
+            <span class="f-din" style="font-size:60px;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;line-height:0.95;">YouTube</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-mubi":
+        # Iconic 7-dot MUBI art-house cinema grid!
+        mdots = [(10,12),(26,12),(10,28),(26,28),(42,28),(10,44),(26,44)]
+        msvg = "".join(f'<circle cx="{x}" cy="{y}" r="6.2" fill="#FFFFFF"/>' for x, y in mdots)
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="52" height="56" viewBox="0 0 52 56">{msvg}</svg>
+            <span class="f-wide" style="font-size:64px;color:#FFFFFF;letter-spacing:0.08em;line-height:0.9;">MUBI</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-bbc":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <div style="display:flex;gap:4px;">
+              <span class="f-wide" style="background:#FFFFFF;color:#080A10;font-size:32px;padding:4px 9px;border-radius:4px;line-height:1;">B</span>
+              <span class="f-wide" style="background:#FFFFFF;color:#080A10;font-size:32px;padding:4px 9px;border-radius:4px;line-height:1;">B</span>
+              <span class="f-wide" style="background:#FFFFFF;color:#080A10;font-size:32px;padding:4px 9px;border-radius:4px;line-height:1;">C</span>
+            </div>
+            <span class="f-gill" style="font-size:52px;font-weight:700;color:#FF4C98;line-height:0.95;">iPlayer</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-nhk":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="f-wide" style="border:3.5px solid #FFFFFF;border-radius:50%;color:#FFFFFF;font-size:44px;padding:4px 16px;font-style:italic;line-height:1;">N</span>
+            <span class="f-wide" style="border:3.5px solid #FFFFFF;border-radius:50%;color:#FFFFFF;font-size:44px;padding:4px 16px;font-style:italic;line-height:1;">H</span>
+            <span class="f-wide" style="border:3.5px solid #FFFFFF;border-radius:50%;color:#FFFFFF;font-size:44px;padding:4px 16px;font-style:italic;line-height:1;">K</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-wowow":
+        return """<div class="wrap" id="badge">
+          <span class="f-wide" style="font-size:62px;background:linear-gradient(180deg,#FFFFFF,#38BDF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.06em;line-height:0.95;">WOWOW</span>
+        </div>"""
+
+    if bid == "sp-amc":
+        return """<div class="wrap" id="badge">
+          <span class="f-wide" style="font-size:68px;color:#FFFFFF;letter-spacing:0.04em;line-height:0.9;">amc<span style="color:#22D3EE;">+</span></span>
+        </div>"""
+
+    if bid == "sp-showtime":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;">
+            <span class="f-wide" style="background:#E11D48;color:#FFFFFF;font-size:42px;padding:8px 16px;border-radius:999px;letter-spacing:0.03em;line-height:1;">SHO</span>
+            <span class="f-wide" style="color:#FFFFFF;font-size:44px;letter-spacing:0.04em;margin-left:4px;line-height:1;">WTIME</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-starz":
+        return """<div class="wrap" id="badge">
+          <span class="f-wide" style="font-size:66px;letter-spacing:0.12em;background:linear-gradient(180deg,#FFFFFF,#94A3B8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:0.95;">STARZ</span>
         </div>"""
 
     if bid == "sp-bilibili":
@@ -968,18 +1195,67 @@ def render_signature_html(badge: dict) -> str:
               <line x1="19" y1="27" x2="19" y2="36" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
               <line x1="37" y1="27" x2="37" y2="36" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
             </svg>
-            <span class="f-gill" style="font-size:56px;font-weight:700;color:#FB7299;letter-spacing:0.01em;line-height:0.95;">bilibili</span>
+            <span class="f-gill" style="font-size:56px;font-weight:700;color:#FB7299;line-height:0.95;">bilibili</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-iqiyi":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="background:#00CC4C;color:#041A0A;font-size:42px;padding:7px 14px;border-radius:12px;line-height:1;">iQIYI</span>
+            <span class="f-cjk" style="font-size:46px;font-weight:900;color:#FFFFFF;line-height:1;">爱奇艺</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-wetv":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <path d="M10 8L46 27L10 46V8Z" fill="url(#sg-prism)"/>
+              <polygon points="18,18 36,27 18,36" fill="#FFFFFF"/>
+            </svg>
+            <span class="f-cjk" style="font-size:48px;font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.03em;">腾讯视频</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-youku":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="58" height="54" viewBox="0 0 58 54" fill="none">
+              <path d="M10 12L29 27L10 42" stroke="#38BDF8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M48 12L29 27L48 42" stroke="#F43F5E" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="f-cjk" style="font-size:48px;font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.06em;">优酷</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-mgtv":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="background:linear-gradient(135deg,#FACC15,#F97316);color:#1A0D04;font-size:42px;padding:7px 14px;border-radius:12px;line-height:1;">MGTV</span>
+            <span class="f-cjk" style="font-size:46px;font-weight:900;color:#FDBA74;line-height:1;">芒果TV</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-cctv":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="f-wide" style="font-size:58px;font-style:italic;color:#FFFFFF;letter-spacing:0.02em;line-height:0.95;">CCTV</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,#EF4444,#F59E0B);color:#FFFFFF;font-size:44px;padding:5px 12px;border-radius:9px;line-height:1;">4K</span>
           </div>
         </div>"""
 
     # =========================================================================
-    # 12. AUDIO LANGUAGE — Editorial Cinema Seal / Poster Typography!
+    # 14. AUDIO LANGUAGE
     # =========================================================================
-    if bid in ("lang-mc", "lang-zh", "lang-yue"):
+    if bid in ("lang-mc", "lang-shangyi", "lang-tw", "lang-theatrical-zh", "lang-zh", "lang-yue"):
         cfg = {
-            "lang-mc":  ("国粤", "双语", "#F5C451", "#FB7185"),
-            "lang-zh":  ("国语", "配音", "#FB7185", "#E11D48"),
-            "lang-yue": ("粤语", "原声", "#FBBF24", "#D97706"),
+            "lang-mc":            ("国粤", "双语", "#F5C451", "#FB7185"),
+            "lang-shangyi":       ("上译", "经典", "#F5C451", "#E11D48"),
+            "lang-tw":            ("台配", "国语", "#38BDF8", "#FB7185"),
+            "lang-theatrical-zh": ("公映", "国语", "#F43F5E", "#F5C451"),
+            "lang-zh":            ("国语", "配音", "#FB7185", "#E11D48"),
+            "lang-yue":           ("粤语", "原声", "#FBBF24", "#D97706"),
         }
         t1, t2, c1, c2 = cfg[bid]
         return f"""<div class="wrap" id="badge">
@@ -992,14 +1268,14 @@ def render_signature_html(badge: dict) -> str:
     if grp == "gla":
         lbl = badge["label"]
         return f"""<div class="wrap" id="badge">
-          <div style="display:inline-flex;align-items:center;gap:8px;">
-            <span style="width:8px;height:52px;border-radius:4px;background:linear-gradient(180deg,{accent},{accent2});"></span>
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span style="width:9px;height:54px;border-radius:4px;background:linear-gradient(180deg,{accent},{accent2});"></span>
             <span class="f-wide" style="font-size:56px;color:#F8FAFC;letter-spacing:0.06em;line-height:0.95;">{lbl}</span>
           </div>
         </div>"""
 
     # =========================================================================
-    # 13. SUBTITLES — Luminous Cinema Caption Art!
+    # 15. SUBTITLES
     # =========================================================================
     if bid == "sub-ass":
         return """<div class="wrap" id="badge">
@@ -1009,37 +1285,43 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    if bid == "sub-bilingual":
-        return """<div class="wrap" id="badge">
+    if bid in ("sub-chs-eng", "sub-cht-eng", "sub-bilingual"):
+        t1 = {"sub-chs-eng": "简英", "sub-cht-eng": "繁英", "sub-bilingual": "双语"}[bid]
+        t2 = "字幕" if bid == "sub-bilingual" else "双语"
+        return f"""<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:8px;">
-            <span class="f-cjk" style="font-size:50px;font-weight:900;background:linear-gradient(90deg,#6EE7B7,#38BDF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;letter-spacing:0.04em;">双语</span>
-            <span class="f-cjk" style="font-size:44px;font-weight:700;color:#F8FAFC;line-height:1;letter-spacing:0.04em;">字幕</span>
+            <span class="f-cjk" style="font-size:50px;font-weight:900;background:linear-gradient(90deg,{accent},{accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;letter-spacing:0.04em;">{t1}</span>
+            <span class="f-cjk" style="font-size:44px;font-weight:700;color:#F8FAFC;line-height:1;letter-spacing:0.04em;">{t2}</span>
           </div>
         </div>"""
 
-    # sub-zh
+    if bid in ("sub-official", "sub-chs-cht", "sub-zh"):
+        tmap = {"sub-official": ("官译", "中字", "#60A5FA"), "sub-chs-cht": ("简繁", "内封", "#C084FC"), "sub-zh": ("CC", "中文字幕", "#FB7185")}
+        a1, a2, ac = tmap[bid]
+        cls1 = "f-wide" if a1 == "CC" else "f-cjk"
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="{cls1}" style="background:{ac};color:#0B0D14;font-size:30px;font-weight:900;padding:6px 11px;border-radius:8px;line-height:1;">{a1}</span>
+            <span class="f-cjk" style="font-size:48px;font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.05em;">{a2}</span>
+          </div>
+        </div>"""
+
+    # sub-raw
     return """<div class="wrap" id="badge">
       <div style="display:inline-flex;align-items:center;gap:10px;">
-        <span class="f-wide" style="background:#FB7185;color:#0B0D14;font-size:28px;padding:6px 10px;border-radius:7px;line-height:1;">CC</span>
-        <span class="f-cjk" style="font-size:48px;font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.05em;">中文字幕</span>
+        <span class="f-wide" style="border:3px solid #94A3B8;color:#CBD5E1;font-size:38px;padding:4px 12px;border-radius:8px;line-height:1;">RAW</span>
+        <span class="f-cjk" style="font-size:42px;font-weight:800;color:#94A3B8;line-height:1;">无字</span>
       </div>
     </div>"""
 
 
 def tight_normalize_png(png_path: Path, target_h: int = TARGET_H, pad_y: int = 4, pad_x: int = 6) -> int:
-    """
-    Trims all excess transparent margins around the rendered logo and scales it
-    so the artwork fills ~94% of target_h (matching full-bleed cinema brand logos
-    like Epx-Badge, never tiny/cramped at 22-26dp in-app height!).
-    """
     im = Image.open(png_path).convert("RGBA")
-    # Use alpha threshold > 14 so faint drop-shadow tails don't shrink the logo!
     alpha = im.split()[3]
     mask = alpha.point(lambda a: 255 if a > 18 else 0)
     bbox = mask.getbbox()
     if not bbox:
         return im.width
-    # Expand bbox slightly by 2px to preserve soft anti-aliased edges
     x0 = max(0, bbox[0] - 2)
     y0 = max(0, bbox[1] - 2)
     x1 = min(im.width, bbox[2] + 2)
@@ -1048,7 +1330,6 @@ def tight_normalize_png(png_path: Path, target_h: int = TARGET_H, pad_y: int = 4
 
     inner_h = target_h - pad_y * 2
     scale = inner_h / cropped.height
-    # Cap horizontal width scaling for very flat single-line wordmarks so they don't blow up too huge
     max_aspect = 4.6
     new_w = int(round(cropped.width * scale))
     new_h = inner_h
@@ -1067,6 +1348,11 @@ def tight_normalize_png(png_path: Path, target_h: int = TARGET_H, pad_y: int = 4
 def render_signature_pack():
     png_dir = ROOT / "assets" / "png" / "signature-art"
     png_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any stale files if badge list changed
+    valid_ids = {b["id"] for b in BADGES}
+    for old in png_dir.glob("*.png"):
+        if old.stem not in valid_ids:
+            old.unlink()
 
     widths = {}
     with sync_playwright() as p:

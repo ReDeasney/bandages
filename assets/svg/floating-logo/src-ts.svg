@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="128" viewBox="0 0 230 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_src-ts" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#FB7185"/>
+        <stop offset="100%" stop-color="#E11D48"/>
+      </linearGradient>
+    </defs>
+        <path d="M12 3.5L21 19.5H3L12 3.5Z" stroke="url(#ic_s_floating-logo_src-ts)" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+        <line x1="12" y1="9.5" x2="12" y2="14" stroke="url(#ic_s_floating-logo_src-ts)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="16.8" r="1.2" fill="url(#ic_s_floating-logo_src-ts)"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">TS</text>
+  <text x="78" y="98" fill="#FB7185" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">TELESYNC</text>
+</svg>

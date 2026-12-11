@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="128" viewBox="0 0 313 128">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#F5C451"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="10" y="19" width="293" height="90" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="10" y="19" width="293" height="90" fill="#131722"/>
+    <rect x="10" y="19" width="76" height="90" fill="url(#lbg)"/>
+    <g transform="translate(27,44) scale(1.7)"><defs>
+      <linearGradient id="ic_si_sub-official" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#090C12"/>
+        <stop offset="100%" stop-color="#090C12"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.5" y="5" width="19" height="14" rx="2.8" stroke="#090C12" stroke-width="2.1" fill="none"/>
+        <line x1="6.5" y1="11.5" x2="11.5" y2="11.5" stroke="#090C12" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="14" y1="11.5" x2="17.5" y2="11.5" stroke="#090C12" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="6.5" y1="15" x2="14.5" y2="15" stroke="#090C12" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+  </g>
+  <rect x="10" y="19" width="293" height="90" rx="16" fill="none" stroke="#60A5FA" stroke-width="2.4"/>
+  <text x="108" y="79" fill="#F8FAFC" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="42" font-weight="700" letter-spacing="1.2">官译中字</text>
+</svg>

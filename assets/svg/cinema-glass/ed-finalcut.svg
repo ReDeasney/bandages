@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="335" height="128" viewBox="0 0 335 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181C27" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="315" height="96" rx="26" fill="url(#bg)" stroke="#F5C451" stroke-opacity="0.72" stroke-width="2.4"/>
+  <rect x="11" y="17" width="313" height="44" rx="24" fill="url(#shine)"/>
+  <g transform="translate(30,43) scale(1.75)"><defs>
+      <linearGradient id="ic_s_cinema-glass_ed-finalcut" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#F5C451"/>
+        <stop offset="100%" stop-color="#F97316"/>
+      </linearGradient>
+    </defs>
+        <path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z" fill="url(#ic_s_cinema-glass_ed-finalcut)"/>
+        </g>
+  <text x="86" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="44" font-weight="700" letter-spacing="1.2">FINAL CUT</text>
+</svg>

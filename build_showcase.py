@@ -15,11 +15,11 @@ from build_json import simulate_nuvio_match
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "典藏旗舰 · Signature Art 影院艺术品牌标", "零套壳独立精雕 · 95% 满画幅占高 · 还原杜比/DTS/HDR棱镜/蓝光/IMAX/流媒体艺术字标，大气不小气"),
-    ("cinema-glass", "方案一 · Cinema Glass 影院暗黑微光胶囊", "深邃微透曜石黑底 · 极细语义金属描边 · 柔和微光层叠，接近 Apple TV+ / Infuse 高定质感"),
-    ("floating-logo", "方案二 · Floating Wordmark 纯品牌悬浮字标", "无外框全重绘悬浮标 · 统一光学字高与金属/棱镜渐变 · 彻底告别杂乱拼接感"),
-    ("studio-pro", "方案三 · Studio Pro 高端极简双色块", "监视器双仓分割结构 · 左侧高饱和语义色标 + 右侧深炭黑精密参数，客厅电视远距秒辨"),
-    ("pixel-retro", "方案四 · Pixel Retro 复古 16-bit 像素影院", "纯手工像素网格点阵 · 11×11 复古图标精灵 + 街机斜角高光边框 + 点阵中英文字体，独一无二"),
+    ("signature-art", "Signature · 影院艺术标", "零外框独立精雕 · 满画幅占高 · 还原杜比 / DTS / HDR 棱镜 / 蓝光 / IMAX / 流媒体原生字标"),
+    ("cinema-glass",  "Glass · 微光胶囊", "暗黑微透曜石胶囊 · 极细语义金属描边 · 已放大至 95% 满高"),
+    ("floating-logo", "Floating · 悬浮字标", "无外框纯悬浮字标 · 统一光学高度与金属渐变 · 已放大至 95% 满高"),
+    ("studio-pro",    "Simple · 极简双色", "左右双仓极简分割 · 左侧语义色标 + 右侧深黑参数 · 已放大至 95% 满高"),
+    ("pixel-retro",   "Pixel · 复古像素", "16-bit 手工像素点阵 · 11×11 复古图标精灵 · 已放大至 91% 满高"),
 ]
 
 SAMPLE_STREAMS = [
@@ -160,7 +160,11 @@ def render_style_sheet_html(style_key: str, title: str, subtitle: str) -> str:
     border-radius: 16px;
     padding: 14px 18px 16px;
   }}
-  .group-card:nth-child(7) {{ grid-column: span 2; }}
+  .group-card:nth-child(2),
+  .group-card:nth-child(9),
+  .group-card:nth-child(12),
+  .group-card:nth-child(13),
+  .group-card:nth-child(14) {{ grid-column: span 2; }}
   .group-header {{
     display: flex;
     align-items: center;
@@ -185,11 +189,11 @@ def render_style_sheet_html(style_key: str, title: str, subtitle: str) -> str:
       <h1>{html_lib.escape(title)}</h1>
       <p>{html_lib.escape(subtitle)}</p>
     </div>
-    <div class="pill-stat">108 枚旗舰徽章 · 13 个分组 · PNG 128px (4x) + SVG</div>
+    <div class="pill-stat">200 枚大满贯徽章 · 15 个分组 · PNG 128px (4x) + SVG</div>
   </div>
   <div class="section-label">NUVIO 选源列表实装效果预览</div>
   <div class="streams-grid">{"".join(streams_html)}</div>
-  <div class="section-label">全套 108 枚徽章一览（按分组优先级排序）</div>
+  <div class="section-label">全套 200 枚大满贯徽章一览（按分组优先级排序）</div>
   <div class="groups-grid">{"".join(groups_html)}</div>
 </body></html>"""
 
@@ -288,7 +292,7 @@ def render_comparison_html() -> str:
 <body>
   <div class="top-title">
     <h1>CineBadges 旗舰影院徽章包 · 五大视觉方案横向对比</h1>
-    <p>全套 108 枚徽章 · 13 个独立分组 · 兼容 Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
+    <p>全套 200 枚大满贯徽章 · 15 个独立分组 · 兼容 Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
   </div>
   {"".join(blocks)}
 </body></html>"""
@@ -375,14 +379,14 @@ def write_interactive_preview():
 </style>
 </head>
 <body>
-  <h1>CineBadges 108 旗舰影院徽章包</h1>
+  <h1>CineBadges 200 枚大满贯影院徽章包</h1>
   <p class="sub">切换五种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio 正则匹配效果</p>
   <div class="toolbar">
-    <button class="tab active" data-style="signature-art">★ 典藏旗舰 · Signature Art 影院艺术品牌标</button>
-    <button class="tab" data-style="cinema-glass">方案一 · Cinema Glass 影院微光胶囊</button>
-    <button class="tab" data-style="floating-logo">方案二 · Floating Wordmark 纯品牌悬浮字标</button>
-    <button class="tab" data-style="studio-pro">方案三 · Studio Pro 高端极简双色块</button>
-    <button class="tab" data-style="pixel-retro">方案四 · Pixel Retro 复古像素影院</button>
+    <button class="tab active" data-style="signature-art">Signature</button>
+    <button class="tab" data-style="cinema-glass">Glass</button>
+    <button class="tab" data-style="floating-logo">Floating</button>
+    <button class="tab" data-style="studio-pro">Simple</button>
+    <button class="tab" data-style="pixel-retro">Pixel</button>
   </div>
   <div class="tester">
     <div style="font-size:13px;color:#94A3B8;font-weight:700;">实时文件名正则匹配测试（模拟 Nuvio 每组首位命中规则）</div>

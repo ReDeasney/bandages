@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="312" height="128" viewBox="0 0 312 128">
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="128" viewBox="0 0 370 128">
   <defs>
     <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FB7185"/>
-      <stop offset="100%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#BE123C"/>
     </linearGradient>
-    <clipPath id="clip"><rect x="10" y="19" width="292" height="90" rx="16"/></clipPath>
+    <clipPath id="clip"><rect x="10" y="19" width="350" height="90" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#clip)">
-    <rect x="10" y="19" width="292" height="90" fill="#131722"/>
+    <rect x="10" y="19" width="350" height="90" fill="#131722"/>
     <rect x="10" y="19" width="76" height="90" fill="url(#lbg)"/>
     <g transform="translate(27,44) scale(1.7)"><defs>
       <linearGradient id="ic_si_src-cam" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
@@ -20,6 +20,6 @@
         <circle cx="12" cy="16.8" r="1.2" fill="#090C12"/>
         </g>
   </g>
-  <rect x="10" y="19" width="292" height="90" rx="16" fill="none" stroke="#FB7185" stroke-width="2.4"/>
-  <text x="108" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="42" font-weight="700" letter-spacing="1.2">CAM / TS</text>
+  <rect x="10" y="19" width="350" height="90" rx="16" fill="none" stroke="#FB7185" stroke-width="2.4"/>
+  <text x="108" y="79" fill="#F8FAFC" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="42" font-weight="700" letter-spacing="1.2">CAM</text>
 </svg>

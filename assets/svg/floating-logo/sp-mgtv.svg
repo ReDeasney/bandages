@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="128" viewBox="0 0 272 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_sp-mgtv" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#FB923C"/>
+        <stop offset="100%" stop-color="#F59E0B"/>
+      </linearGradient>
+    </defs>
+        <circle cx="12" cy="12" r="8.8" stroke="url(#ic_s_floating-logo_sp-mgtv)" stroke-width="2.1" fill="none"/>
+        <polygon points="9.8,8 16.6,12 9.8,16" fill="url(#ic_s_floating-logo_sp-mgtv)"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">芒果TV</text>
+  <text x="78" y="98" fill="#FB923C" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">MGTV</text>
+</svg>

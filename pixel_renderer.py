@@ -603,7 +603,7 @@ def build_pixel_badge(badge: dict):
     sub_w = measure_pixel_text(sub, FONT_4X6, tracking=1) if sub else 0
 
     # Layout horizontal geometry (in logical pixels)
-    pad_outer = 2
+    pad_outer = 1
     bay_w = 17  # left icon chamber width
     text_pad_l = 5
     text_pad_r = 6
@@ -617,11 +617,11 @@ def build_pixel_badge(badge: dict):
     img = Image.new("RGBA", (canvas_w, LOGICAL_H), (0, 0, 0, 0))
     px = img.load()
 
-    # Vertical badge box: y = 3..27 (25px tall), leaving 3px top & 4px bottom (for 2px pixel drop shadow)
-    x1 = pad_outer
-    x2 = canvas_w - pad_outer - 1
-    y1 = 3
-    y2 = 27
+    # Vertical badge box: y = 1..29 (29px tall out of 32px = 91% full-bleed!), leaving 1px top & 2px bottom shadow
+    x1 = 1
+    x2 = canvas_w - 2
+    y1 = 1
+    y2 = 29
 
     outline = (6, 8, 14, 255)
     shadow = (0, 0, 0, 140)
@@ -707,15 +707,15 @@ def build_pixel_badge(badge: dict):
         txt_bot = (206, 218, 234)
 
     tx = sep_x + 1 + text_pad_l
-    ty = (y1 + 6) if main_is_cjk else (y1 + 8)
+    ty = (y1 + 8) if main_is_cjk else (y1 + 10)
     draw_pixel_text(px, tx, ty, label, FONT_6X9, txt_top, txt_bot, tracking=1)
 
     # 5. Draw optional recessed sub-tag pill
     if sub:
         sx = tx + main_w + sub_gap
         pill_w = sub_w + sub_pill_pad * 2
-        py1 = (y1 + 5) if sub_is_cjk else (y1 + 7)
-        py2 = (y2 - 5) if sub_is_cjk else (y2 - 7)
+        py1 = (y1 + 7) if sub_is_cjk else (y1 + 9)
+        py2 = (y2 - 7) if sub_is_cjk else (y2 - 9)
         pill_bg = rgba(mix((14, 17, 26), accent_rgb, 0.22))
         pill_bd = rgba(mix((20, 24, 38), accent_rgb, 0.65))
         for yy in range(py1, py2 + 1):

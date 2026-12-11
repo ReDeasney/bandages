@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="128" viewBox="0 0 222 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_disc-bd25" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+        <circle cx="12" cy="12" r="9" stroke="url(#ic_s_floating-logo_disc-bd25)" stroke-width="2.2" fill="none"/>
+        <circle cx="12" cy="12" r="3" stroke="url(#ic_s_floating-logo_disc-bd25)" stroke-width="2" fill="none"/>
+        <path d="M15.8 6.4L13.8 9.2" stroke="url(#ic_s_floating-logo_disc-bd25)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8.2 17.6L10.2 14.8" stroke="url(#ic_s_floating-logo_disc-bd25)" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">BD25</text>
+  <text x="78" y="98" fill="#94A3B8" font-family="'Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">25GB</text>
+</svg>

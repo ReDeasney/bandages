@@ -8,7 +8,7 @@
   <g transform="translate(14,38) scale(2.1)"><defs>
       <linearGradient id="ic_s_floating-logo_ch-714" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
         <stop offset="0%" stop-color="#F5C451"/>
-        <stop offset="100%" stop-color="#C084FC"/>
+        <stop offset="100%" stop-color="#A855F7"/>
       </linearGradient>
     </defs>
         <path d="M3.5 9.2H7.2L12 5.2V18.8L7.2 14.8H3.5V9.2Z" fill="url(#ic_s_floating-logo_ch-714)"/>

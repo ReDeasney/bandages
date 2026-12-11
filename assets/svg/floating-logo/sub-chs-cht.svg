@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="128" viewBox="0 0 305 128">
+  <defs>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FDA4AF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14,38) scale(2.1)"><defs>
+      <linearGradient id="ic_s_floating-logo_sub-chs-cht" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#FDA4AF"/>
+        <stop offset="100%" stop-color="#C084FC"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.5" y="5" width="19" height="14" rx="2.8" stroke="url(#ic_s_floating-logo_sub-chs-cht)" stroke-width="2.1" fill="none"/>
+        <line x1="6.5" y1="11.5" x2="11.5" y2="11.5" stroke="url(#ic_s_floating-logo_sub-chs-cht)" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="14" y1="11.5" x2="17.5" y2="11.5" stroke="url(#ic_s_floating-logo_sub-chs-cht)" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="6.5" y1="15" x2="14.5" y2="15" stroke="url(#ic_s_floating-logo_sub-chs-cht)" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+  <text x="76" y="66" fill="url(#txt)" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">简繁内封</text>
+  <text x="78" y="98" fill="#FDA4AF" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="22" font-weight="700" letter-spacing="3.5">SUB</text>
+</svg>

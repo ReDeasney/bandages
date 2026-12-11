@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="128" viewBox="0 0 394 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181C27" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="374" height="96" rx="26" fill="url(#bg)" stroke="#34D399" stroke-opacity="0.72" stroke-width="2.4"/>
+  <rect x="11" y="17" width="372" height="44" rx="24" fill="url(#shine)"/>
+  <g transform="translate(30,43) scale(1.75)"><defs>
+      <linearGradient id="ic_s_cinema-glass_sub-chs-eng" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#34D399"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+        <rect x="2.5" y="5" width="19" height="14" rx="2.8" stroke="url(#ic_s_cinema-glass_sub-chs-eng)" stroke-width="2.1" fill="none"/>
+        <line x1="6.5" y1="11.5" x2="11.5" y2="11.5" stroke="url(#ic_s_cinema-glass_sub-chs-eng)" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="14" y1="11.5" x2="17.5" y2="11.5" stroke="url(#ic_s_cinema-glass_sub-chs-eng)" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="6.5" y1="15" x2="14.5" y2="15" stroke="url(#ic_s_cinema-glass_sub-chs-eng)" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+  <text x="86" y="79" fill="#F8FAFC" font-family="'Noto Sans SC','Bahnschrift','Segoe UI',sans-serif" font-size="44" font-weight="700" letter-spacing="1.2">简英双语 · SUB</text>
+</svg>
