@@ -2,12 +2,12 @@
 
 # CineBadges · 旗舰影院徽章包
 
-**108 枚高精度影视规格徽章 · 13 个互不冲突分组 · 4 套高定视觉主题**  
+**108 枚高精度影视规格徽章 · 13 个互不冲突分组 · 5 套高定视觉主题**  
 专为 **Nuvio / Fusion** 流媒体与影音播放器打造，同时兼容国际场景（Scene / P2P）与中文 PT / NAS 命名规则
 
 ![Badges](https://img.shields.io/badge/Badges-108-F5C451?style=flat-square)
 ![Groups](https://img.shields.io/badge/Groups-13-38BDF8?style=flat-square)
-![Themes](https://img.shields.io/badge/Themes-4%20Styles-C084FC?style=flat-square)
+![Themes](https://img.shields.io/badge/Themes-5%20Styles-C084FC?style=flat-square)
 ![Format](https://img.shields.io/badge/Format-128px%204x%20PNG%20%2B%20SVG-34D399?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)
 
@@ -15,9 +15,9 @@
 
 ---
 
-## 四套视觉方案横向对比
+## 五套视觉方案横向对比
 
-![CineBadges 四大视觉方案横向对比](./previews/showcase-comparison.png)
+![CineBadges 五大视觉方案横向对比](./previews/showcase-comparison.png)
 
 ---
 
@@ -29,6 +29,7 @@
 
 | 视觉主题 | 风格特点 | 导入链接（复制整行） |
 | :--- | :--- | :--- |
+| **★ Signature Art（影院艺术品牌标 · 主推）** | 零套壳独立精雕、95% 满画幅占高，还原杜比/DTS/HDR棱镜/蓝光/IMAX/流媒体艺术字标，大气锐利 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-signature-art.json` |
 | **Cinema Glass（影院暗黑微光胶囊）** | 曜石微透玻璃 + 语义金属描边 + 顶部微光，类似 Apple TV+ / Infuse Pro | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-cinema-glass.json` |
 | **Floating Wordmark（纯品牌悬浮字标）** | 无外框悬浮字标 + 统一光学高度与金属/棱镜渐变，干净通透 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-floating-logo.json` |
 | **Studio Pro（高端极简双色块）** | 监视器双仓精密分割，左侧高饱和色标 + 右侧深炭黑参数，电视远距秒辨 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/badges-studio-pro.json` |
@@ -40,6 +41,7 @@
 
 | 视觉主题 | CDN 加速预设链接 |
 | :--- | :--- |
+| **★ Signature Art (CDN · 主推)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-signature-art.json` |
 | **Cinema Glass (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-cinema-glass.json` |
 | **Floating Wordmark (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-floating-logo.json` |
 | **Studio Pro (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/presets/cdn/badges-studio-pro.json` |
@@ -60,6 +62,13 @@
 ## 全套 108 枚徽章完整预览
 
 <details open>
+<summary><strong>★ 典藏旗舰 · Signature Art 影院艺术品牌标（108 枚全览）</strong></summary>
+
+![Signature Art 108 Badges](./previews/showcase-signature-art.png)
+
+</details>
+
+<details>
 <summary><strong>方案一 · Cinema Glass 影院暗黑微光胶囊（108 枚全览）</strong></summary>
 
 ![Cinema Glass 108 Badges](./previews/showcase-cinema-glass.png)

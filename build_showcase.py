@@ -15,6 +15,7 @@ from build_json import simulate_nuvio_match
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
+    ("signature-art", "典藏旗舰 · Signature Art 影院艺术品牌标", "零套壳独立精雕 · 95% 满画幅占高 · 还原杜比/DTS/HDR棱镜/蓝光/IMAX/流媒体艺术字标，大气不小气"),
     ("cinema-glass", "方案一 · Cinema Glass 影院暗黑微光胶囊", "深邃微透曜石黑底 · 极细语义金属描边 · 柔和微光层叠，接近 Apple TV+ / Infuse 高定质感"),
     ("floating-logo", "方案二 · Floating Wordmark 纯品牌悬浮字标", "无外框全重绘悬浮标 · 统一光学字高与金属/棱镜渐变 · 彻底告别杂乱拼接感"),
     ("studio-pro", "方案三 · Studio Pro 高端极简双色块", "监视器双仓分割结构 · 左侧高饱和语义色标 + 右侧深炭黑精密参数，客厅电视远距秒辨"),
@@ -286,7 +287,7 @@ def render_comparison_html() -> str:
 </style></head>
 <body>
   <div class="top-title">
-    <h1>CineBadges 旗舰影院徽章包 · 四大视觉方案横向对比</h1>
+    <h1>CineBadges 旗舰影院徽章包 · 五大视觉方案横向对比</h1>
     <p>全套 108 枚徽章 · 13 个独立分组 · 兼容 Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
   </div>
   {"".join(blocks)}
@@ -375,9 +376,10 @@ def write_interactive_preview():
 </head>
 <body>
   <h1>CineBadges 108 旗舰影院徽章包</h1>
-  <p class="sub">切换四种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio 正则匹配效果</p>
+  <p class="sub">切换五种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio 正则匹配效果</p>
   <div class="toolbar">
-    <button class="tab active" data-style="cinema-glass">方案一 · Cinema Glass 影院微光胶囊</button>
+    <button class="tab active" data-style="signature-art">★ 典藏旗舰 · Signature Art 影院艺术品牌标</button>
+    <button class="tab" data-style="cinema-glass">方案一 · Cinema Glass 影院微光胶囊</button>
     <button class="tab" data-style="floating-logo">方案二 · Floating Wordmark 纯品牌悬浮字标</button>
     <button class="tab" data-style="studio-pro">方案三 · Studio Pro 高端极简双色块</button>
     <button class="tab" data-style="pixel-retro">方案四 · Pixel Retro 复古像素影院</button>
@@ -391,7 +393,7 @@ def write_interactive_preview():
 <script>
 const GROUPS = {groups_js};
 const BADGES = {badges_js};
-let currentStyle = 'cinema-glass';
+let currentStyle = 'signature-art';
 
 function compileJsRegex(pyPattern) {{
   // Strip Python (?i) inline flag and convert to JS RegExp(..., 'i')

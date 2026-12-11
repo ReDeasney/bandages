@@ -14,7 +14,7 @@ from pathlib import Path
 from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
-STYLES = ["cinema-glass", "floating-logo", "studio-pro", "pixel-retro"]
+STYLES = ["signature-art", "cinema-glass", "floating-logo", "studio-pro", "pixel-retro"]
 
 
 def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str) -> str:
@@ -75,15 +75,15 @@ def generate_jsons(repo: str, branch: str):
         (presets_dir / "cdn" / f"badges-{style}.json").write_text(cdn_png, encoding="utf-8")
         count += 1
 
-        # 3. Raw SVG -> presets/svg/
-        raw_svg = json.dumps(build_payload(repo, branch, "raw", "svg", style, nuvio_groups), ensure_ascii=False, indent=2)
-        (presets_dir / "svg" / f"badges-{style}.json").write_text(raw_svg, encoding="utf-8")
-        count += 1
+        # 3 & 4. SVG presets (only for styles that have SVG directory)
+        if (ROOT / "assets" / "svg" / style).exists():
+            raw_svg = json.dumps(build_payload(repo, branch, "raw", "svg", style, nuvio_groups), ensure_ascii=False, indent=2)
+            (presets_dir / "svg" / f"badges-{style}.json").write_text(raw_svg, encoding="utf-8")
+            count += 1
 
-        # 4. CDN SVG (jsDelivr) -> presets/cdn-svg/
-        cdn_svg = json.dumps(build_payload(repo, branch, "jsdelivr", "svg", style, nuvio_groups), ensure_ascii=False, indent=2)
-        (presets_dir / "cdn-svg" / f"badges-{style}.json").write_text(cdn_svg, encoding="utf-8")
-        count += 1
+            cdn_svg = json.dumps(build_payload(repo, branch, "jsdelivr", "svg", style, nuvio_groups), ensure_ascii=False, indent=2)
+            (presets_dir / "cdn-svg" / f"badges-{style}.json").write_text(cdn_svg, encoding="utf-8")
+            count += 1
 
     print(f"Generated {count} JSON presets (Raw PNG, jsDelivr PNG, Raw SVG, jsDelivr SVG for all 3 styles) for '{repo}@{branch}'.")
 
@@ -99,6 +99,11 @@ def simulate_nuvio_match(title: str):
             matched.append(b["id"])
             seen_groups.add(b["group"])
     return matched
+
+
+def simulate_independent_match(title: str):
+    """Simulates players that run ALL filters independently without groupId exclusivity."""
+    return [b["id"] for b in BADGES if re.search(b["pattern"], title)]
 
 
 def run_regex_tests():
@@ -162,21 +167,20 @@ def run_regex_tests():
 
     failures = 0
     for title, expected in cases:
-        got = set(simulate_nuvio_match(title))
-        missing = expected - got
-        extra = got - expected
-        if missing or extra:
+        got_grp = set(simulate_nuvio_match(title))
+        got_ind = set(simulate_independent_match(title))
+        if got_grp != expected or got_ind != expected:
             print(f"[FAIL] {title}")
-            if missing:
-                print(f"  Missing: {sorted(missing)}")
-            if extra:
-                print(f"  Extra:   {sorted(extra)}")
+            if got_grp != expected:
+                print(f"  Grouped     missing={sorted(expected - got_grp)} extra={sorted(got_grp - expected)}")
+            if got_ind != expected:
+                print(f"  Independent missing={sorted(expected - got_ind)} extra={sorted(got_ind - expected)}")
             failures += 1
         else:
-            print(f"[PASS] {len(got):2d} badges -> {title[:68]}")
+            print(f"[PASS] {len(got_ind):2d} badges (both grouped & independent) -> {title[:62]}")
 
     assert failures == 0, f"{failures} regex test(s) failed!"
-    print(f"All {len(BADGES)} regexes compiled & all {len(cases)} realistic release tests PASSED!")
+    print(f"All {len(BADGES)} regexes compiled & all {len(cases)} tests PASSED in BOTH grouped & independent modes!")
 
 
 if __name__ == "__main__":
