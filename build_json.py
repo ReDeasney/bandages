@@ -207,6 +207,19 @@ def run_regex_tests():
             "庆余年.2024.2160p.WeTV.WEB-DL.HDR10+.Adaptive.Dolby.AC-4.5.1.H265.台配.繁英双语",
             {"res-4k", "src-web-dl", "sp-wetv", "vis-hdr10p-adapt", "aud-ac4", "ch-51", "vc-hevc", "lang-tw", "sub-cht-eng"},
         ),
+        # Multiline Title + MediaInfo / Emby MediaStream tests
+        (
+            "绝命毒师 - S01E01 - 第 1 集\n1920x1080 SDR MP4 h264 aac 2.0 24.0 fps",
+            {"res-1080p", "vis-sdr", "vc-avc", "aud-aac", "ch-20", "fps-24"},
+        ),
+        (
+            "教父 (1972) - 2160p\n3840x2160 DOVIWithHDR10 hevc truehd 7.1 Atmos 23.976025 fps",
+            {"res-4k", "vis-dv-hdr10", "vc-hevc", "aud-atmos-thd", "ch-71", "fps-24"},
+        ),
+        (
+            "片名\n3840x2160 DOVIWithHDR10Plus av1 pcm_s24le 5.1 59.94006 fps",
+            {"res-4k", "vis-dv-hdr10p", "vc-av1", "aud-lpcm", "ch-51", "fps-60"},
+        ),
     ]
 
     failures = 0
