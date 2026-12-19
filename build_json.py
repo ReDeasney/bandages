@@ -23,7 +23,7 @@ STYLES = [
 ]
 
 
-def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str, asset_ref: str = "00e5ad1") -> str:
+def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge_id: str, asset_ref: str = "539c64c") -> str:
     rel = f"assets/{fmt}/{style}/{badge_id}.{fmt}"
     ref = asset_ref or branch
     if cdn == "jsdelivr":
@@ -31,7 +31,7 @@ def make_image_url(repo: str, branch: str, cdn: str, fmt: str, style: str, badge
     return f"https://raw.githubusercontent.com/{repo}/{ref}/{rel}"
 
 
-def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, id_prefix: str, nuvio_groups: list, asset_ref: str = "00e5ad1") -> dict:
+def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, id_prefix: str, nuvio_groups: list, asset_ref: str = "539c64c") -> dict:
     filters = []
     for b in BADGES:
         filters.append({
@@ -50,7 +50,7 @@ def build_payload(repo: str, branch: str, cdn: str, fmt: str, style: str, id_pre
     return {"filters": filters, "groups": nuvio_groups}
 
 
-def generate_jsons(repo: str, branch: str, asset_ref: str = "00e5ad1"):
+def generate_jsons(repo: str, branch: str, asset_ref: str = "539c64c"):
     nuvio_groups = [
         {
             "id": g["id"],
@@ -287,7 +287,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate Nuvio badge JSON presets.")
     parser.add_argument("--repo", default="ReDeasney/bandages", help="GitHub repo (owner/name)")
     parser.add_argument("--branch", default="main", help="Git branch name")
-    parser.add_argument("--asset-ref", default="00e5ad1", help="Immutable git commit ref for asset URLs")
+    parser.add_argument("--asset-ref", default="539c64c", help="Immutable git commit ref for asset URLs")
     args = parser.parse_args()
 
     run_regex_tests()
