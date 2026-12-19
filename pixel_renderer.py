@@ -389,6 +389,19 @@ SPRITES = {
         ".---------.",
         "...........",
     ],
+    "file": [
+        ".++++++....",
+        "+#####++...",
+        "+#....++#..",
+        "+#.....++#.",
+        "+#..++..##-",
+        "+#..+++.##-",
+        "+#..++++##-",
+        "+#..+++.##-",
+        "+#..++..##-",
+        "+#########-",
+        ".---------.",
+    ],
 }
 
 PRISM_COLORS = {
@@ -776,26 +789,29 @@ def pixel_image_to_svg(img: Image.Image, scale: int = SCALE) -> str:
     )
 
 
-def render_pixel_pack():
+def render_pixel_pack(only_group: str = None):
     png_dir = ROOT / "assets" / "png" / "pixel-retro"
     svg_dir = ROOT / "assets" / "svg" / "pixel-retro"
     png_dir.mkdir(parents=True, exist_ok=True)
     svg_dir.mkdir(parents=True, exist_ok=True)
 
-    widths = {}
-    for b in BADGES:
+    dim_path = ROOT / "assets" / "dimensions.json"
+    dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
+    widths = dims.get("pixel-retro", {}) if only_group else {}
+    targets = [b for b in BADGES if (not only_group or b["group"] == only_group)]
+
+    for b in targets:
         low, hi = build_pixel_badge(b)
         hi.save(png_dir / f"{b['id']}.png", optimize=True)
         (svg_dir / f"{b['id']}.svg").write_text(pixel_image_to_svg(low), encoding="utf-8")
         widths[b["id"]] = hi.width
 
-    # Update dimensions.json
-    dim_path = ROOT / "assets" / "dimensions.json"
-    dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
     dims["pixel-retro"] = widths
     dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
-    print(f"Done pixel-retro: {len(BADGES)} crisp 128px pixel-art PNGs + {len(BADGES)} pure pixel SVGs!")
+    print(f"Done pixel-retro: {len(targets)} crisp 128px pixel-art PNGs + {len(targets)} pure pixel SVGs!")
 
 
 if __name__ == "__main__":
-    render_pixel_pack()
+    import sys
+    grp = sys.argv[2] if len(sys.argv) >= 3 and sys.argv[1] == "--group" else None
+    render_pixel_pack(grp)

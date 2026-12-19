@@ -15,11 +15,11 @@ from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature", "sig3"),
-    ("cinema-glass",  "Glass",     "gls3"),
-    ("floating-logo", "Floating",  "flt3"),
-    ("studio-pro",    "Simple",    "smp3"),
-    ("pixel-retro",   "Pixel",     "pxl3"),
+    ("signature-art", "Signature", "sig4"),
+    ("cinema-glass",  "Glass",     "gls4"),
+    ("floating-logo", "Floating",  "flt4"),
+    ("studio-pro",    "Simple",    "smp4"),
+    ("pixel-retro",   "Pixel",     "pxl4"),
 ]
 
 
@@ -120,6 +120,8 @@ def simulate_independent_match(title: str):
 def run_regex_tests():
     for b in BADGES:
         re.compile(b["pattern"])
+        assert "(?<" not in b["pattern"], f"Lookbehind found in {b['id']}: {b['pattern']}"
+        assert r"\+\b" not in b["pattern"], f"Broken +\\b found in {b['id']}: {b['pattern']}"
 
     cases = [
         (
@@ -210,7 +212,7 @@ def run_regex_tests():
         # Multiline Title + MediaInfo / Emby MediaStream tests
         (
             "绝命毒师 - S01E01 - 第 1 集\n1920x1080 SDR MP4 h264 aac 2.0 24.0 fps",
-            {"res-1080p", "vis-sdr", "vc-avc", "aud-aac", "ch-20", "fps-24"},
+            {"res-1080p", "vis-sdr", "vc-avc", "ctn-mp4", "aud-aac", "ch-20", "fps-24"},
         ),
         (
             "教父 (1972) - 2160p\n3840x2160 DOVIWithHDR10 hevc truehd 7.1 Atmos 23.976025 fps",
@@ -220,6 +222,47 @@ def run_regex_tests():
             "片名\n3840x2160 DOVIWithHDR10Plus av1 pcm_s24le 5.1 59.94006 fps",
             {"res-4k", "vis-dv-hdr10p", "vc-av1", "aud-lpcm", "ch-51", "fps-60"},
         ),
+        # Real WWPlayer screenshot & CinemaScope / Container / Deadlock / + boundary tests
+        (
+            "嗜血法医：杀魔复生 - S02E08 - 第 8 集 - 2160p - WEB-DL HDR DoVi.mkv",
+            {"res-4k", "src-web-dl", "vis-dv-hdr10", "ctn-mkv"},
+        ),
+        (
+            "嗜血法医：杀魔复生 - S02E08 - 第 8 集 - WEB-DL HDR DoVi.mkv\n3840x1920 2K 24 fps",
+            {"res-4k", "src-web-dl", "vis-dv-hdr10", "ctn-mkv", "fps-24"},
+        ),
+        (
+            "嗜血法医：杀魔复生 - S02E08 - 第 8 集 - WEB-DL HDR DoVi.mkv\n2K",
+            {"res-2k", "src-web-dl", "vis-dv-hdr10", "ctn-mkv"},
+        ),
+        (
+            "Movie.2026.1920x800.Dolby.Digital+.Disney+.mkv",
+            {"res-1080p", "aud-ddp", "sp-disney", "ctn-mkv"},
+        ),
+        (
+            "Movie.2026.3840x1600.DOVIWithHLG.HLG.Apple.TV+.m2ts",
+            {"res-4k", "vis-dv", "sp-apple", "ctn-m2ts"},
+        ),
+        (
+            "Movie.2026.2160p.1080p.HDR.10+.Paramount+.Dolby.Digital+.Atmos.mkv",
+            {"res-4k", "vis-hdr10p", "sp-paramount", "aud-atmos-ddp", "ctn-mkv"},
+        ),
+        (
+            "Movie.2026.2560x1080.HDTS.mp4",
+            {"res-2k", "src-ts", "ctn-mp4"},
+        ),
+        (
+            "CCTV4K.2026.2160p.mpeg2video.aac_latm.ts",
+            {"res-4k", "sp-cctv", "vc-mpeg2", "aud-aac", "ctn-ts"},
+        ),
+        (
+            "CloudMovie.2026.1280x534.SDR.strm",
+            {"res-720p", "vis-sdr", "ctn-strm"},
+        ),
+        ("SDR", {"vis-sdr"}),
+        ("MKV", {"ctn-mkv"}),
+        ("MP4", {"ctn-mp4"}),
+        ("2K", {"res-2k"}),
     ]
 
     failures = 0

@@ -233,6 +233,13 @@ def get_icon_svg(icon_key: str, color: str, color2: str = None, size: int = 36, 
         <line x1="14" y1="11.5" x2="17.5" y2="11.5" stroke="{fill}" stroke-width="2.2" stroke-linecap="round"/>
         <line x1="6.5" y1="15" x2="14.5" y2="15" stroke="{fill}" stroke-width="2.2" stroke-linecap="round"/>
         """
+    elif icon_key == "file":
+        # Sleek folded-corner media container file with play core
+        body = f"""
+        <path d="M6 3H14.5L19.5 8V19.5C19.5 20.6 18.6 21.5 17.5 21.5H6.5C5.4 21.5 4.5 20.6 4.5 19.5V4.5C4.5 3.7 5.2 3 6 3Z" stroke="{fill}" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+        <path d="M14 3V8.5H19.5" stroke="{fill}" stroke-width="1.9" stroke-linejoin="round" fill="none"/>
+        <polygon points="10,11 15.5,14.5 10,18" fill="{fill}"/>
+        """
     else:
         body = f'<circle cx="12" cy="12" r="7" fill="{fill}"/>'
 
@@ -563,14 +570,17 @@ def build_standalone_svg(badge: dict, style: str, measured_w: int) -> str:
 # ---------------------------------------------------------------------------
 # Batch Render Engine (fast single-browser session across all 324 badges!)
 # ---------------------------------------------------------------------------
-def render_all():
+def render_all(only_group: str = None):
     out_png_root = ROOT / "assets" / "png"
     out_svg_root = ROOT / "assets" / "svg"
     for st in STYLES:
         (out_png_root / st).mkdir(parents=True, exist_ok=True)
         (out_svg_root / st).mkdir(parents=True, exist_ok=True)
 
-    measured_widths = {st: {} for st in STYLES}
+    dim_path = ROOT / "assets" / "dimensions.json"
+    existing_dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
+    measured_widths = {st: (existing_dims.get(st, {}) if only_group else {}) for st in STYLES}
+    targets = [b for b in BADGES if (not only_group or b["group"] == only_group)]
 
     with sync_playwright() as p:
         exe_candidates = [
@@ -583,12 +593,12 @@ def render_all():
         page = browser.new_page(viewport={"width": 1400, "height": CANVAS_H}, device_scale_factor=1)
 
         for st in STYLES:
-            print(f"Rendering style: {st} ({len(BADGES)} badges)...")
+            print(f"Rendering style: {st} ({len(targets)} badges)...")
             # Build a single multi-badge page per style? Even cleaner & faster: reuse one page with innerHTML swap!
             page.set_content(f"<!doctype html><html><head><meta charset='utf-8'><style>{COMMON_CSS}</style></head><body><div id='mount'></div></body></html>")
             mount = page.locator("#mount")
 
-            for idx, b in enumerate(BADGES):
+            for idx, b in enumerate(targets):
                 snippet = build_badge_html(b, st)
                 page.evaluate("(html) => { document.getElementById('mount').innerHTML = html; }", snippet)
                 el = page.locator("#badge")
@@ -603,16 +613,18 @@ def render_all():
                 svg_path = out_svg_root / st / f"{b['id']}.svg"
                 svg_path.write_text(build_standalone_svg(b, st, w), encoding="utf-8")
 
-            print(f"  -> Done {st}: {len(BADGES)} PNGs + {len(BADGES)} SVGs")
+            print(f"  -> Done {st}: {len(targets)} PNGs + {len(targets)} SVGs")
 
         browser.close()
 
-    # Save width metadata
-    (ROOT / "assets" / "dimensions.json").write_text(
-        json.dumps(measured_widths, indent=2), encoding="utf-8"
-    )
-    print("All 3 styles rendered successfully! Total PNGs:", len(STYLES) * len(BADGES))
+    # Preserve other styles (signature-art, pixel-retro) in dimensions.json!
+    for st in STYLES:
+        existing_dims[st] = measured_widths[st]
+    dim_path.write_text(json.dumps(existing_dims, indent=2), encoding="utf-8")
+    print("All 3 styles rendered successfully! Total PNGs:", len(STYLES) * len(targets))
 
 
 if __name__ == "__main__":
-    render_all()
+    import sys
+    grp = sys.argv[2] if len(sys.argv) >= 3 and sys.argv[1] == "--group" else None
+    render_all(grp)

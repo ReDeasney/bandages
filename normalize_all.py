@@ -36,18 +36,21 @@ def normalize_png(png_path: Path, pad_y: int = 3, pad_x: int = 4) -> int:
     return canvas.width
 
 
-def main():
+def main(prefix: str = None):
     dim_path = ROOT / "assets" / "dimensions.json"
     dims = json.loads(dim_path.read_text(encoding="utf-8")) if dim_path.exists() else {}
     for style in ("cinema-glass", "floating-logo", "studio-pro"):
         d = ROOT / "assets" / "png" / style
-        wmap = {}
-        for p in sorted(d.glob("*.png")):
+        wmap = dims.get(style, {}) if prefix else {}
+        files = sorted(d.glob(f"{prefix}*.png" if prefix else "*.png"))
+        for p in files:
             wmap[p.stem] = normalize_png(p)
         dims[style] = wmap
-        print(f"Normalized {style}: {len(wmap)} PNGs -> full-bleed 128px height")
+        print(f"Normalized {style}: {len(files)} PNGs -> full-bleed 128px height")
     dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    pref = sys.argv[2] if len(sys.argv) >= 3 and sys.argv[1] == "--prefix" else None
+    main(pref)

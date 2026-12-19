@@ -2,11 +2,11 @@
 
 # CineBadges · 旗舰影院徽章包
 
-**200 枚大满贯影视规格徽章 · 15 个互不冲突分组 · 5 套高定视觉主题**  
-专为 **Nuvio / Fusion** 流媒体与影音播放器打造，同时兼容国际场景（Scene / P2P）、蓝光发烧原盘与中文 PT / NAS 命名规则
+**210 枚大满贯影视规格徽章 · 16 个互不冲突分组 · 5 套高定视觉主题**  
+专为 **WWPlayer / Nuvio / Fusion** 流媒体与影音播放器打造，全面适配音视频流元数据、国际场景（Scene / P2P）、蓝光发烧原盘与中文 PT / NAS 命名规则
 
-![Badges](https://img.shields.io/badge/Badges-200%20Grand%20Slam-F5C451?style=flat-square)
-![Groups](https://img.shields.io/badge/Groups-15-38BDF8?style=flat-square)
+![Badges](https://img.shields.io/badge/Badges-210%20Grand%20Slam-F5C451?style=flat-square)
+![Groups](https://img.shields.io/badge/Groups-16-38BDF8?style=flat-square)
 ![Themes](https://img.shields.io/badge/Themes-5%20Styles-C084FC?style=flat-square)
 ![Format](https://img.shields.io/badge/Format-128px%204x%20PNG%20%2B%20SVG-34D399?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)
@@ -57,48 +57,48 @@
 
 ---
 
-## 全套 200 枚大满贯徽章完整预览
+## 全套 210 枚大满贯徽章完整预览
 
 <details open>
-<summary><strong>Signature · 影院艺术标（200 枚全览）</strong></summary>
+<summary><strong>Signature · 影院艺术标（210 枚全览）</strong></summary>
 
-![Signature 200 Badges](./previews/showcase-signature-art.png)
-
-</details>
-
-<details>
-<summary><strong>Glass · 微光胶囊（200 枚全览）</strong></summary>
-
-![Glass 200 Badges](./previews/showcase-cinema-glass.png)
+![Signature 210 Badges](./previews/showcase-signature-art.png)
 
 </details>
 
 <details>
-<summary><strong>Floating · 悬浮字标（200 枚全览）</strong></summary>
+<summary><strong>Glass · 微光胶囊（210 枚全览）</strong></summary>
 
-![Floating 200 Badges](./previews/showcase-floating-logo.png)
-
-</details>
-
-<details>
-<summary><strong>Simple · 极简双色（200 枚全览）</strong></summary>
-
-![Simple 200 Badges](./previews/showcase-studio-pro.png)
+![Glass 210 Badges](./previews/showcase-cinema-glass.png)
 
 </details>
 
 <details>
-<summary><strong>Pixel · 复古像素（200 枚全览）</strong></summary>
+<summary><strong>Floating · 悬浮字标（210 枚全览）</strong></summary>
 
-![Pixel 200 Badges](./previews/showcase-pixel-retro.png)
+![Floating 210 Badges](./previews/showcase-floating-logo.png)
+
+</details>
+
+<details>
+<summary><strong>Simple · 极简双色（210 枚全览）</strong></summary>
+
+![Simple 210 Badges](./previews/showcase-studio-pro.png)
+
+</details>
+
+<details>
+<summary><strong>Pixel · 复古像素（210 枚全览）</strong></summary>
+
+![Pixel 210 Badges](./previews/showcase-pixel-retro.png)
 
 </details>
 
 ---
 
-## 15 个独立分组明细（共 200 枚大满贯，全套强互斥零重复）
+## 16 个独立分组明细（共 210 枚大满贯，全套强互斥零重复）
 
-每个分组相互独立，支持同时点亮多个维度，同时每条正则内置负向前瞻强互斥规则（在分组与非分组播放器中均不会重复亮标）：
+每个分组相互独立，支持同时点亮多个维度，同时每条正则内置单向层级强互斥规则（在分组与非分组播放器中均不会重复亮标，支持宽银幕裁切分辨率如 `3840x1600`/`3840x1920` 与音视频流元数据匹配）：
 
 | # | 分组名 | Group ID | 数量 | 涵盖格式（按匹配优先级排序） |
 | :-: | :--- | :---: | :-: | :--- |
@@ -108,15 +108,16 @@
 | 4 | **动态范围与 3D** | `gv` | 14 | DV·HDR10+, DV·HDR10, Dolby Vision, HDR10+ Adaptive, HDR10+, HDR Vivid 菁彩, HDR10, HLG, HDR, AI 4K Upscale, 3D HSBS, 3D HOU, 3D MVC, SDR |
 | 5 | **杜比视界规格** | `gdv` | 8 | DV P7 FEL, DV P7 MEL, DV P7, DV P8.1, DV P8.4, DV P8, DV P5, DV P4 |
 | 6 | **视频编码** | `gvc` | 12 | VVC (H.266), AV1, HEVC (H.265), AVC (H.264), VP9, VP8, Apple ProRes, VC-1, MPEG-4, MPEG-2, XviD, WMV |
-| 7 | **色深** | `gbd` | 3 | 12-Bit, 10-Bit, 8-Bit |
-| 8 | **色域与采样** | `gcs` | 5 | BT.2020, DCI-P3, BT.709, 4:4:4, 4:2:2 |
-| 9 | **音频格式** | `ga` | 29 | Atmos·TrueHD, Atmos·DD+, Dolby Atmos, Auro-3D, DTS:X·MA, DTS:X, TrueHD, DTS-HD MA, DTS-HD HRA, DTS-HD, DTS 96/24, DTS Neo:X, DTS-ES, DTS, Dolby AC-4, DD+ (EAC3), DD-EX, DD (AC-3), Audio Vivid 菁彩声, DSD/SACD, LPCM, FLAC, ALAC, APE, WAV, OPUS, HE-AAC, AAC, OGG Vorbis, MP3 |
-| 10 | **声道布局** | `gc` | 14 | 9.1.6, 9.1.4, 7.1.4, 7.1.2, 7.1, 6.1, 5.1.4, 5.1.2, 5.1, 4.0, 3.1, 2.1, 2.0, 1.0 |
-| 11 | **帧率** | `gfps` | 9 | 144, 120, 90, 60/HFR, 50, 48, 30, 25, 24 FPS |
-| 12 | **特供版本** | `ged` | 18 | IMAX Enhanced, IMAX, Open Matte, Criterion, 35mm/70mm Film, SeaDex, Director's Cut, Final Cut, Extended, Unrated, Uncut, Theatrical, Special/Collector's, B&W Noir, Remastered, Hybrid, Repack, Proper |
-| 13 | **流媒体平台** | `gsp` | 26 | Sony Bravia Core, Netflix, Apple TV+, Disney+, Max/HBO, Prime Video, Movies Anywhere, iTunes, Hulu, Paramount+, Peacock, Crunchyroll, YouTube, MUBI, BBC iPlayer, NHK, WOWOW, AMC+, Showtime, STARZ, Bilibili, 爱奇艺, 腾讯视频, 优酷, 芒果TV, CCTV 4K |
-| 14 | **音轨语言** | `gla` | 20 | 国粤双语, 上译配音, 台配国语, 公映国语, 国语, 粤语, Multi 多音轨, ENG, JPN, KOR, FRA, DEU, ESP, ITA, RUS, POR, THA, HIN, ARA, VIE |
-| 15 | **字幕规格** | `gsub` | 8 | 特效字幕 ASS, 简英双语, 繁英双语, 双语字幕, 官译中字, 简繁内封, 中文字幕, RAW 无字 |
+| 7 | **封装格式** | `gctn` | 10 | MKV, MP4, M2TS, ISO, MOV, TS, WEBM, AVI, FLV, STRM |
+| 8 | **色深** | `gbd` | 3 | 12-Bit, 10-Bit, 8-Bit |
+| 9 | **色域与采样** | `gcs` | 5 | BT.2020, DCI-P3, BT.709, 4:4:4, 4:2:2 |
+| 10 | **音频格式** | `ga` | 30 | Atmos·TrueHD, Atmos·DD+, Dolby Atmos, Auro-3D, DTS:X·MA, DTS:X, TrueHD, DTS-HD MA, DTS-HD HRA, DTS-HD, DTS 96/24, DTS Neo:X, DTS-ES, DTS, Dolby AC-4, DD+ (EAC3), DD-EX, DD (AC-3), Audio Vivid 菁彩声, DSD/SACD, LPCM, FLAC, ALAC, APE, WAV, OPUS, HE-AAC, AAC, OGG Vorbis, MP3 |
+| 11 | **声道布局** | `gc` | 14 | 9.1.6, 9.1.4, 7.1.4, 7.1.2, 7.1, 6.1, 5.1.4, 5.1.2, 5.1, 4.0, 3.1, 2.1, 2.0, 1.0 |
+| 12 | **帧率** | `gfps` | 9 | 144, 120, 90, 60/HFR, 50, 48, 30, 25, 24 FPS |
+| 13 | **特供版本** | `ged` | 18 | IMAX Enhanced, IMAX, Open Matte, Criterion, 35mm/70mm Film, SeaDex, Director's Cut, Final Cut, Extended, Unrated, Uncut, Theatrical, Special/Collector's, B&W Noir, Remastered, Hybrid, Repack, Proper |
+| 14 | **流媒体平台** | `gsp` | 26 | Sony Bravia Core, Netflix, Apple TV+, Disney+, Max/HBO, Prime Video, Movies Anywhere, iTunes, Hulu, Paramount+, Peacock, Crunchyroll, YouTube, MUBI, BBC iPlayer, NHK, WOWOW, AMC+, Showtime, STARZ, Bilibili, 爱奇艺, 腾讯视频, 优酷, 芒果TV, CCTV 4K |
+| 15 | **音轨语言** | `gla` | 20 | 国粤双语, 上译配音, 台配国语, 公映国语, 国语, 粤语, Multi 多音轨, ENG, JPN, KOR, FRA, DEU, ESP, ITA, RUS, POR, THA, HIN, ARA, VIE |
+| 16 | **字幕规格** | `gsub` | 8 | 特效字幕 ASS, 简英双语, 繁英双语, 双语字幕, 官译中字, 简繁内封, 中文字幕, RAW 无字 |
 
 ---
 

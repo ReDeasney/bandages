@@ -12,6 +12,7 @@ GROUPS = [
     {"id": "gv",    "name": "Dynamic Range & 3D",   "name_zh": "动态范围与3D", "color": "#FFC084FC", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gdv",   "name": "Dolby Vision Profile", "name_zh": "杜比视界规格", "color": "#FFA78BFA", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gvc",   "name": "Video Codec",          "name_zh": "视频编码",     "color": "#FF34D399", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "gctn",  "name": "Container",            "name_zh": "封装格式",     "color": "#FF38BDF8", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gbd",   "name": "Bit Depth",            "name_zh": "色深",         "color": "#FF67E8F9", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gcs",   "name": "Color Space & Chroma", "name_zh": "色域与采样",   "color": "#FFFB923C", "borderColor": "#00000000", "isExpanded": True},
     {"id": "ga",    "name": "Audio Codec",          "name_zh": "音频格式",     "color": "#FF818CF8", "borderColor": "#00000000", "isExpanded": True},
@@ -26,10 +27,21 @@ GROUPS = [
 # Reusable negative lookahead fragments (using [\s\S]* so multi-line Title\nMediaInfo ALWAYS matches!)
 _NO_DV = r"(?![\s\S]*(?:\bdolby[\s._-]?vision\b|\bdovi(?:with[a-z0-9+]+)?\b|\bdbv\b|\bdv\b(?![\s._-]*(?:rip|d))|杜比视界))"
 _NO_HDR_ANY = r"(?![\s\S]*(?:\bhdr[\s._-]?10|\bhdr[\s._-]?vivid\b|菁彩|\bhlg\b|\bhdr\b(?!ip)|\bpq10\b))"
+_NO_HDR10_OR_HDR = r"(?![\s\S]*(?:\bhdr[\s._-]?10|\bhdr\b(?!ip)|\bpq10\b))"
 _NO_HI_SRC = r"(?![\s\S]*(?:remux\b|\bbdmv\b|\bbd[\s._-]?iso\b|\buhd[\s._-]?iso\b|原盘))"
 _NO_ATMOS_THD = r"(?![\s\S]*\batmos\b)(?![\s\S]*\btrue[\s._-]?hd\b)"
-_DDP_CORE = r"(?:\bdd\+|(?:\bddp|\be[\s._-]?ac[\s._-]?3|\beac3|\bec3|\bdolby[\s._-]?digital[\s._-]?(?:plus|\+))(?:[\s._-]*(?:7\.1|5\.1|2\.0|1\.0))?\b)"
+_DDP_CORE = r"(?:\bdd\+|\bdolby[\s._-]?digital[\s._-]*\+|(?:\bddp|\be[\s._-]?ac[\s._-]?3|\beac3|\bec3|\bdolby[\s._-]?digital[\s._-]?plus)(?:[\s._-]*(?:7\.1|5\.1|2\.0|1\.0))?\b)"
 _NO_DTS_HI = r"(?![\s\S]*\bdts[\s.:_-]?x\b)(?![\s\S]*\bdts[\s._-]?(?:hd|ma|es|96|neo)\b)"
+
+# Strictly one-way resolution tiers (supporting full 16:9 AND cropped CinemaScope / 2:1 / 4:3 WxH!)
+_RES_8K   = r"(?:\b4320[pi]?\b|\b8[\s._-]?k\b|\bfuhd\b|(?:7680|8192)\s*[x×*]\s*\d{3,4})"
+_RES_4K   = r"(?:\b2160[pi]?\b|\b4[\s._-]?k\b|\buhd\b|(?:3840|4096)\s*[x×*]\s*\d{3,4}|\d{3,4}\s*[x×*]\s*2160)"
+_RES_2K   = r"(?:\b1440[pi]?\b|\b2[\s._-]?k\b|\bqhd\b|(?:2560|2048)\s*[x×*]\s*\d{3,4}|\d{3,4}\s*[x×*]\s*1440)"
+_RES_1080 = r"(?:\b1080[pi]?\b|\bfhd\b|\bfull[\s._-]?hd\b|1920\s*[x×*]\s*\d{3,4}|\d{3,4}\s*[x×*]\s*1080)"
+_RES_720  = r"(?:\b720[pi]?\b|1280\s*[x×*]\s*\d{3,4}|\d{3,4}\s*[x×*]\s*720)"
+_RES_576  = r"(?:\b576[pi]?\b|(?:720|768|1024)\s*[x×*]\s*576)"
+_RES_480  = r"(?:\b480[pi]?\b|\bsdtv\b|(?:640|720|854)\s*[x×*]\s*480)"
+_RES_360  = r"\b(?:360|240)[pi]?\b"
 
 BADGES = [
     # =========================================================================
@@ -39,49 +51,49 @@ BADGES = [
         "id": "res-8k", "group": "gr", "name": "8K Ultra HD",
         "label": "8K", "sub": "UHD", "tag_left": "8K", "icon": "res",
         "accent": "#F5C451", "accent2": "#F97316", "tier": "gold",
-        "pattern": r"(?i)^(?=[\s\S]*(?:\b4320[pi]?\b|\b8[\s._-]?k\b|\bfuhd\b|(?:7680|8192)\s*[x×*]\s*4320))(?![\s\S]*\b(?:2160[pi]?|1440[pi]?|1080[pi]?|720[pi]?|4k)\b)",
+        "pattern": r"(?i)" + _RES_8K,
     },
     {
         "id": "res-4k", "group": "gr", "name": "4K Ultra HD",
         "label": "4K", "sub": "UHD", "tag_left": "4K", "icon": "res",
         "accent": "#F5C451", "accent2": "#FBBF24", "tier": "gold",
-        "pattern": r"(?i)^(?=[\s\S]*(?:\b2160[pi]?\b|\b4[\s._-]?k\b|\buhd\b|3840\s*[x×*]\s*2160))(?![\s\S]*\b(?:4320[pi]?|8k|1080[pi]?|720[pi]?|480[pi]?)\b)",
+        "pattern": r"(?i)^(?![\s\S]*" + _RES_8K + r")[\s\S]*" + _RES_4K,
     },
     {
         "id": "res-2k", "group": "gr", "name": "2K QHD",
         "label": "2K", "sub": "QHD", "tag_left": "2K", "icon": "res",
         "accent": "#38BDF8", "accent2": "#818CF8", "tier": "accent",
-        "pattern": r"(?i)^(?=[\s\S]*(?:\b1440[pi]?\b|\b2[\s._-]?k\b|\bqhd\b|2560\s*[x×*]\s*1440))(?![\s\S]*\b(?:4320[pi]?|8k|2160[pi]?|4k|1080[pi]?|720[pi]?)\b)",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"))[\s\S]*" + _RES_2K,
     },
     {
         "id": "res-1080p", "group": "gr", "name": "1080p Full HD",
         "label": "1080p", "sub": "FHD", "tag_left": "FHD", "icon": "res",
         "accent": "#E2E8F0", "accent2": "#94A3B8", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\b(?:4320[pi]?|8k|2160[pi]?|4k|1440[pi]?|2k|720[pi]?)\b)[\s\S]*(?:\b1080[pi]?\b|\bfhd\b|\bfull[\s._-]?hd\b|1920\s*[x×*]\s*1080)",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"|" + _RES_2K + r"))[\s\S]*" + _RES_1080,
     },
     {
         "id": "res-720p", "group": "gr", "name": "720p HD",
         "label": "720p", "sub": "HD", "tag_left": "HD", "icon": "res",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\b(?:4320[pi]?|8k|2160[pi]?|4k|1440[pi]?|2k|1080[pi]?)\b)[\s\S]*(?:\b720[pi]?\b|1280\s*[x×*]\s*720)",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"|" + _RES_2K + r"|" + _RES_1080 + r"))[\s\S]*" + _RES_720,
     },
     {
         "id": "res-576p", "group": "gr", "name": "576p PAL",
         "label": "576p", "sub": "PAL", "tag_left": "PAL", "icon": "res",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\b(?:2160[pi]?|1080[pi]?|720[pi]?)\b)[\s\S]*\b576[pi]?\b",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"|" + _RES_2K + r"|" + _RES_1080 + r"|" + _RES_720 + r"))[\s\S]*" + _RES_576,
     },
     {
         "id": "res-480p", "group": "gr", "name": "480p SD",
         "label": "480p", "sub": "SD", "tag_left": "SD", "icon": "res",
         "accent": "#78716C", "accent2": "#57534E", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\b(?:2160[pi]?|1080[pi]?|720[pi]?|576[pi]?)\b)[\s\S]*(?:\b480[pi]?\b|\bsdtv\b)",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"|" + _RES_2K + r"|" + _RES_1080 + r"|" + _RES_720 + r"|" + _RES_576 + r"))[\s\S]*" + _RES_480,
     },
     {
         "id": "res-360p", "group": "gr", "name": "360p LD",
         "label": "360p", "sub": "LD", "tag_left": "LD", "icon": "res",
         "accent": "#78716C", "accent2": "#57534E", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\b(?:2160[pi]?|1080[pi]?|720[pi]?|576[pi]?|480[pi]?)\b)[\s\S]*\b(?:360|240)[pi]?\b",
+        "pattern": r"(?i)^(?![\s\S]*(?:" + _RES_8K + r"|" + _RES_4K + r"|" + _RES_2K + r"|" + _RES_1080 + r"|" + _RES_720 + r"|" + _RES_576 + r"|" + _RES_480 + r"))[\s\S]*" + _RES_360,
     },
 
     # =========================================================================
@@ -91,13 +103,13 @@ BADGES = [
         "id": "src-uhd-remux", "group": "gs", "name": "UHD REMUX",
         "label": "UHD REMUX", "sub": "MASTER", "tag_left": "UHD", "icon": "remux",
         "accent": "#38BDF8", "accent2": "#6366F1", "tier": "gold",
-        "pattern": r"(?i)^(?=[\s\S]*(?:\buhd\b|\b2160[pi]?\b|\b4k\b))(?=[\s\S]*(?:\b|(?<=bd|hd))remux\b)(?![\s\S]*\bdvd[\s._-]?remux\b)",
+        "pattern": r"(?i)^(?=[\s\S]*(?:\buhd\b|\b2160[pi]?\b|\b4k\b))(?=[\s\S]*\b(?:bd|hd)?remux\b)(?![\s\S]*\bdvd[\s._-]?remux\b)",
     },
     {
         "id": "src-remux", "group": "gs", "name": "REMUX",
         "label": "REMUX", "sub": "LOSSLESS", "tag_left": "BD", "icon": "remux",
         "accent": "#38BDF8", "accent2": "#0EA5E9", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:\buhd\b|\b2160[pi]?\b|\b4k\b|\bdvd[\s._-]?remux\b))[\s\S]*(?:\b|(?<=bd|hd))remux\b",
+        "pattern": r"(?i)^(?![\s\S]*(?:\buhd\b|\b2160[pi]?\b|\b4k\b|\bdvd[\s._-]?remux\b))[\s\S]*\b(?:bd|hd)?remux\b",
     },
     {
         "id": "src-dvd-remux", "group": "gs", "name": "DVD REMUX",
@@ -261,7 +273,7 @@ BADGES = [
         "id": "vis-dv", "group": "gv", "name": "Dolby Vision",
         "label": "DOLBY VISION", "sub": "", "tag_left": "DV", "icon": "dolby",
         "accent": "#C084FC", "accent2": "#818CF8", "tier": "prism",
-        "pattern": r"(?i)^" + _NO_HDR_ANY + r"(?![\s\S]*\bdoviwith(?:el)?hdr10)[\s\S]*(?:\bdolby[\s._-]?vision\b|\bdovi(?:with(?:el|hlg|sdr))?\b|\bdbv\b|\bdv\b(?![\s._-]*(?:rip|d))|杜比视界)",
+        "pattern": r"(?i)^" + _NO_HDR10_OR_HDR + r"(?![\s\S]*\bdoviwith(?:el)?hdr10)[\s\S]*(?:\bdolby[\s._-]?vision\b|\bdovi(?:with(?:el|hlg|sdr))?\b|\bdbv\b|\bdv\b(?![\s._-]*(?:rip|d))|杜比视界)",
     },
     {
         "id": "vis-hdr10p-adapt", "group": "gv", "name": "HDR10+ Adaptive",
@@ -273,7 +285,7 @@ BADGES = [
         "id": "vis-hdr10p", "group": "gv", "name": "HDR10+",
         "label": "HDR10+", "sub": "", "tag_left": "HDR+", "icon": "prism",
         "accent": "#FB923C", "accent2": "#F43F5E", "tier": "prism",
-        "pattern": r"(?i)^" + _NO_DV + r"(?![\s\S]*hdr[\s._-]?10[\s._-]*(?:\+|plus)[\s._-]*adaptive)[\s\S]*(?:\bhdr[\s._-]?10[\s._-]*(?:\+|plus)\b|hdr10\+)",
+        "pattern": r"(?i)^" + _NO_DV + r"(?![\s\S]*hdr[\s._-]?10[\s._-]*(?:\+|plus)[\s._-]*adaptive)[\s\S]*(?:\bhdr[\s._-]?10[\s._-]*(?:\+|plus\b)|hdr10\+)",
     },
     {
         "id": "vis-hdr-vivid", "group": "gv", "name": "HDR Vivid 菁彩HDR",
@@ -443,7 +455,7 @@ BADGES = [
         "id": "vc-mpeg2", "group": "gvc", "name": "MPEG-2",
         "label": "MPEG-2", "sub": "", "tag_left": "CODEC", "icon": "chip",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)\b(?:mpeg[\s._-]?2|mpeg2|h\.?262)\b",
+        "pattern": r"(?i)\b(?:mpeg[\s._-]?2|mpeg2(?:video)?|h\.?262)\b",
     },
     {
         "id": "vc-xvid", "group": "gvc", "name": "XviD / DivX",
@@ -456,6 +468,70 @@ BADGES = [
         "label": "WMV", "sub": "", "tag_left": "CODEC", "icon": "chip",
         "accent": "#78716C", "accent2": "#57534E", "tier": "silver",
         "pattern": r"(?i)\bwmv[1-9]?\b",
+    },
+
+    # =========================================================================
+    # 6B. CONTAINER FORMATS (10 — MKV / MP4 / M2TS / ISO / MOV / TS / WEBM / AVI / FLV / STRM)
+    # =========================================================================
+    {
+        "id": "ctn-mkv", "group": "gctn", "name": "MKV",
+        "label": "MKV", "sub": "MATROSKA", "tag_left": "FMT", "icon": "file",
+        "accent": "#38BDF8", "accent2": "#0EA5E9", "tier": "accent",
+        "pattern": r"(?i)(?:\.mkv\b|\b(?:mkv|matroska)\b)",
+    },
+    {
+        "id": "ctn-mp4", "group": "gctn", "name": "MP4",
+        "label": "MP4", "sub": "MPEG-4", "tag_left": "FMT", "icon": "file",
+        "accent": "#60A5FA", "accent2": "#3B82F6", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|m2ts|iso)\b)[\s\S]*(?:\.(?:mp4|m4v)\b|\b(?:mp4|m4v)\b)",
+    },
+    {
+        "id": "ctn-m2ts", "group": "gctn", "name": "M2TS",
+        "label": "M2TS", "sub": "BD STREAM", "tag_left": "FMT", "icon": "disc",
+        "accent": "#818CF8", "accent2": "#38BDF8", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v)\b)[\s\S]*(?:\.(?:m2ts|mts)\b|\b(?:m2ts|mts)\b)",
+    },
+    {
+        "id": "ctn-iso", "group": "gctn", "name": "ISO Disc Image",
+        "label": "ISO", "sub": "DISC", "tag_left": "FMT", "icon": "disc",
+        "accent": "#F5C451", "accent2": "#60A5FA", "tier": "gold",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts)\b)[\s\S]*(?:\.iso\b|\b(?:bd|uhd|dvd)[\s._-]?iso\b|\biso\b(?![\s._-]?\d))",
+    },
+    {
+        "id": "ctn-mov", "group": "gctn", "name": "MOV QuickTime",
+        "label": "MOV", "sub": "QUICKTIME", "tag_left": "FMT", "icon": "file",
+        "accent": "#E2E8F0", "accent2": "#38BDF8", "tier": "silver",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso)\b)[\s\S]*(?:\.mov\b|\b(?:mov|quicktime)\b)",
+    },
+    {
+        "id": "ctn-ts", "group": "gctn", "name": "MPEG-TS",
+        "label": "TS", "sub": "MPEG-TS", "tag_left": "FMT", "icon": "file",
+        "accent": "#34D399", "accent2": "#0EA5E9", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso|mov|webm|avi|flv|strm|telesync|hd[\s._-]?ts)\b)[\s\S]*(?:\.ts\b|\bmpeg[\s._-]?ts\b|\btransport[\s._-]?stream\b|\bts\b)",
+    },
+    {
+        "id": "ctn-webm", "group": "gctn", "name": "WebM",
+        "label": "WEBM", "sub": "WEB", "tag_left": "FMT", "icon": "web",
+        "accent": "#2DD4BF", "accent2": "#10B981", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso|mov)\b)[\s\S]*(?:\.webm\b|\bwebm\b)",
+    },
+    {
+        "id": "ctn-avi", "group": "gctn", "name": "AVI",
+        "label": "AVI", "sub": "LEGACY", "tag_left": "FMT", "icon": "file",
+        "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso|mov|webm)\b)[\s\S]*(?:\.avi\b|\bavi\b)",
+    },
+    {
+        "id": "ctn-flv", "group": "gctn", "name": "FLV",
+        "label": "FLV", "sub": "STREAM", "tag_left": "FMT", "icon": "file",
+        "accent": "#FB923C", "accent2": "#F97316", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso|mov|webm|avi)\b)[\s\S]*(?:\.flv\b|\bflv\b)",
+    },
+    {
+        "id": "ctn-strm", "group": "gctn", "name": "STRM Cloud",
+        "label": "STRM", "sub": "CLOUD", "tag_left": "FMT", "icon": "web",
+        "accent": "#A78BFA", "accent2": "#38BDF8", "tier": "prism",
+        "pattern": r"(?i)^(?![\s\S]*\b(?:mkv|matroska|mp4|m4v|m2ts|iso|mov|webm|avi|flv)\b)[\s\S]*(?:\.strm\b|\bstrm\b)",
     },
 
     # =========================================================================
@@ -683,7 +759,7 @@ BADGES = [
         "id": "aud-aac", "group": "ga", "name": "AAC",
         "label": "AAC", "sub": "", "tag_left": "AUDIO", "icon": "wave",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)^(?![\s\S]*\bhe[\s._-]?aac\b)[\s\S]*\baac(?:[\s._-]?2\.0|[\s._-]?5\.1)?\b",
+        "pattern": r"(?i)^(?![\s\S]*\bhe[\s._-]?aac\b)[\s\S]*\baac(?:[\s._-]*(?:lc|latm|2\.0|5\.1))?\b",
     },
     {
         "id": "aud-ogg", "group": "ga", "name": "OGG Vorbis",
@@ -729,7 +805,7 @@ BADGES = [
         "id": "ch-71", "group": "gc", "name": "7.1 Surround",
         "label": "7.1", "sub": "CH", "tag_left": "CH", "icon": "speaker",
         "accent": "#E2C07D", "accent2": "#F59E0B", "tier": "accent",
-        "pattern": r"(?i)(?:\b7\.1\b(?!\.[24])|\b8ch\b|(?<=[a-z+])7\.1\b(?!\.[24]))",
+        "pattern": r"(?i)(?:(?:\b|[a-z+])7\.1\b(?!\.[24])|\b8ch\b)",
     },
     {
         "id": "ch-61", "group": "gc", "name": "6.1 Surround",
@@ -753,7 +829,7 @@ BADGES = [
         "id": "ch-51", "group": "gc", "name": "5.1 Surround",
         "label": "5.1", "sub": "CH", "tag_left": "CH", "icon": "speaker",
         "accent": "#CBD5E1", "accent2": "#94A3B8", "tier": "silver",
-        "pattern": r"(?i)(?:\b5\.1\b(?!\.[24])|\b6ch\b|(?<=[a-z+])5\.1\b(?!\.[24]))",
+        "pattern": r"(?i)(?:(?:\b|[a-z+])5\.1\b(?!\.[24])|\b6ch\b)",
     },
     {
         "id": "ch-40", "group": "gc", "name": "4.0 Quad",
@@ -777,7 +853,7 @@ BADGES = [
         "id": "ch-20", "group": "gc", "name": "2.0 Stereo",
         "label": "2.0", "sub": "STEREO", "tag_left": "CH", "icon": "speaker",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)(?:\b2\.0\b|\bstereo\b|\b2ch\b|(?<=[a-z+])2\.0\b)",
+        "pattern": r"(?i)(?:(?:\b|[a-z+])2\.0\b|\bstereo\b|\b2ch\b)",
     },
     {
         "id": "ch-10", "group": "gc", "name": "1.0 Mono",
@@ -799,13 +875,13 @@ BADGES = [
         "id": "fps-120", "group": "gfps", "name": "120 FPS",
         "label": "120", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#38BDF8", "accent2": "#C084FC", "tier": "gold",
-        "pattern": r"(?i)\b120[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b120(?:\.0+)?[\s._-]?(?:fps|hz)\b|120帧)",
     },
     {
         "id": "fps-90", "group": "gfps", "name": "90 FPS",
         "label": "90", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#38BDF8", "accent2": "#818CF8", "tier": "accent",
-        "pattern": r"(?i)\b90[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b90(?:\.0+)?[\s._-]?(?:fps|hz)\b|90帧)",
     },
     {
         "id": "fps-60", "group": "gfps", "name": "60 FPS",
@@ -817,31 +893,31 @@ BADGES = [
         "id": "fps-50", "group": "gfps", "name": "50 FPS",
         "label": "50", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#22D3EE", "accent2": "#0EA5E9", "tier": "accent",
-        "pattern": r"(?i)\b50(?:\.0+)?[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b50(?:\.0+)?[\s._-]?(?:fps|hz)\b|50帧)",
     },
     {
         "id": "fps-48", "group": "gfps", "name": "48 FPS",
         "label": "48", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#67E8F9", "accent2": "#38BDF8", "tier": "accent",
-        "pattern": r"(?i)\b48(?:\.0+)?[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b48(?:\.0+)?[\s._-]?(?:fps|hz)\b|48帧)",
     },
     {
         "id": "fps-30", "group": "gfps", "name": "30 FPS",
         "label": "30", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)\b(?:30(?:\.0+)?|29\.97\d*)[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b(?:30(?:\.0+)?|29\.97\d*)[\s._-]?(?:fps|hz)\b|30帧)",
     },
     {
         "id": "fps-25", "group": "gfps", "name": "25 FPS",
         "label": "25", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)\b25(?:\.0+)?[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b25(?:\.0+)?[\s._-]?(?:fps|hz)\b|25帧)",
     },
     {
         "id": "fps-24", "group": "gfps", "name": "24 FPS Cinema",
         "label": "24", "sub": "FPS", "tag_left": "FPS", "icon": "fps",
         "accent": "#CBD5E1", "accent2": "#94A3B8", "tier": "silver",
-        "pattern": r"(?i)\b(?:24(?:\.0+)?|23\.97\d*|23\.98\d*)[\s._-]?(?:fps|hz)\b",
+        "pattern": r"(?i)(?:\b(?:24(?:\.0+)?|23\.97\d*|23\.98\d*)[\s._-]?(?:fps|hz)\b|24帧)",
     },
 
     # =========================================================================
@@ -851,13 +927,13 @@ BADGES = [
         "id": "ed-imax-e", "group": "ged", "name": "IMAX Enhanced",
         "label": "IMAX", "sub": "ENHANCED", "tag_left": "IMAX", "icon": "imax",
         "accent": "#3B82F6", "accent2": "#38BDF8", "tier": "gold",
-        "pattern": r"(?i)(?:\bimax[\s._-]?enhanced\b|^(?=[\s\S]*\b(?:dsnp|disney\+|bcore)\b)(?=[\s\S]*\bweb[\s._-]?(?:dl|rip)\b)(?=[\s\S]*\b(?<!non[\s._-])imax\b))",
+        "pattern": r"(?i)(?:\bimax[\s._-]?enhanced\b|^(?![\s\S]*\bnon[\s._-]?imax\b)(?=[\s\S]*\b(?:dsnp|disney\+|bcore)\b)(?=[\s\S]*\bweb[\s._-]?(?:dl|rip)\b)(?=[\s\S]*\bimax\b))",
     },
     {
         "id": "ed-imax", "group": "ged", "name": "IMAX",
         "label": "IMAX", "sub": "", "tag_left": "IMAX", "icon": "imax",
         "accent": "#60A5FA", "accent2": "#2563EB", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*\bimax[\s._-]?enhanced\b)(?![\s\S]*(?:\b(?:dsnp|disney\+|bcore)\b(?=[\s\S]*\bweb[\s._-]?(?:dl|rip)\b)))[\s\S]*\b(?<!non[\s._-])imax\b",
+        "pattern": r"(?i)^(?![\s\S]*\bnon[\s._-]?imax\b)(?![\s\S]*\bimax[\s._-]?enhanced\b)(?![\s\S]*(?:\b(?:dsnp|disney\+|bcore)\b(?=[\s\S]*\bweb[\s._-]?(?:dl|rip)\b)))[\s\S]*\bimax\b",
     },
     {
         "id": "ed-openmatte", "group": "ged", "name": "Open Matte",
@@ -975,13 +1051,13 @@ BADGES = [
         "id": "sp-apple", "group": "gsp", "name": "Apple TV+",
         "label": "APPLE TV+", "sub": "", "tag_left": "TV+", "icon": "sp_apple",
         "accent": "#F8FAFC", "accent2": "#94A3B8", "tier": "silver",
-        "pattern": r"(?i)\b(?:atvp|apple[\s._-]?tv\+?)\b",
+        "pattern": r"(?i)(?:\batvp\b|\bapple[\s._-]?tv(?:\+|\b))",
     },
     {
         "id": "sp-disney", "group": "gsp", "name": "Disney+",
         "label": "DISNEY+", "sub": "", "tag_left": "D+", "icon": "sp_disney",
         "accent": "#38BDF8", "accent2": "#1D4ED8", "tier": "accent",
-        "pattern": r"(?i)\b(?:dsnp|disney\+?|ds\+)\b",
+        "pattern": r"(?i)(?:\bdsnp\b|\bdisney(?:\+|\b)|\bds\+)",
     },
     {
         "id": "sp-max", "group": "gsp", "name": "Max / HBO",
@@ -1017,7 +1093,7 @@ BADGES = [
         "id": "sp-paramount", "group": "gsp", "name": "Paramount+",
         "label": "PARAMOUNT+", "sub": "", "tag_left": "P+", "icon": "sp_play",
         "accent": "#3B82F6", "accent2": "#60A5FA", "tier": "accent",
-        "pattern": r"(?i)\b(?:pmtp|paramount\+?)\b",
+        "pattern": r"(?i)(?:\bpmtp\b|\bparamount(?:\+|\b))",
     },
     {
         "id": "sp-peacock", "group": "gsp", "name": "Peacock",
@@ -1065,7 +1141,7 @@ BADGES = [
         "id": "sp-amc", "group": "gsp", "name": "AMC+",
         "label": "AMC+", "sub": "", "tag_left": "AMC", "icon": "sp_play",
         "accent": "#22D3EE", "accent2": "#0EA5E9", "tier": "accent",
-        "pattern": r"(?i)\b(?:amcp|amc\+)\b",
+        "pattern": r"(?i)(?:\bamcp\b|\bamc\+)",
     },
     {
         "id": "sp-showtime", "group": "gsp", "name": "Showtime",

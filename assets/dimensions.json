@@ -199,7 +199,17 @@
     "vis-hdr10p-adapt": 466,
     "vis-hdr10p": 317,
     "vis-hlg": 312,
-    "vis-sdr": 246
+    "vis-sdr": 246,
+    "ctn-mkv": 411,
+    "ctn-mp4": 370,
+    "ctn-m2ts": 442,
+    "ctn-iso": 304,
+    "ctn-mov": 411,
+    "ctn-ts": 345,
+    "ctn-webm": 365,
+    "ctn-avi": 339,
+    "ctn-flv": 358,
+    "ctn-strm": 381
   },
   "floating-logo": {
     "aud-aac": 351,
@@ -401,7 +411,17 @@
     "vis-hdr10p-adapt": 333,
     "vis-hdr10p": 496,
     "vis-hlg": 245,
-    "vis-sdr": 354
+    "vis-sdr": 354,
+    "ctn-mkv": 293,
+    "ctn-mp4": 246,
+    "ctn-m2ts": 307,
+    "ctn-iso": 226,
+    "ctn-mov": 292,
+    "ctn-ts": 261,
+    "ctn-webm": 305,
+    "ctn-avi": 240,
+    "ctn-flv": 251,
+    "ctn-strm": 289
   },
   "studio-pro": {
     "aud-aac": 264,
@@ -603,7 +623,17 @@
     "vis-hdr10p-adapt": 416,
     "vis-hdr10p": 416,
     "vis-hlg": 468,
-    "vis-sdr": 304
+    "vis-sdr": 304,
+    "ctn-mkv": 277,
+    "ctn-mp4": 532,
+    "ctn-m2ts": 303,
+    "ctn-iso": 400,
+    "ctn-mov": 277,
+    "ctn-ts": 510,
+    "ctn-webm": 479,
+    "ctn-avi": 486,
+    "ctn-flv": 517,
+    "ctn-strm": 527
   },
   "signature-art": {
     "fps-144": 408,
@@ -614,6 +644,28 @@
     "fps-48": 328,
     "fps-30": 325,
     "fps-25": 330,
-    "fps-24": 335
+    "fps-24": 335,
+    "ctn-mkv": 414,
+    "ctn-mp4": 371,
+    "ctn-m2ts": 452,
+    "ctn-iso": 348,
+    "ctn-mov": 395,
+    "ctn-ts": 279,
+    "ctn-webm": 494,
+    "ctn-avi": 328,
+    "ctn-flv": 352,
+    "ctn-strm": 477
+  },
+  "pixel-retro": {
+    "ctn-mkv": 356,
+    "ctn-mp4": 296,
+    "ctn-m2ts": 374,
+    "ctn-iso": 230,
+    "ctn-mov": 374,
+    "ctn-ts": 320,
+    "ctn-webm": 296,
+    "ctn-avi": 296,
+    "ctn-flv": 296,
+    "ctn-strm": 290
   }
 }

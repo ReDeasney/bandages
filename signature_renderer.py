@@ -667,6 +667,137 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
+    # 6B. CONTAINER FORMATS (Frameless Sculptural Media Container Emblems!)
+    # =========================================================================
+    if grp == "gctn":
+        if bid == "ctn-mkv":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="56" height="64" viewBox="0 0 56 64" fill="none">
+                  <defs><linearGradient id="mkvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
+                  <path d="M10 4H36L50 18V54C50 57.3 47.3 60 44 60H10C6.7 60 4 57.3 4 54V10C4 6.7 6.7 4 10 4Z" stroke="url(#mkvg)" stroke-width="4.5" fill="rgba(56,189,248,0.12)" stroke-linejoin="round"/>
+                  <path d="M35 4V19H50" stroke="#7DD3FC" stroke-width="4" stroke-linejoin="round"/>
+                  <polygon points="21,26 37,36 21,46" fill="#FFFFFF"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:66px;background:linear-gradient(180deg,#FFFFFF 0%,#BAE6FD 58%,#38BDF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.03em;">MKV</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.26em;color:#7DD3FC;margin-top:4px;">MATROSKA</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-mp4":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="56" height="64" viewBox="0 0 56 64" fill="none">
+                  <defs><linearGradient id="mp4g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+                  <path d="M10 4H36L50 18V54C50 57.3 47.3 60 44 60H10C6.7 60 4 57.3 4 54V10C4 6.7 6.7 4 10 4Z" stroke="url(#mp4g)" stroke-width="4.5" fill="rgba(59,130,246,0.14)" stroke-linejoin="round"/>
+                  <path d="M35 4V19H50" stroke="#93C5FD" stroke-width="4" stroke-linejoin="round"/>
+                  <polygon points="21,26 37,36 21,46" fill="#60A5FA"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <div style="display:flex;align-items:baseline;">
+                    <span class="f-wide" style="font-size:66px;color:#FFFFFF;letter-spacing:0.02em;">MP</span>
+                    <span class="f-wide" style="font-size:68px;background:linear-gradient(180deg,#93C5FD 0%,#3B82F6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">4</span>
+                  </div>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.28em;color:#93C5FD;margin-top:4px;">MPEG-4</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-m2ts":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+                  <defs><linearGradient id="m2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A5B4FC"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+                  <circle cx="29" cy="29" r="24" stroke="url(#m2g)" stroke-width="4.5" fill="rgba(99,102,241,0.12)"/>
+                  <circle cx="29" cy="29" r="8" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <path d="M39 14L34 22M19 44L24 36" stroke="#7DD3FC" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:60px;background:linear-gradient(180deg,#FFFFFF 0%,#C7D2FE 60%,#38BDF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.02em;">M2TS</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:#A5B4FC;margin-top:4px;">BD STREAM</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-iso":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+                  <circle cx="29" cy="29" r="24" stroke="url(#sg-gold)" stroke-width="4.8" fill="rgba(245,196,81,0.12)"/>
+                  <circle cx="29" cy="29" r="8.5" stroke="#FFF7D1" stroke-width="3.5"/>
+                  <path d="M16 18L23 24M42 40L35 34" stroke="#F5C451" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:66px;background:linear-gradient(180deg,#FFFBEB 0%,#FDE047 50%,#D97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.06em;">ISO</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:#FDE68A;margin-top:4px;">DISC IMAGE</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-mov":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="22" stroke="#E2E8F0" stroke-width="4.8" fill="rgba(226,232,240,0.08)"/>
+                  <circle cx="28" cy="28" r="10" fill="#38BDF8"/>
+                  <path d="M35 35L49 49" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:64px;color:#F8FAFC;letter-spacing:0.04em;">MOV</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:#7DD3FC;margin-top:4px;">QUICKTIME</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-ts":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="52" height="58" viewBox="0 0 52 58" fill="none">
+                  <path d="M6 42L24 29L6 16" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M24 42L44 29L24 16" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:66px;background:linear-gradient(180deg,#FFFFFF 0%,#6EE7B7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.04em;">TS</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:#6EE7B7;margin-top:4px;">MPEG-TS</span>
+                </div>
+              </div>
+            </div>"""
+
+        if bid == "ctn-strm":
+            return """<div class="wrap" id="badge">
+              <div style="display:inline-flex;align-items:center;gap:12px;">
+                <svg width="62" height="52" viewBox="0 0 62 52" fill="none">
+                  <defs><linearGradient id="strg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C084FC"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+                  <path d="M16 42H46C52.6 42 58 36.8 58 30.4C58 24.4 53.3 19.4 47.4 18.8C45.3 10.8 38 5 29.3 5C19.6 5 11.7 12.2 10.6 21.5C6.2 23 3 27.1 3 32C3 37.5 7.5 42 13 42H16Z" stroke="url(#strg)" stroke-width="4.5" fill="rgba(167,139,250,0.14)" stroke-linejoin="round"/>
+                  <polygon points="26,20 39,27 26,34" fill="#FFFFFF"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:0.88;">
+                  <span class="f-wide" style="font-size:60px;background:linear-gradient(135deg,#FFFFFF 0%,#C4B5FD 55%,#38BDF8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.03em;">STRM</span>
+                  <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.28em;color:#C4B5FD;margin-top:4px;">CLOUD</span>
+                </div>
+              </div>
+            </div>"""
+
+        # ctn-webm / ctn-avi / ctn-flv
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", ""))
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="52" height="60" viewBox="0 0 56 64" fill="none">
+              <path d="M10 4H36L50 18V54C50 57.3 47.3 60 44 60H10C6.7 60 4 57.3 4 54V10C4 6.7 6.7 4 10 4Z" stroke="{accent}" stroke-width="4.5" fill="rgba(255,255,255,0.06)" stroke-linejoin="round"/>
+              <path d="M35 4V19H50" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="21,26 37,36 21,46" fill="{accent}"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.88;">
+              <span class="f-wide" style="font-size:62px;color:#F8FAFC;letter-spacing:0.04em;">{lbl}</span>
+              <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:{accent};margin-top:4px;">{sub}</span>
+            </div>
+          </div>
+        </div>"""
+
+    # =========================================================================
     # 7. BIT DEPTH
     # =========================================================================
     if grp == "gbd":
