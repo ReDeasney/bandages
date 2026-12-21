@@ -25,7 +25,7 @@ STYLES = [
 SAMPLE_STREAMS = [
     {
         "title": "沙丘2 · 4K 蓝光原盘 Remux 杜比视界双层 FEL",
-        "filename": "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.P7.FEL.HDR10+.HEVC.10bit.TrueHD.7.1.Atmos.IMAX.国语.特效字幕-FraMeSToR",
+        "filename": "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.P7.FEL.HDR10+.HEVC.10bit.TrueHD.7.1.Atmos.IMAX.国语.特效字幕.ASS.mkv",
         "meta": "84.6 GB · 72.4 Mbps · FraMeSToR",
     },
     {
@@ -189,11 +189,11 @@ def render_style_sheet_html(style_key: str, title: str, subtitle: str) -> str:
       <h1>{html_lib.escape(title)}</h1>
       <p>{html_lib.escape(subtitle)}</p>
     </div>
-    <div class="pill-stat">210 枚大满贯徽章 · 16 个分组 · PNG 128px (4x) + SVG</div>
+    <div class="pill-stat">215 枚大满贯徽章 · 17 个分组 · PNG 128px (4x) + SVG</div>
   </div>
   <div class="section-label">NUVIO 选源列表实装效果预览</div>
   <div class="streams-grid">{"".join(streams_html)}</div>
-  <div class="section-label">全套 210 枚大满贯徽章一览（按分组优先级排序）</div>
+  <div class="section-label">全套 215 枚大满贯徽章一览（按分组优先级排序）</div>
   <div class="groups-grid">{"".join(groups_html)}</div>
 </body></html>"""
 
@@ -206,7 +206,7 @@ def render_comparison_html() -> str:
         "vc-av1", "vc-hevc", "bd-10bit", "aud-atmos-thd", "aud-dtsx", "aud-dtshd-ma",
         "aud-ddp", "aud-flac", "ch-714", "ch-71", "fps-120", "fps-60",
         "ed-imax-e", "ed-criterion", "sp-netflix", "sp-apple", "sp-disney", "sp-bilibili",
-        "lang-mc", "sub-ass",
+        "lang-mc", "sp-viutv", "sub-fx", "sfmt-ass",
     ]
     blocks = []
     for st_key, st_title, st_sub in STYLES:
@@ -292,7 +292,7 @@ def render_comparison_html() -> str:
 <body>
   <div class="top-title">
     <h1>CineBadges 旗舰影院徽章包 · 五大视觉方案横向对比</h1>
-    <p>全套 210 枚大满贯徽章 · 16 个独立分组 · 兼容 WWPlayer / Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
+    <p>全套 215 枚大满贯徽章 · 17 个独立分组 · 兼容 WWPlayer / Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
   </div>
   {"".join(blocks)}
 </body></html>"""
@@ -309,7 +309,7 @@ def write_interactive_preview():
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>CineBadges 210 旗舰影院徽章包 · 交互预览与正则测试器</title>
+<title>CineBadges 215 旗舰影院徽章包 · 交互预览与正则测试器</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
@@ -379,7 +379,7 @@ def write_interactive_preview():
 </style>
 </head>
 <body>
-  <h1>CineBadges 210 枚大满贯影院徽章包</h1>
+  <h1>CineBadges 215 枚大满贯影院徽章包</h1>
   <p class="sub">切换五种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio 正则匹配效果</p>
   <div class="toolbar">
     <button class="tab active" data-style="signature-art">Signature</button>

@@ -1376,6 +1376,14 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
+    if bid == "sp-viutv":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:7px;">
+            <span class="f-wide" style="font-size:62px;color:#FFFFFF;letter-spacing:-0.02em;line-height:0.95;">v<span style="color:#FBBF24;">i</span>u</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,#38BDF8,#0099DC);color:#03131D;font-size:44px;padding:6px 13px;border-radius:11px;line-height:1;letter-spacing:0.02em;">TV</span>
+          </div>
+        </div>"""
+
     # =========================================================================
     # 14. AUDIO LANGUAGE
     # =========================================================================
@@ -1406,13 +1414,16 @@ def render_signature_html(badge: dict) -> str:
         </div>"""
 
     # =========================================================================
-    # 15. SUBTITLES
+    # 15. SUBTITLES (Decoupled Special FX from ASS!)
     # =========================================================================
-    if bid == "sub-ass":
+    if bid == "sub-fx":
         return """<div class="wrap" id="badge">
           <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#sg-gold)"/>
+            </svg>
             <span class="f-cjk" style="font-size:50px;font-weight:900;background:linear-gradient(90deg,#FFF5B8 0%,#F5C451 50%,#F472B6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;letter-spacing:0.04em;">特效字幕</span>
-            <span class="f-wide" style="font-size:24px;border:2.5px solid #F5C451;color:#FDE68A;padding:4px 9px;border-radius:7px;line-height:1;">ASS</span>
+            <span class="f-wide" style="font-size:24px;border:2.5px solid #F5C451;color:#FDE68A;padding:4px 9px;border-radius:7px;line-height:1;">FX</span>
           </div>
         </div>"""
 
@@ -1437,13 +1448,40 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
-    # sub-raw
-    return """<div class="wrap" id="badge">
-      <div style="display:inline-flex;align-items:center;gap:10px;">
-        <span class="f-wide" style="border:3px solid #94A3B8;color:#CBD5E1;font-size:38px;padding:4px 12px;border-radius:8px;line-height:1;">RAW</span>
-        <span class="f-cjk" style="font-size:42px;font-weight:800;color:#94A3B8;line-height:1;">无字</span>
-      </div>
-    </div>"""
+    if bid == "sub-raw":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="border:3px solid #94A3B8;color:#CBD5E1;font-size:38px;padding:4px 12px;border-radius:8px;line-height:1;">RAW</span>
+            <span class="f-cjk" style="font-size:42px;font-weight:800;color:#94A3B8;line-height:1;">无字</span>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 16. SUBTITLE FORMAT (ASS/SSA, PGS/SUP, SRT, VOBSUB)
+    # =========================================================================
+    if grp == "gsfmt":
+        cfg = {
+            "sfmt-ass": ("ASS", "SSA",    "#67E8F9", "#A78BFA", "linear-gradient(135deg,#FFFFFF 0%,#67E8F9 55%,#C4B5FD 100%)"),
+            "sfmt-pgs": ("PGS", "SUP",    "#60A5FA", "#F5C451", "linear-gradient(135deg,#FFFFFF 0%,#93C5FD 55%,#FDE68A 100%)"),
+            "sfmt-srt": ("SRT", "SUBRIP", "#34D399", "#38BDF8", "linear-gradient(180deg,#FFFFFF 0%,#A7F3D0 100%)"),
+            "sfmt-vob": ("VOBSUB", "DVD", "#94A3B8", "#FBBF24", "linear-gradient(180deg,#F8FAFC 0%,#CBD5E1 100%)"),
+        }
+        mtxt, stxt, c1, c2, tgrad = cfg[bid]
+        mfs = "52px" if len(mtxt) > 4 else "64px"
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="52" height="44" viewBox="0 0 52 44" fill="none">
+              <rect x="3" y="4" width="46" height="36" rx="8" stroke="{c1}" stroke-width="4" fill="rgba(255,255,255,0.06)"/>
+              <line x1="12" y1="21" x2="26" y2="21" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <line x1="32" y1="21" x2="40" y2="21" stroke="{c2}" stroke-width="4" stroke-linecap="round"/>
+              <line x1="12" y1="30" x2="34" y2="30" stroke="{c1}" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:0.88;">
+              <span class="f-wide" style="font-size:{mfs};background:{tgrad};-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.03em;">{mtxt}</span>
+              <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:{c2};margin-top:4px;">{stxt}</span>
+            </div>
+          </div>
+        </div>"""
 
 
 def tight_normalize_png(png_path: Path, target_h: int = TARGET_H, pad_y: int = 4, pad_x: int = 6) -> int:

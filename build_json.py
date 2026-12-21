@@ -15,11 +15,11 @@ from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature", "sig4"),
-    ("cinema-glass",  "Glass",     "gls4"),
-    ("floating-logo", "Floating",  "flt4"),
-    ("studio-pro",    "Simple",    "smp4"),
-    ("pixel-retro",   "Pixel",     "pxl4"),
+    ("signature-art", "Signature", "sig5"),
+    ("cinema-glass",  "Glass",     "gls5"),
+    ("floating-logo", "Floating",  "flt5"),
+    ("studio-pro",    "Simple",    "smp5"),
+    ("pixel-retro",   "Pixel",     "pxl5"),
 ]
 
 
@@ -126,7 +126,7 @@ def run_regex_tests():
     cases = [
         (
             "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.P7.FEL.HDR10+.HEVC.10bit.TrueHD.7.1.Atmos.IMAX.国语.特效字幕-FraMeSToR",
-            {"res-4k", "src-uhd-remux", "vis-dv-hdr10p", "dv-p7-fel", "vc-hevc", "bd-10bit", "aud-atmos-thd", "ch-71", "ed-imax", "lang-zh", "sub-ass"},
+            {"res-4k", "src-uhd-remux", "vis-dv-hdr10p", "dv-p7-fel", "vc-hevc", "bd-10bit", "aud-atmos-thd", "ch-71", "ed-imax", "lang-zh", "sub-fx"},
         ),
         (
             "Oppenheimer.2023.IMAX.Enhanced.2160p.DSNP.WEB-DL.DDP5.1.Atmos.DV.P5.H.265.24fps-FLUX",
@@ -263,6 +263,27 @@ def run_regex_tests():
         ("MKV", {"ctn-mkv"}),
         ("MP4", {"ctn-mp4"}),
         ("2K", {"res-2k"}),
+        # ViuTV & Decoupled FX vs Subtitle Format (ASS / PGS / SRT / VOBSUB) tests
+        (
+            "IT.Dog.S01.2022.1080p.ViuTV.WEB-DL.H264.AAC.粤语.繁英双语.SRT.mkv",
+            {"res-1080p", "src-web-dl", "sp-viutv", "vc-avc", "ctn-mkv", "aud-aac", "lang-yue", "sub-cht-eng", "sfmt-srt"},
+        ),
+        (
+            "Oppenheimer.2023.2160p.BluRay.DIY.特效字幕.SUP.mkv",
+            {"res-4k", "src-uhd-bluray", "ctn-mkv", "sub-fx", "sfmt-pgs"},
+        ),
+        (
+            "Frieren.S01E01.1080p.WEB-DL.官译中字.ASS.mkv",
+            {"res-1080p", "src-web-dl", "ctn-mkv", "sub-official", "sfmt-ass"},
+        ),
+        (
+            "Suzume.2022.1080p.BluRay.特效双语.ASS.mkv",
+            {"res-1080p", "src-bluray", "ctn-mkv", "sub-fx", "sfmt-ass"},
+        ),
+        (
+            "Kick-Ass.2010.1080p.BluRay.x264.中文字幕.SRT.mkv",
+            {"res-1080p", "src-bluray", "vc-avc", "ctn-mkv", "sub-zh", "sfmt-srt"},
+        ),
     ]
 
     failures = 0

@@ -166,7 +166,6 @@
     "src-web-dl": 336,
     "src-web": 376,
     "src-webrip": 328,
-    "sub-ass": 421,
     "sub-bilingual": 354,
     "sub-chs-cht": 421,
     "sub-chs-eng": 421,
@@ -209,7 +208,13 @@
     "ctn-webm": 365,
     "ctn-avi": 339,
     "ctn-flv": 358,
-    "ctn-strm": 381
+    "ctn-strm": 381,
+    "sp-viutv": 327,
+    "sub-fx": 400,
+    "sfmt-ass": 312,
+    "sfmt-pgs": 311,
+    "sfmt-srt": 352,
+    "sfmt-vob": 400
   },
   "floating-logo": {
     "aud-aac": 351,
@@ -378,7 +383,6 @@
     "src-web-dl": 511,
     "src-web": 255,
     "src-webrip": 500,
-    "sub-ass": 418,
     "sub-bilingual": 518,
     "sub-chs-cht": 418,
     "sub-chs-eng": 424,
@@ -421,7 +425,13 @@
     "ctn-webm": 305,
     "ctn-avi": 240,
     "ctn-flv": 251,
-    "ctn-strm": 289
+    "ctn-strm": 289,
+    "sp-viutv": 293,
+    "sub-fx": 433,
+    "sfmt-ass": 245,
+    "sfmt-pgs": 245,
+    "sfmt-srt": 238,
+    "sfmt-vob": 367
   },
   "studio-pro": {
     "aud-aac": 264,
@@ -590,7 +600,6 @@
     "src-web-dl": 385,
     "src-web": 542,
     "src-webrip": 379,
-    "sub-ass": 556,
     "sub-bilingual": 411,
     "sub-chs-cht": 568,
     "sub-chs-eng": 568,
@@ -633,7 +642,13 @@
     "ctn-webm": 479,
     "ctn-avi": 486,
     "ctn-flv": 517,
-    "ctn-strm": 527
+    "ctn-strm": 527,
+    "sp-viutv": 411,
+    "sub-fx": 507,
+    "sfmt-ass": 403,
+    "sfmt-pgs": 404,
+    "sfmt-srt": 500,
+    "sfmt-vob": 522
   },
   "signature-art": {
     "fps-144": 408,
@@ -654,7 +669,13 @@
     "ctn-webm": 494,
     "ctn-avi": 328,
     "ctn-flv": 352,
-    "ctn-strm": 477
+    "ctn-strm": 477,
+    "sp-viutv": 383,
+    "sub-fx": 601,
+    "sfmt-ass": 358,
+    "sfmt-pgs": 364,
+    "sfmt-srt": 356,
+    "sfmt-vob": 601
   },
   "pixel-retro": {
     "ctn-mkv": 356,
@@ -666,6 +687,12 @@
     "ctn-webm": 296,
     "ctn-avi": 296,
     "ctn-flv": 296,
-    "ctn-strm": 290
+    "ctn-strm": 290,
+    "sp-viutv": 314,
+    "sub-fx": 593,
+    "sfmt-ass": 242,
+    "sfmt-pgs": 242,
+    "sfmt-srt": 290,
+    "sfmt-vob": 368
   }
 }

@@ -22,6 +22,7 @@ GROUPS = [
     {"id": "gsp",   "name": "Streaming",            "name_zh": "流媒体平台",   "color": "#FFF472B6", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gla",   "name": "Audio Language",       "name_zh": "音轨语言",     "color": "#FF4ADE80", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gsub",  "name": "Subtitles",            "name_zh": "字幕规格",     "color": "#FFFDA4AF", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "gsfmt", "name": "Subtitle Format",      "name_zh": "字幕格式",     "color": "#FF67E8F9", "borderColor": "#00000000", "isExpanded": True},
 ]
 
 # Reusable negative lookahead fragments (using [\s\S]* so multi-line Title\nMediaInfo ALWAYS matches!)
@@ -1192,6 +1193,12 @@ BADGES = [
         "accent": "#EF4444", "accent2": "#F5C451", "tier": "gold",
         "pattern": r"(?i)(?:\bcctv[\s._-]?(?:4k|8k|6|1)?\b|央视)",
     },
+    {
+        "id": "sp-viutv", "group": "gsp", "name": "ViuTV / Viu",
+        "label": "ViuTV", "sub": "HK", "tag_left": "VIU", "icon": "tv",
+        "accent": "#00AEEF", "accent2": "#FBBF24", "tier": "accent",
+        "pattern": r"(?i)\b(?:viutv|viu)\b",
+    },
 
     # =========================================================================
     # 14. AUDIO LANGUAGE (20 — Chinese Voice Dubbing + World Languages!)
@@ -1318,55 +1325,83 @@ BADGES = [
     },
 
     # =========================================================================
-    # 15. SUBTITLES (8)
+    # 15. SUBTITLES (8 — Special FX & Language/Source Tiers, decoupled from ASS!)
     # =========================================================================
     {
-        "id": "sub-ass", "group": "gsub", "name": "特效字幕 ASS",
-        "label": "特效字幕", "sub": "ASS", "tag_left": "SUB", "icon": "sub",
+        "id": "sub-fx", "group": "gsub", "name": "特效字幕",
+        "label": "特效字幕", "sub": "FX", "tag_left": "FX", "icon": "sub",
         "accent": "#F5C451", "accent2": "#F472B6", "tier": "gold",
-        "pattern": r"(?i)(?:特效字幕|特效简繁|简繁特效|\bass[\s._-]?sub\b|特效中字)",
+        "pattern": r"(?i)(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效)",
     },
     {
         "id": "sub-chs-eng", "group": "gsub", "name": "简英双语字幕",
         "label": "简英双语", "sub": "SUB", "tag_left": "SUB", "icon": "sub",
         "accent": "#34D399", "accent2": "#38BDF8", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|特效中字))[\s\S]*(?:简英|简英双语|简英字幕|chs[\s._&-]?eng)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效))[\s\S]*(?:简英|简英双语|简英字幕|chs[\s._&-]?eng)",
     },
     {
         "id": "sub-cht-eng", "group": "gsub", "name": "繁英双语字幕",
         "label": "繁英双语", "sub": "SUB", "tag_left": "SUB", "icon": "sub",
         "accent": "#2DD4BF", "accent2": "#818CF8", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|特效中字|简英))[\s\S]*(?:繁英|繁英双语|繁英字幕|cht[\s._&-]?eng)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效|简英))[\s\S]*(?:繁英|繁英双语|繁英字幕|cht[\s._&-]?eng)",
     },
     {
         "id": "sub-bilingual", "group": "gsub", "name": "双语字幕",
         "label": "双语字幕", "sub": "", "tag_left": "SUB", "icon": "sub",
         "accent": "#34D399", "accent2": "#38BDF8", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|\bass[\s._-]?sub\b|特效中字|简英|繁英))[\s\S]*(?:双语字幕|中英双字|中英字幕|英中|中日双字|中韩双字)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效|简英|繁英))[\s\S]*(?:双语字幕|中英双字|中英字幕|英中|中日双字|中韩双字)",
     },
     {
         "id": "sub-official", "group": "gsub", "name": "官译中字",
         "label": "官译中字", "sub": "OFFICIAL", "tag_left": "SUB", "icon": "sub",
         "accent": "#60A5FA", "accent2": "#F5C451", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|特效中字|双语字幕|简英|繁英))[\s\S]*(?:官译|官方中字|官中|台版中字|港版中字)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效|双语字幕|简英|繁英))[\s\S]*(?:官译|官方中字|官中|官方字幕|台版中字|港版中字)",
     },
     {
         "id": "sub-chs-cht", "group": "gsub", "name": "简繁内封字幕",
         "label": "简繁内封", "sub": "SUB", "tag_left": "SUB", "icon": "sub",
         "accent": "#FDA4AF", "accent2": "#C084FC", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|特效中字|双语字幕|简英|繁英|官译|官方中字|官中))[\s\S]*(?:简繁内封|简繁中字|简繁字幕|简繁|chs[\s._&-]?cht)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效|双语字幕|简英|繁英|官译|官方中字|官中|官方字幕))[\s\S]*(?:简繁内封|简繁中字|简繁字幕|简繁|chs[\s._&-]?cht)",
     },
     {
         "id": "sub-zh", "group": "gsub", "name": "中文字幕",
         "label": "中文字幕", "sub": "ZH", "tag_left": "SUB", "icon": "sub",
         "accent": "#FDA4AF", "accent2": "#FB7185", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效简繁|简繁特效|\bass[\s._-]?sub\b|特效中字|双语字幕|中英双字|中英字幕|简英|繁英|英中|官译|官方中字|官中|简繁))[\s\S]*(?:中字|中文字幕|简体|繁体|内封中字|内嵌中字|\bchs\b|\bcht\b|\bchi\b|\bchinese[\s._-]?sub\b)",
+        "pattern": r"(?i)^(?![\s\S]*(?:特效字幕|特效双语|双语特效|特效简繁|简繁特效|特效中字|内封特效|diy特效|双语字幕|中英双字|中英字幕|简英|繁英|英中|官译|官方中字|官中|官方字幕|简繁))[\s\S]*(?:中字|中文字幕|简体|繁体|内封中字|内嵌中字|\bchs\b|\bcht\b|\bchi\b|\bchinese[\s._-]?sub\b)",
     },
     {
         "id": "sub-raw", "group": "gsub", "name": "无字 Raw",
         "label": "RAW 无字", "sub": "NO SUB", "tag_left": "RAW", "icon": "sub",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
         "pattern": r"(?i)(?:\braws?\b(?![\s\S]*(?:pcm|lpcm))|无字幕|生肉)",
+    },
+
+    # =========================================================================
+    # 16. SUBTITLE FORMAT (4 — ASS/SSA, PGS/SUP, SRT, VOBSUB — independent of FX!)
+    # =========================================================================
+    {
+        "id": "sfmt-ass", "group": "gsfmt", "name": "ASS / SSA",
+        "label": "ASS", "sub": "SSA", "tag_left": "SUB", "icon": "sub",
+        "accent": "#67E8F9", "accent2": "#A78BFA", "tier": "accent",
+        "pattern": r"(?i)(?:\.(?:ass|ssa)\b|\bssa\b|\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b[\s\S]*(?:[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)|^(?![\s\S]*\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b)[\s\S]*(?:^|[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕))",
+    },
+    {
+        "id": "sfmt-pgs", "group": "gsfmt", "name": "PGS / SUP",
+        "label": "PGS", "sub": "SUP", "tag_left": "SUB", "icon": "sub",
+        "accent": "#60A5FA", "accent2": "#F5C451", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*(?:\.(?:ass|ssa)\b|\bssa\b|\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b[\s\S]*(?:[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?!(?=(?![\s\S]*\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b)[\s\S]*(?:^|[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))[\s\S]*(?:\.sup\b|\b(?:pgs|hdmv_pgs(?:_subtitle)?)\b|(?:^|[._\-\[(])sup(?=$|[._\-\])]|字幕))",
+    },
+    {
+        "id": "sfmt-srt", "group": "gsfmt", "name": "SRT / SubRip",
+        "label": "SRT", "sub": "SUBRIP", "tag_left": "SUB", "icon": "sub",
+        "accent": "#34D399", "accent2": "#38BDF8", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*(?:\.(?:ass|ssa)\b|\bssa\b|\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b[\s\S]*(?:[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?!(?=(?![\s\S]*\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b)[\s\S]*(?:^|[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?![\s\S]*(?:\.sup\b|\b(?:pgs|hdmv_pgs(?:_subtitle)?)\b|(?:^|[._\-\[(])sup(?=$|[._\-\])]|字幕)))[\s\S]*(?:\.srt\b|\bsubrip\b|(?:^|[\s._\-\[(])srt(?=$|[\s._\-\])]|字幕))",
+    },
+    {
+        "id": "sfmt-vob", "group": "gsfmt", "name": "VobSub / DVD",
+        "label": "VOBSUB", "sub": "DVD", "tag_left": "SUB", "icon": "sub",
+        "accent": "#94A3B8", "accent2": "#FBBF24", "tier": "silver",
+        "pattern": r"(?i)^(?![\s\S]*(?:\.(?:ass|ssa)\b|\bssa\b|\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b[\s\S]*(?:[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?!(?=(?![\s\S]*\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b)[\s\S]*(?:^|[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?![\s\S]*(?:\.sup\b|\b(?:pgs|hdmv_pgs(?:_subtitle)?)\b|(?:^|[._\-\[(])sup(?=$|[._\-\])]|字幕)|\.srt\b|\bsubrip\b|(?:^|[\s._\-\[(])srt(?=$|[\s._\-\])]|字幕)))[\s\S]*(?:\b(?:vobsub|dvd_subtitle|dvdsub)\b|\bidx[\s._+-]*sub\b)",
     },
 ]
 
