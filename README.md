@@ -31,7 +31,7 @@
 | :--- | :--- | :--- |
 | **Signature**（影院主推） | 独立精雕影院艺术品牌标，95% 满画幅占高 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Signature.json` |
 | **Vertigo**（NEW · 眩晕霓虹） | 红蓝/品红青垂直色散双影 + 交叠高能白核，沉浸式视觉眩晕霓虹 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Vertigo.json` |
-| **Monster**（NEW · 怪兽漫画） | 纯原创东扭西歪尖角手绘字体 + 14 组定制搞怪小怪兽图标 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Monster.json` |
+| **Monster**（NEW · 怪兽漫画） | 0–9 与 A–Z 全部 36 字符各自独立配色与歪扭手绘怪兽造型，中文逐字撞色怪兽角/大眼/尖牙 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Monster.json` |
 | **Glass** | 真·全半圆液态玻璃胶囊（去生硬外框，VisionOS 风格） | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Glass.json` |
 | **Floating** | 纯悬浮品牌字标 + 金属/棱镜渐变 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Floating.json` |
 | **Simple** | 无框极简双色：左侧语义色块 + 右侧悬浮锐利字标 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Simple.json` |

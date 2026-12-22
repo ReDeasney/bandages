@@ -21,7 +21,7 @@ STYLES = [
     ("studio-pro",    "Simple",    "smp6"),
     ("pixel-retro",   "Pixel",     "pxl6"),
     ("vertigo-neon",  "Vertigo",   "vrt6"),
-    ("monster-comic", "Monster",   "mon6"),
+    ("monster-comic", "Monster",   "mon7"),
 ]
 
 
