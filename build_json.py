@@ -15,11 +15,13 @@ from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature", "sig5"),
-    ("cinema-glass",  "Glass",     "gls5"),
-    ("floating-logo", "Floating",  "flt5"),
-    ("studio-pro",    "Simple",    "smp5"),
-    ("pixel-retro",   "Pixel",     "pxl5"),
+    ("signature-art", "Signature", "sig6"),
+    ("cinema-glass",  "Glass",     "gls6"),
+    ("floating-logo", "Floating",  "flt6"),
+    ("studio-pro",    "Simple",    "smp6"),
+    ("pixel-retro",   "Pixel",     "pxl6"),
+    ("vertigo-neon",  "Vertigo",   "vrt6"),
+    ("monster-comic", "Monster",   "mon6"),
 ]
 
 
@@ -126,11 +128,11 @@ def run_regex_tests():
     cases = [
         (
             "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.P7.FEL.HDR10+.HEVC.10bit.TrueHD.7.1.Atmos.IMAX.国语.特效字幕-FraMeSToR",
-            {"res-4k", "src-uhd-remux", "vis-dv-hdr10p", "dv-p7-fel", "vc-hevc", "bd-10bit", "aud-atmos-thd", "ch-71", "ed-imax", "lang-zh", "sub-fx"},
+            {"res-4k", "src-uhd-remux", "vis-dv-hdr10p", "dv-p7-fel", "vc-hevc", "bd-10bit", "aud-atmos-thd", "ch-71", "ed-imax", "lang-zh", "sub-fx", "rg-framestor"},
         ),
         (
             "Oppenheimer.2023.IMAX.Enhanced.2160p.DSNP.WEB-DL.DDP5.1.Atmos.DV.P5.H.265.24fps-FLUX",
-            {"res-4k", "src-web-dl", "vis-dv", "dv-p5", "vc-hevc", "aud-atmos-ddp", "ch-51", "fps-24", "ed-imax-e", "sp-disney"},
+            {"res-4k", "src-web-dl", "vis-dv", "dv-p5", "vc-hevc", "aud-atmos-ddp", "ch-51", "fps-24", "ed-imax-e", "sp-disney", "rg-flux"},
         ),
         (
             "The.Lord.of.the.Rings.Extended.2160p.UHD.BluRay.BDMV.原盘.DTS-HD.MA.7.1.DV.HDR10.国粤双语.双语字幕",
@@ -138,15 +140,15 @@ def run_regex_tests():
         ),
         (
             "Interstellar.2014.1080p.BluRay.REMUX.AVC.DTS-HD.MA.5.1.Open.Matte.CHS-EPSiLON",
-            {"res-1080p", "src-remux", "vc-avc", "aud-dtshd-ma", "ch-51", "ed-openmatte", "sub-zh"},
+            {"res-1080p", "src-remux", "vc-avc", "aud-dtshd-ma", "ch-51", "ed-openmatte", "sub-zh", "rg-epsilon"},
         ),
         (
             "Severance.S02E01.2160p.ATVP.WEB-DL.DDP5.1.Atmos.DV.P8.1.HDR10+.AV1.10bit-NTb",
-            {"res-4k", "src-web-dl", "vis-dv-hdr10p", "dv-p81", "vc-av1", "bd-10bit", "aud-atmos-ddp", "ch-51", "sp-apple"},
+            {"res-4k", "src-web-dl", "vis-dv-hdr10p", "dv-p81", "vc-av1", "bd-10bit", "aud-atmos-ddp", "ch-51", "sp-apple", "rg-ntb"},
         ),
         (
             "Stranger.Things.S04.2160p.NF.WEB-DL.HDR10.H265.DDP5.1.Atmos.Multi-FLUX",
-            {"res-4k", "src-web-dl", "vis-hdr10", "vc-hevc", "aud-atmos-ddp", "ch-51", "sp-netflix", "lang-multi"},
+            {"res-4k", "src-web-dl", "vis-hdr10", "vc-hevc", "aud-atmos-ddp", "ch-51", "sp-netflix", "lang-multi", "rg-flux"},
         ),
         (
             "Gemini.Man.2019.2160p.UHD.BluRay.60fps.HFR.DV.HDR10.TrueHD.7.1.Atmos.HEVC",
@@ -154,7 +156,7 @@ def run_regex_tests():
         ),
         (
             "Spirited.Away.2001.1080p.BluRay.FLAC.5.1.10bit.x265.JPN.中文字幕-VCB-Studio",
-            {"res-1080p", "src-bluray", "vc-hevc", "bd-10bit", "aud-flac", "ch-51", "lang-ja", "sub-zh"},
+            {"res-1080p", "src-bluray", "vc-hevc", "bd-10bit", "aud-flac", "ch-51", "lang-ja", "sub-zh", "rg-vcb"},
         ),
         (
             "三体.2023.4K.60fps.HDR.Vivid.Audio.Vivid.Bilibili.HEVC.10bit.国语",
@@ -187,7 +189,7 @@ def run_regex_tests():
         ),
         (
             "Mad.Max.Fury.Road.Black.and.White.2160p.BluRay.BD66.HDR10.ALAC.5.1.4.4:4:4.FRA.简繁内封",
-            {"res-4k", "src-uhd-bluray", "disc-bd66", "vis-hdr10", "aud-alac", "ch-514", "cs-444", "lang-fr", "sub-chs-cht", "ed-bw"},
+            {"res-4k", "src-uhd-bluray", "disc-bd66", "vis-hdr10", "aud-alac", "ch-514", "cs-444", "lang-fr", "sub-chs-cht", "subm-soft", "ed-bw"},
         ),
         (
             "Pulp.Fiction.1994.35mm.Scan.1080p.BluRay.DTS-HD.MA.5.1.AVC.ENG",
@@ -270,7 +272,7 @@ def run_regex_tests():
         ),
         (
             "Oppenheimer.2023.2160p.BluRay.DIY.特效字幕.SUP.mkv",
-            {"res-4k", "src-uhd-bluray", "ctn-mkv", "sub-fx", "sfmt-pgs"},
+            {"res-4k", "src-uhd-bluray", "ctn-mkv", "sub-fx", "sfmt-pgs", "qual-diy"},
         ),
         (
             "Frieren.S01E01.1080p.WEB-DL.官译中字.ASS.mkv",
@@ -283,6 +285,39 @@ def run_regex_tests():
         (
             "Kick-Ass.2010.1080p.BluRay.x264.中文字幕.SRT.mkv",
             {"res-1080p", "src-bluray", "vc-avc", "ctn-mkv", "sub-zh", "sfmt-srt"},
+        ),
+        # 22-Group Grand Slam Expansion: Release Groups, Fansubs, Regions, Mounts, Anti-False-Positives
+        (
+            "The.Princess.and.the.Frog.2009.1080p.BluRay.x264.DTS-WiKi.mkv",
+            {"res-1080p", "src-bluray", "vc-avc", "aud-dts", "ctn-mkv", "rg-wiki"},
+        ),
+        (
+            "Decibel.2022.2160p.WEB-DL.HEVC.AAC.KOR.SDH-HHWEB.mkv",
+            {"res-4k", "src-web-dl", "vc-hevc", "aud-aac", "lang-ko", "subm-sdh", "rg-hhweb", "ctn-mkv"},
+        ),
+        (
+            "El.Caso.Asunta.S01E01.1080p.NF.WEB-DL.DDP5.1.H264.ESP.mkv",
+            {"res-1080p", "src-web-dl", "sp-netflix", "aud-ddp", "ch-51", "vc-avc", "lang-es", "ctn-mkv"},
+        ),
+        (
+            "无间道.Infernal.Affairs.2002.港版.箭影.2160p.UHD.BluRay.DIY.国粤双语.内封特效.ASS@FRDS.mkv",
+            {"res-4k", "src-uhd-bluray", "reg-arrow", "qual-diy", "lang-mc", "sub-fx", "subm-soft", "sfmt-ass", "rg-frds", "ctn-mkv"},
+        ),
+        (
+            "[桜都字幕组][葬送的芙莉莲][01][1080p][巴哈姆特][HEVC][10bit][简繁内封][ASS]-VCB-Studio.mkv",
+            {"res-1080p", "sp-bahamut", "vc-hevc", "bd-10bit", "sub-chs-cht", "subm-soft", "sfmt-ass", "rg-vcb", "fan-sakurato", "ctn-mkv"},
+        ),
+        (
+            "新闻女王.2023.4K.myTV.SUPER.臻彩.HEVC.粤语.全集完结-ADWeb.mp4",
+            {"res-4k", "sp-mytv", "qual-zhencai", "vc-hevc", "lang-yue", "rg-adweb", "ctn-mp4"},
+        ),
+        (
+            "[Erai-raws] Jujutsu Kaisen - 01 [1080p][WEB-DL][Multiple Subtitle].mkv",
+            {"res-1080p", "src-web-dl", "fan-erai", "ctn-mkv"},
+        ),
+        (
+            "罗马假日.1953.美版.1080p.BluRay.长译.YYeTs.外挂字幕.SRT-CMCT.mkv",
+            {"res-1080p", "src-bluray", "reg-us", "lang-changyi", "fan-yyets", "subm-ext", "sfmt-srt", "rg-cmct", "ctn-mkv"},
         ),
     ]
 

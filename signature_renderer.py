@@ -1384,13 +1384,57 @@ def render_signature_html(badge: dict) -> str:
           </div>
         </div>"""
 
+    if bid == "sp-tvb":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:8px;">
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span style="width:12px;height:44px;border-radius:6px;background:#3B82F6;"></span>
+              <span style="width:12px;height:44px;border-radius:6px;background:#22C55E;"></span>
+              <span style="width:12px;height:44px;border-radius:6px;background:#EF4444;"></span>
+            </div>
+            <span class="f-wide" style="font-size:60px;color:#FFFFFF;letter-spacing:0.04em;line-height:0.95;">TVB</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-mytv":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:7px;">
+            <span class="f-wide" style="font-size:50px;color:#FFFFFF;line-height:0.95;">myTV</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,#F43F5E,#FB923C);color:#FFFFFF;font-size:32px;padding:6px 12px;border-radius:9px;line-height:1;">SUPER</span>
+          </div>
+        </div>"""
+
+    if bid == "sp-bahamut":
+        return """<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="background:linear-gradient(135deg,#22D3EE,#0284C7);color:#041522;font-size:34px;padding:7px 12px;border-radius:10px;line-height:1;">BAHA</span>
+            <span class="f-cjk" style="font-size:48px;font-weight:900;color:#FFFFFF;line-height:1;">动画疯</span>
+          </div>
+        </div>"""
+
+    if grp == "gsp":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", ""))
+        is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in badge["label"])
+        cls = "f-cjk" if is_cjk else "f-wide"
+        fs = "46px" if is_cjk else ("56px" if len(badge["label"]) <= 6 else "46px")
+        sub_pill = f'<span class="f-din" style="background:linear-gradient(135deg,{accent},{accent2});color:#080B12;font-size:24px;font-weight:800;padding:5px 10px;border-radius:8px;line-height:1;letter-spacing:0.06em;">{sub}</span>' if sub else ""
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span style="width:9px;height:52px;border-radius:5px;background:linear-gradient(180deg,{accent},{accent2});"></span>
+            <span class="{cls}" style="font-size:{fs};font-weight:900;color:#FFFFFF;line-height:0.95;letter-spacing:0.02em;">{lbl}</span>
+            {sub_pill}
+          </div>
+        </div>"""
+
     # =========================================================================
     # 14. AUDIO LANGUAGE
     # =========================================================================
-    if bid in ("lang-mc", "lang-shangyi", "lang-tw", "lang-theatrical-zh", "lang-zh", "lang-yue"):
+    if bid in ("lang-mc", "lang-shangyi", "lang-changyi", "lang-tw", "lang-theatrical-zh", "lang-zh", "lang-yue"):
         cfg = {
             "lang-mc":            ("国粤", "双语", "#F5C451", "#FB7185"),
             "lang-shangyi":       ("上译", "经典", "#F5C451", "#E11D48"),
+            "lang-changyi":       ("长译", "经典", "#FB923C", "#E11D48"),
             "lang-tw":            ("台配", "国语", "#38BDF8", "#FB7185"),
             "lang-theatrical-zh": ("公映", "国语", "#F43F5E", "#F5C451"),
             "lang-zh":            ("国语", "配音", "#FB7185", "#E11D48"),
@@ -1480,6 +1524,96 @@ def render_signature_html(badge: dict) -> str:
               <span class="f-wide" style="font-size:{mfs};background:{tgrad};-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.03em;">{mtxt}</span>
               <span class="f-din" style="font-size:18px;font-weight:700;letter-spacing:0.24em;color:{c2};margin-top:4px;">{stxt}</span>
             </div>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 18. SUBTITLE MOUNT & ACCESS (内封 / 内嵌 / 外挂 / SDH / FORCED)
+    # =========================================================================
+    if grp == "gsubm":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", ""))
+        is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in badge["label"])
+        cls = "f-cjk" if is_cjk else "f-wide"
+        fs = "46px" if is_cjk else "56px"
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-wide" style="border:3px solid {accent};color:{accent};font-size:26px;padding:4px 10px;border-radius:8px;line-height:1;">{sub}</span>
+            <span class="{cls}" style="font-size:{fs};font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.04em;">{lbl}</span>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 19. EDITION REGION & BOUTIQUE LABEL (箭影 / 碟影 / 港台日美英德法欧韩 / 全区)
+    # =========================================================================
+    if bid in ("reg-arrow", "reg-diskino"):
+        t1, t2 = ("ARROW", "箭影") if bid == "reg-arrow" else ("DISKINO", "碟影")
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="f-serif" style="font-size:52px;font-weight:900;background:linear-gradient(180deg,#FFF7D1,{accent},{accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.08em;line-height:0.95;">{t1}</span>
+            <span class="f-cjk-serif" style="background:linear-gradient(135deg,{accent},{accent2});color:#0A0C12;font-size:32px;font-weight:900;padding:6px 11px;border-radius:8px;line-height:1;">{t2}</span>
+          </div>
+        </div>"""
+
+    if grp == "greg":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", ""))
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:9px;">
+            <span class="f-cjk-serif" style="font-size:50px;font-weight:900;color:#FFFFFF;letter-spacing:0.06em;line-height:1;">{lbl}</span>
+            <span class="f-wide" style="background:linear-gradient(135deg,{accent},{accent2});color:#080B12;font-size:28px;padding:6px 11px;border-radius:8px;line-height:1;letter-spacing:0.06em;">{sub}</span>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 20. ENHANCEMENT & STATUS (DIY / 臻彩 / AI修复 / 高码率 / 纯净版 / 完结 / 热更)
+    # =========================================================================
+    if grp == "gqual":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", ""))
+        is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in badge["label"])
+        cls = "f-cjk" if is_cjk else "f-wide"
+        fs = "48px" if is_cjk else "58px"
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="{accent}"/>
+            </svg>
+            <span class="{cls}" style="font-size:{fs};font-weight:900;background:linear-gradient(90deg,#FFFFFF 0%,{accent} 60%,{accent2} 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;letter-spacing:0.04em;">{lbl}</span>
+            <span class="f-din" style="font-size:22px;font-weight:800;border:2.5px solid {accent};color:{accent};padding:3px 9px;border-radius:7px;line-height:1;letter-spacing:0.08em;">{sub}</span>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 21. RELEASE / ENCODE GROUPS (56 — Sculpted Metallic Crest Wordmarks)
+    # =========================================================================
+    if grp == "grg":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", "PT"))
+        fs = "56px" if len(badge["label"]) <= 6 else ("48px" if len(badge["label"]) <= 9 else "42px")
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span style="width:10px;height:54px;border-radius:5px;background:linear-gradient(180deg,{accent},{accent2});"></span>
+            <div style="display:flex;flex-direction:column;line-height:0.9;">
+              <span class="f-wide" style="font-size:{fs};background:linear-gradient(180deg,#FFFFFF 20%,{accent} 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.02em;">{lbl}</span>
+              <span class="f-din" style="font-size:17px;font-weight:800;letter-spacing:0.24em;color:{accent2};margin-top:4px;">{sub} RELEASE</span>
+            </div>
+          </div>
+        </div>"""
+
+    # =========================================================================
+    # 22. FANSUB GROUPS (28 — Calligraphic / Clean Subber Emblems)
+    # =========================================================================
+    if grp == "gfan":
+        lbl = html_lib.escape(badge["label"])
+        sub = html_lib.escape(badge.get("sub", "SUB"))
+        is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in badge["label"])
+        cls = "f-cjk" if is_cjk else "f-wide"
+        fs = "46px" if is_cjk else "50px"
+        return f"""<div class="wrap" id="badge">
+          <div style="display:inline-flex;align-items:center;gap:9px;">
+            <span class="f-wide" style="background:linear-gradient(135deg,{accent},{accent2});color:#080B12;font-size:24px;padding:5px 10px;border-radius:8px;line-height:1;">{sub}</span>
+            <span class="{cls}" style="font-size:{fs};font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:0.04em;">{lbl}</span>
           </div>
         </div>"""
 

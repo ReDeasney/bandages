@@ -23,6 +23,11 @@ GROUPS = [
     {"id": "gla",   "name": "Audio Language",       "name_zh": "音轨语言",     "color": "#FF4ADE80", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gsub",  "name": "Subtitles",            "name_zh": "字幕规格",     "color": "#FFFDA4AF", "borderColor": "#00000000", "isExpanded": True},
     {"id": "gsfmt", "name": "Subtitle Format",      "name_zh": "字幕格式",     "color": "#FF67E8F9", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "gsubm", "name": "Subtitle Mount",       "name_zh": "字幕挂载",     "color": "#FF93C5FD", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "greg",  "name": "Edition Region",       "name_zh": "发行地区厂牌", "color": "#FFFCD34D", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "gqual", "name": "Enhancement & Status", "name_zh": "增强与状态",   "color": "#FFA7F3D0", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "grg",   "name": "Release Group",        "name_zh": "压制与发布组", "color": "#FFC4B5FD", "borderColor": "#00000000", "isExpanded": True},
+    {"id": "gfan",  "name": "Fansub Group",         "name_zh": "知名字幕组",   "color": "#FFF9A8D4", "borderColor": "#00000000", "isExpanded": True},
 ]
 
 # Reusable negative lookahead fragments (using [\s\S]* so multi-line Title\nMediaInfo ALWAYS matches!)
@@ -1199,6 +1204,175 @@ BADGES = [
         "accent": "#00AEEF", "accent2": "#FBBF24", "tier": "accent",
         "pattern": r"(?i)\b(?:viutv|viu)\b",
     },
+    # Extended Greater China / HK / TW / JP / KR / Anime / Broadcast Platforms (+28)
+    {
+        "id": "sp-tvb", "group": "gsp", "name": "TVB 翡翠台",
+        "label": "TVB", "sub": "HK", "tag_left": "TVB", "icon": "tv",
+        "accent": "#38BDF8", "accent2": "#22C55E", "tier": "prism",
+        "pattern": r"(?i)(?:\btvb\b|翡翠台|无线电视|無綫電視)",
+    },
+    {
+        "id": "sp-mytv", "group": "gsp", "name": "myTV SUPER",
+        "label": "myTV SUPER", "sub": "HK", "tag_left": "MYTV", "icon": "sp_play",
+        "accent": "#F43F5E", "accent2": "#FB923C", "tier": "accent",
+        "pattern": r"(?i)\bmytv(?:[\s._-]?super)?\b",
+    },
+    {
+        "id": "sp-maiduoduo", "group": "gsp", "name": "埋堆堆",
+        "label": "埋堆堆", "sub": "TVB", "tag_left": "埋堆堆", "icon": "sp_play",
+        "accent": "#FB7185", "accent2": "#F59E0B", "tier": "accent",
+        "pattern": r"(?i)(?:埋堆堆|\bmdd[\s._-]?web\b)",
+    },
+    {
+        "id": "sp-bahamut", "group": "gsp", "name": "巴哈姆特动画疯",
+        "label": "动画疯", "sub": "BAHA", "tag_left": "巴哈", "icon": "sp_play",
+        "accent": "#22D3EE", "accent2": "#0284C7", "tier": "accent",
+        "pattern": r"(?i)(?:巴哈姆特|动画疯|動畫瘋|\bbaha\b)",
+    },
+    {
+        "id": "sp-hami", "group": "gsp", "name": "Hami Video",
+        "label": "HamiVideo", "sub": "TW", "tag_left": "HAMI", "icon": "sp_play",
+        "accent": "#22C55E", "accent2": "#0EA5E9", "tier": "accent",
+        "pattern": r"(?i)\bhami[\s._-]?(?:video|web)\b",
+    },
+    {
+        "id": "sp-friday", "group": "gsp", "name": "friDay影音",
+        "label": "friDay", "sub": "TW", "tag_left": "FRI", "icon": "sp_play",
+        "accent": "#38BDF8", "accent2": "#EC4899", "tier": "accent",
+        "pattern": r"(?i)(?:\bfriday[\s._-]?(?:video|web)\b|friday影音)",
+    },
+    {
+        "id": "sp-kktv", "group": "gsp", "name": "KKTV",
+        "label": "KKTV", "sub": "TW", "tag_left": "KKTV", "icon": "sp_play",
+        "accent": "#3B82F6", "accent2": "#22D3EE", "tier": "accent",
+        "pattern": r"(?i)\bkktv\b",
+    },
+    {
+        "id": "sp-bstation", "group": "gsp", "name": "Bstation",
+        "label": "Bstation", "sub": "INTL", "tag_left": "B站", "icon": "sp_bili",
+        "accent": "#38BDF8", "accent2": "#FB7299", "tier": "accent",
+        "pattern": r"(?i)\bbstation\b",
+    },
+    {
+        "id": "sp-phoenix", "group": "gsp", "name": "凤凰卫视",
+        "label": "凤凰卫视", "sub": "HK", "tag_left": "凤凰", "icon": "tv",
+        "accent": "#F59E0B", "accent2": "#EF4444", "tier": "gold",
+        "pattern": r"(?i)(?:凤凰卫视|鳳凰衛視|\bphoenix[\s._-]?tv\b)",
+    },
+    {
+        "id": "sp-hunan", "group": "gsp", "name": "湖南卫视",
+        "label": "湖南卫视", "sub": "TV", "tag_left": "卫视", "icon": "tv",
+        "accent": "#FB923C", "accent2": "#FACC15", "tier": "accent",
+        "pattern": r"(?i)(?:湖南卫视|湖南衛視|\bhntv\b)",
+    },
+    {
+        "id": "sp-zhejiang", "group": "gsp", "name": "浙江卫视",
+        "label": "浙江卫视", "sub": "TV", "tag_left": "卫视", "icon": "tv",
+        "accent": "#38BDF8", "accent2": "#2563EB", "tier": "accent",
+        "pattern": r"(?i)(?:浙江卫视|浙江衛視|\bzjtv\b)",
+    },
+    {
+        "id": "sp-jiangsu", "group": "gsp", "name": "江苏卫视",
+        "label": "江苏卫视", "sub": "TV", "tag_left": "卫视", "icon": "tv",
+        "accent": "#EF4444", "accent2": "#F97316", "tier": "accent",
+        "pattern": r"(?i)(?:江苏卫视|江蘇衛視|\bjstv\b)",
+    },
+    {
+        "id": "sp-dragon", "group": "gsp", "name": "东方卫视",
+        "label": "东方卫视", "sub": "TV", "tag_left": "卫视", "icon": "tv",
+        "accent": "#F43F5E", "accent2": "#FB7185", "tier": "accent",
+        "pattern": r"(?i)(?:东方卫视|東方衛視|\bdragontv\b)",
+    },
+    {
+        "id": "sp-beijing", "group": "gsp", "name": "北京卫视",
+        "label": "北京卫视", "sub": "TV", "tag_left": "卫视", "icon": "tv",
+        "accent": "#DC2626", "accent2": "#F59E0B", "tier": "accent",
+        "pattern": r"(?i)(?:北京卫视|北京衛視|\bbtv[\s._-]?(?:hd|4k)?\b)",
+    },
+    {
+        "id": "sp-tving", "group": "gsp", "name": "TVING",
+        "label": "TVING", "sub": "KR", "tag_left": "KR", "icon": "sp_play",
+        "accent": "#FF153C", "accent2": "#FB7185", "tier": "accent",
+        "pattern": r"(?i)\btving\b",
+    },
+    {
+        "id": "sp-wavve", "group": "gsp", "name": "Wavve",
+        "label": "wavve", "sub": "KR", "tag_left": "KR", "icon": "sp_play",
+        "accent": "#3B82F6", "accent2": "#06B6D4", "tier": "accent",
+        "pattern": r"(?i)\bwavve\b",
+    },
+    {
+        "id": "sp-coupang", "group": "gsp", "name": "Coupang Play",
+        "label": "COUPANG", "sub": "PLAY", "tag_left": "KR", "icon": "sp_play",
+        "accent": "#38BDF8", "accent2": "#F43F5E", "tier": "accent",
+        "pattern": r"(?i)\bcoupang(?:[\s._-]?play)?\b",
+    },
+    {
+        "id": "sp-unext", "group": "gsp", "name": "U-NEXT",
+        "label": "U-NEXT", "sub": "JP", "tag_left": "JP", "icon": "sp_play",
+        "accent": "#22D3EE", "accent2": "#F8FAFC", "tier": "accent",
+        "pattern": r"(?i)\bu[\s._-]?next\b",
+    },
+    {
+        "id": "sp-abema", "group": "gsp", "name": "ABEMA",
+        "label": "ABEMA", "sub": "JP", "tag_left": "JP", "icon": "sp_play",
+        "accent": "#34D399", "accent2": "#10B981", "tier": "accent",
+        "pattern": r"(?i)\babema(?:tv)?\b",
+    },
+    {
+        "id": "sp-fujitv", "group": "gsp", "name": "Fuji TV 富士台",
+        "label": "FUJI TV", "sub": "JP", "tag_left": "JP", "icon": "tv",
+        "accent": "#F43F5E", "accent2": "#38BDF8", "tier": "accent",
+        "pattern": r"(?i)(?:\bfuji[\s._-]?tv\b|富士台|富士电视)",
+    },
+    {
+        "id": "sp-tbs", "group": "gsp", "name": "TBS",
+        "label": "TBS", "sub": "JP", "tag_left": "JP", "icon": "tv",
+        "accent": "#3B82F6", "accent2": "#60A5FA", "tier": "accent",
+        "pattern": r"(?i)\btbs[\s._-]?(?:tv|web|hdtv|1080p|2160p|720p)\b",
+    },
+    {
+        "id": "sp-tvtokyo", "group": "gsp", "name": "TV Tokyo 东京台",
+        "label": "TV TOKYO", "sub": "JP", "tag_left": "JP", "icon": "tv",
+        "accent": "#FB7185", "accent2": "#38BDF8", "tier": "accent",
+        "pattern": r"(?i)(?:\btv[\s._-]?tokyo\b|\btx[\s._-]?hdtv\b|东京电视台)",
+    },
+    {
+        "id": "sp-discovery", "group": "gsp", "name": "Discovery+",
+        "label": "DISCOVERY+", "sub": "", "tag_left": "DSC+", "icon": "sp_play",
+        "accent": "#22D3EE", "accent2": "#3B82F6", "tier": "accent",
+        "pattern": r"(?i)(?:\bdscp\b|\bdiscovery(?:\+|[\s._-]?plus\b))",
+    },
+    {
+        "id": "sp-hidive", "group": "gsp", "name": "HIDIVE",
+        "label": "HIDIVE", "sub": "ANIME", "tag_left": "HDV", "icon": "sp_play",
+        "accent": "#00BAFF", "accent2": "#38BDF8", "tier": "accent",
+        "pattern": r"(?i)\bhidive\b",
+    },
+    {
+        "id": "sp-funimation", "group": "gsp", "name": "Funimation",
+        "label": "FUNIMATION", "sub": "ANIME", "tag_left": "FUNI", "icon": "sp_play",
+        "accent": "#A855F7", "accent2": "#6366F1", "tier": "accent",
+        "pattern": r"(?i)\b(?:funimation|funi[\s._-]?web)\b",
+    },
+    {
+        "id": "sp-sky", "group": "gsp", "name": "Sky Cinema / UHD",
+        "label": "SKY", "sub": "UK", "tag_left": "SKY", "icon": "tv",
+        "accent": "#38BDF8", "accent2": "#C084FC", "tier": "prism",
+        "pattern": r"(?i)\b(?:sky[\s._-]?(?:showtime|cinema|atlantic|uhd|web|hd)|skyq)\b",
+    },
+    {
+        "id": "sp-itv", "group": "gsp", "name": "ITV / ITVX",
+        "label": "ITVX", "sub": "UK", "tag_left": "ITV", "icon": "tv",
+        "accent": "#A3E635", "accent2": "#22C55E", "tier": "accent",
+        "pattern": r"(?i)\b(?:itvx|itv[\s._-]?(?:web|hd|player))\b",
+    },
+    {
+        "id": "sp-canal", "group": "gsp", "name": "CANAL+",
+        "label": "CANAL+", "sub": "FR", "tag_left": "C+", "icon": "tv",
+        "accent": "#F8FAFC", "accent2": "#F43F5E", "tier": "silver",
+        "pattern": r"(?i)\bcanal(?:\+|[\s._-]?plus\b)",
+    },
 
     # =========================================================================
     # 14. AUDIO LANGUAGE (20 — Chinese Voice Dubbing + World Languages!)
@@ -1216,6 +1390,12 @@ BADGES = [
         "pattern": r"(?i)(?:上译|上海电影译制厂|上译国配)",
     },
     {
+        "id": "lang-changyi", "group": "gla", "name": "长译经典配音",
+        "label": "长译配音", "sub": "经典", "tag_left": "长译", "icon": "lang",
+        "accent": "#FB923C", "accent2": "#E11D48", "tier": "gold",
+        "pattern": r"(?i)(?:长译|長譯|长春电影制片厂|长译国配)",
+    },
+    {
         "id": "lang-tw", "group": "gla", "name": "台配国语",
         "label": "台配国语", "sub": "TW", "tag_left": "台配", "icon": "lang",
         "accent": "#38BDF8", "accent2": "#FB7185", "tier": "accent",
@@ -1231,7 +1411,7 @@ BADGES = [
         "id": "lang-zh", "group": "gla", "name": "国语配音",
         "label": "国语", "sub": "CN", "tag_left": "音轨", "icon": "lang",
         "accent": "#FB7185", "accent2": "#F43F5E", "tier": "accent",
-        "pattern": r"(?i)^(?![\s\S]*(?:国粤|粤国|粤语|粤配|上译|台配|公映国语|公映国配|院线国语|\bcantonese\b))[\s\S]*(?:国语|国配|普通话|\bmandarin\b|\bcmn\b)",
+        "pattern": r"(?i)^(?![\s\S]*(?:国粤|粤国|粤语|粤配|上译|长译|長譯|台配|公映国语|公映国配|院线国语|\bcantonese\b))[\s\S]*(?:国语|国配|普通话|\bmandarin\b|\bcmn\b)",
     },
     {
         "id": "lang-yue", "group": "gla", "name": "粤语配音",
@@ -1373,7 +1553,7 @@ BADGES = [
         "id": "sub-raw", "group": "gsub", "name": "无字 Raw",
         "label": "RAW 无字", "sub": "NO SUB", "tag_left": "RAW", "icon": "sub",
         "accent": "#94A3B8", "accent2": "#64748B", "tier": "silver",
-        "pattern": r"(?i)(?:\braws?\b(?![\s\S]*(?:pcm|lpcm))|无字幕|生肉)",
+        "pattern": r"(?i)^(?![\s\S]*\berai[\s._-]?raws\b)[\s\S]*(?:\braws?\b(?![\s\S]*(?:pcm|lpcm))|无字幕|生肉)",
     },
 
     # =========================================================================
@@ -1403,7 +1583,206 @@ BADGES = [
         "accent": "#94A3B8", "accent2": "#FBBF24", "tier": "silver",
         "pattern": r"(?i)^(?![\s\S]*(?:\.(?:ass|ssa)\b|\bssa\b|\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b[\s\S]*(?:[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?!(?=(?![\s\S]*\b(?:kick|bad|smart|dumb|hard|jack)[\s._-]+ass\b)[\s\S]*(?:^|[\s._\-\[(])ass(?=$|[\s._\-\])]|字幕)))(?![\s\S]*(?:\.sup\b|\b(?:pgs|hdmv_pgs(?:_subtitle)?)\b|(?:^|[._\-\[(])sup(?=$|[._\-\])]|字幕)|\.srt\b|\bsubrip\b|(?:^|[\s._\-\[(])srt(?=$|[\s._\-\])]|字幕)))[\s\S]*(?:\b(?:vobsub|dvd_subtitle|dvdsub)\b|\bidx[\s._+-]*sub\b)",
     },
+
+    # =========================================================================
+    # 18. SUBTITLE MOUNT & ACCESS (5 — 内封 / 内嵌 / 外挂 / SDH / FORCED)
+    # =========================================================================
+    {
+        "id": "subm-soft", "group": "gsubm", "name": "内封字幕 Softsub",
+        "label": "内封字幕", "sub": "SOFT", "tag_left": "内封", "icon": "sub",
+        "accent": "#38BDF8", "accent2": "#34D399", "tier": "accent",
+        "pattern": r"(?i)(?:内封|軟字幕|软字幕|\bsoft[\s._-]?sub(?:s|bed)?\b)",
+    },
+    {
+        "id": "subm-hard", "group": "gsubm", "name": "内嵌硬字 Hardsub",
+        "label": "内嵌字幕", "sub": "HARD", "tag_left": "内嵌", "icon": "warn",
+        "accent": "#FB923C", "accent2": "#F43F5E", "tier": "warn",
+        "pattern": r"(?i)^(?![\s\S]*(?:内封|軟字幕|软字幕|\bsoft[\s._-]?sub))[\s\S]*(?:内嵌|硬字|\bhard[\s._-]?sub(?:s|bed)?\b)",
+    },
+    {
+        "id": "subm-ext", "group": "gsubm", "name": "外挂字幕 External",
+        "label": "外挂字幕", "sub": "EXT", "tag_left": "外挂", "icon": "sub",
+        "accent": "#A78BFA", "accent2": "#60A5FA", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*(?:内封|内嵌|軟字幕|软字幕|硬字|\b(?:soft|hard)[\s._-]?sub))[\s\S]*(?:外挂字幕|外挂中字|外挂|\bext(?:ernal)?[\s._-]?sub\b)",
+    },
+    {
+        "id": "subm-sdh", "group": "gsubm", "name": "SDH 听障字幕",
+        "label": "SDH", "sub": "CC", "tag_left": "SDH", "icon": "sub",
+        "accent": "#93C5FD", "accent2": "#6366F1", "tier": "silver",
+        "pattern": r"(?i)^(?![\s\S]*(?:内封|内嵌|外挂|軟字幕|软字幕|硬字|\b(?:soft|hard|ext(?:ernal)?)[\s._-]?sub))[\s\S]*\bsdh\b",
+    },
+    {
+        "id": "subm-forced", "group": "gsubm", "name": "FORCED 强制字幕",
+        "label": "FORCED", "sub": "SUB", "tag_left": "FRC", "icon": "sub",
+        "accent": "#FBBF24", "accent2": "#F97316", "tier": "accent",
+        "pattern": r"(?i)^(?![\s\S]*(?:内封|内嵌|外挂|軟字幕|软字幕|硬字|\bsdh\b|\b(?:soft|hard|ext(?:ernal)?)[\s._-]?sub))[\s\S]*(?:\bforced[\s._-]?(?:sub|subs|subtitle)?\b|强制字幕)",
+    },
+
+    # =========================================================================
+    # 19. EDITION REGION & BOUTIQUE LABEL (12 — strictly 1-way self-exclusive)
+    # =========================================================================
 ]
+
+
+def _add_chained_group(group_id: str, rows: list):
+    """Appends strictly 1-way self-exclusive badges (zero lookbehind, works in grouped & independent modes)."""
+    prev_cores = []
+    for bid, name, lbl, sub, tag_l, icon, c1, c2, tier, core in rows:
+        if prev_cores:
+            excl = "|".join(prev_cores)
+            pat = r"(?i)^(?![\s\S]*(?:" + excl + r"))[\s\S]*(?:" + core + r")"
+        else:
+            pat = r"(?i)(?:" + core + r")"
+        BADGES.append({
+            "id": bid, "group": group_id, "name": name,
+            "label": lbl, "sub": sub, "tag_left": tag_l, "icon": icon,
+            "accent": c1, "accent2": c2, "tier": tier,
+            "pattern": pat,
+        })
+        prev_cores.append(core)
+
+
+_add_chained_group("greg", [
+    ("reg-arrow",   "箭影 Arrow Video",   "ARROW",   "箭影", "箭影", "star", "#F5C451", "#EF4444", "gold",   r"\barrow[\s._-]?(?:video|academy|films|bd|blu)\b|箭影"),
+    ("reg-diskino", "碟影 Diskino",       "DISKINO", "碟影", "碟影", "star", "#38BDF8", "#F5C451", "gold",   r"\bdiskino\b|碟影"),
+    ("reg-hk",      "港版 HK Edition",    "港版",    "HK",   "HK",   "disc", "#F43F5E", "#F5C451", "accent", r"港版|香港版|\bhk[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-tw",      "台版 TW Edition",    "台版",    "TW",   "TW",   "disc", "#38BDF8", "#FB7185", "accent", r"台版|台湾版|台灣版|\btw[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-jp",      "日版 JP Edition",    "日版",    "JP",   "JP",   "disc", "#FDA4AF", "#F43F5E", "accent", r"日版|日本版|\bjpn?[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-us",      "美版 US Edition",    "美版",    "US",   "US",   "disc", "#60A5FA", "#EF4444", "accent", r"美版|美国版|美國版|\busa?[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-uk",      "英版 UK Edition",    "英版",    "UK",   "UK",   "disc", "#3B82F6", "#F43F5E", "accent", r"英版|英国版|英國版|\buk[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-de",      "德版 DE Edition",    "德版",    "DE",   "DE",   "disc", "#FBBF24", "#EF4444", "accent", r"德版|德国版|德國版|\bger[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-fr",      "法版 FR Edition",    "法版",    "FR",   "FR",   "disc", "#60A5FA", "#FB7185", "accent", r"法版|法国版|法國版|\bfra?[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-eu",      "欧版 EU Edition",    "欧版",    "EU",   "EU",   "disc", "#38BDF8", "#FACC15", "accent", r"欧版|欧洲版|歐版|\beur?[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-kr",      "韩版 KR Edition",    "韩版",    "KR",   "KR",   "disc", "#67E8F9", "#F43F5E", "accent", r"韩版|韩国版|韓版|\bkor[\s._-]?(?:bd|blu|bluray|dvd|ver|edition)\b"),
+    ("reg-all",     "全区版 All-Region",  "全区版",  "ALL",  "ALL",  "disc", "#34D399", "#38BDF8", "accent", r"全区版|全區版|全区|\bregion[\s._-]?free\b|\ball[\s._-]?region\b"),
+])
+
+_add_chained_group("gqual", [
+    ("qual-diy",      "DIY 原盘定制",  "DIY",    "CUSTOM",  "DIY",  "star",  "#F5C451", "#38BDF8", "gold",   r"\bdiy\b|原盘diy|蓝光diy"),
+    ("qual-zhencai",  "臻彩视听",      "臻彩",   "MAX",     "臻彩", "prism", "#FB7185", "#F5C451", "prism",  r"臻彩(?:视听|超高清|max|4k)?|\bzhencai\b"),
+    ("qual-ai",       "AI / 4K 修复",  "AI修复", "RESTORE", "AI",   "star",  "#22D3EE", "#A855F7", "prism",  r"ai修复|ai增强|ai放大|ai降噪|4k修复|\bai[\s._-]?(?:restore|remaster|enhanced)\b"),
+    ("qual-hq",       "高码率 HQ",     "高码率", "HQ",      "HQ",   "bit",   "#34D399", "#F5C451", "gold",   r"高码率|高码版|\bhq[\s._-]?(?:1080p|2160p|web|remux|rip)\b|\bhigh[\s._-]?bitrate\b"),
+    ("qual-pure",     "纯净版 PURE",   "纯净版", "PURE",    "PURE", "star",  "#67E8F9", "#E2E8F0", "silver", r"纯净版|无台标|\bpure[\s._-]?(?:version|ver|edition)\b"),
+    ("qual-complete", "全集完结",      "完结",   "FULL",    "完结", "star",  "#4ADE80", "#10B981", "accent", r"全集完结|已完结|全\d+集|\bcomplete[\s._-]?(?:series|season)\b"),
+    ("qual-airing",   "连载热更",      "热更",   "ONAIR",   "热更", "fps",   "#FB923C", "#EF4444", "accent", r"热更|更新至|连载中"),
+])
+
+# =============================================================================
+# 21. TOP RELEASE / ENCODE GROUPS (56 — Chinese PT + WEB + Intl Remux + Anime)
+# 22. TOP FANSUB GROUPS (28 — Drama / Movie + Anime Subbers)
+# =============================================================================
+_RELEASE_GROUPS = [
+    # Chinese Top PT / Remux / Encode Groups (22)
+    ("rg-frds",       "FRDS",         "FRDS",       "PT",    "#38BDF8", "#6366F1", "gold",   r"(?i)(?:@|-|\[|\b)frds\b"),
+    ("rg-cmct",       "CMCT",         "CMCT",       "PT",    "#F5C451", "#F97316", "gold",   r"(?i)(?:@|-|\[|\b)cmct(?!v)\b"),
+    ("rg-wiki",       "WiKi",         "WiKi",       "PT",    "#34D399", "#0EA5E9", "gold",   r"(?i)(?:@|-|\[)wiki\b"),
+    ("rg-chd",        "CHD",          "CHD",        "PT",    "#60A5FA", "#3B82F6", "gold",   r"(?i)(?:@|-|\[|\b)chd(?:bits|pad|tv|hk)?\b"),
+    ("rg-hdsky",      "HDSky / HDS",  "HDSky",      "PT",    "#38BDF8", "#0284C7", "gold",   r"(?i)(?:@|-|\[|\b)hds(?:ky|pad|web|ab|tv)?\b"),
+    ("rg-ourbits",    "OurBits",      "OurBits",    "PT",    "#A78BFA", "#6366F1", "accent", r"(?i)(?:@|-|\[|\b)(?:ourbits|ourtv|ilovetv|ilovehd)\b"),
+    ("rg-mteam",      "M-Team",       "M-Team",     "PT",    "#F43F5E", "#FB7185", "gold",   r"(?i)(?:@|-|\[|\b)(?:m-?team|mpad|mweb)\b"),
+    ("rg-ttg",        "TTG",          "TTG",        "PT",    "#FBBF24", "#D97706", "accent", r"(?i)(?:@|-|\[|\b)ttg\b"),
+    ("rg-hdchina",    "HDChina",      "HDChina",    "PT",    "#EF4444", "#F59E0B", "gold",   r"(?i)(?:@|-|\[|\b)(?:hdchina|hdc(?:tv)?)\b"),
+    ("rg-hdhome",     "HDHome",       "HDHome",     "PT",    "#2DD4BF", "#0D9488", "accent", r"(?i)(?:@|-|\[|\b)hdh(?:ome|tv|pad|web)?\b"),
+    ("rg-hdarea",     "HDArea",       "HDArea",     "PT",    "#FB923C", "#EA580C", "accent", r"(?i)(?:@|-|\[|\b)hda(?:rea|pad|tv)?\b"),
+    ("rg-hdcity",     "HDCity",       "HDCity",     "PT",    "#818CF8", "#4F46E5", "accent", r"(?i)(?:@|-|\[|\b)hdcity\b"),
+    ("rg-pter",       "PTer 猫站",    "PTer",       "PT",    "#F472B6", "#C084FC", "accent", r"(?i)(?:@|-|\[|\b)pter(?:web|mv|tv)?\b"),
+    ("rg-beitai",     "BeiTai 备胎",  "BeiTai",     "PT",    "#94A3B8", "#38BDF8", "silver", r"(?i)(?:@|-|\[|\b)beitai\b"),
+    ("rg-leaguehd",   "LeagueHD",     "LeagueHD",   "PT",    "#A3E635", "#22C55E", "accent", r"(?i)(?:@|-|\[|\b)league(?:hd|web|tv|nf|cd)\b"),
+    ("rg-pthome",     "PTHome",       "PTHome",     "PT",    "#38BDF8", "#22D3EE", "accent", r"(?i)(?:@|-|\[|\b)pth(?:ome|web|tv)?\b"),
+    ("rg-audies",     "Audies 观众",  "Audies",     "PT",    "#F5C451", "#FB7185", "accent", r"(?i)(?:@|-|\[)audies\b"),
+    ("rg-discfan",    "DiscFan",      "DiscFan",    "BD",    "#60A5FA", "#818CF8", "accent", r"(?i)(?:@|-|\[|\b)discfan\b"),
+    ("rg-hares",      "Hares 白兔",   "Hares",      "PT",    "#FDA4AF", "#F472B6", "accent", r"(?i)(?:(?:@|-|\[)hares\b|\bhares(?:web|tv)\b)"),
+    ("rg-tjupt",      "TJUPT 北洋园", "TJUPT",      "PT",    "#38BDF8", "#3B82F6", "accent", r"(?i)(?:@|-|\[|\b)tjupt\b"),
+    ("rg-u2",         "U2 动漫花园",  "U2",         "ANIME", "#C084FC", "#38BDF8", "gold",   r"(?i)(?:@|-|\[)u2(?=$|[\s._\-\]])"),
+    ("rg-ngb",        "NGB",          "NGB",        "PT",    "#34D399", "#059669", "accent", r"(?i)(?:@|-|\[|\b)ngb\b"),
+    # Chinese Top WEB-DL Official Groups (12)
+    ("rg-hhweb",      "HHWEB 憨憨",   "HHWEB",      "WEB",   "#2DD4BF", "#38BDF8", "accent", r"(?i)(?:@|-|\[|\b)hhweb\b"),
+    ("rg-adweb",      "ADWeb",        "ADWeb",      "WEB",   "#38BDF8", "#818CF8", "accent", r"(?i)(?:@|-|\[|\b)adweb\b"),
+    ("rg-ubweb",      "UBWEB",        "UBWEB",      "WEB",   "#60A5FA", "#2563EB", "accent", r"(?i)(?:@|-|\[|\b)ubweb\b"),
+    ("rg-chdweb",     "CHDWEB",       "CHDWEB",     "WEB",   "#38BDF8", "#0284C7", "accent", r"(?i)(?:@|-|\[|\b)chdweb\b"),
+    ("rg-zmweb",      "ZmWeb 织梦",   "ZmWeb",      "WEB",   "#C084FC", "#EC4899", "accent", r"(?i)(?:@|-|\[|\b)zmweb\b"),
+    ("rg-hiveweb",    "HiveWeb",      "HiveWeb",    "WEB",   "#FBBF24", "#F59E0B", "accent", r"(?i)(?:@|-|\[|\b)hiveweb\b"),
+    ("rg-qhstudio",   "QHstudIo 奇幻","QHstudIo",   "WEB",   "#A78BFA", "#38BDF8", "accent", r"(?i)(?:@|-|\[|\b)qhstudio\b"),
+    ("rg-frogweb",    "FROGWeb 乐蛙", "FROGWeb",    "WEB",   "#4ADE80", "#16A34A", "accent", r"(?i)(?:(?:@|-|\[)frog\b|\bfrogweb\b)"),
+    ("rg-agsv",       "AGSV 末日",    "AGSV",       "WEB",   "#FB7185", "#E11D48", "accent", r"(?i)(?:@|-|\[|\b)agsv(?:web|pt)?\b"),
+    ("rg-pigo",       "PigoWeb 猪猪", "PigoWeb",    "WEB",   "#F472B6", "#FB923C", "accent", r"(?i)(?:(?:@|-|\[)pigo\b|\bpigo(?:web|hd)\b)"),
+    ("rg-cmctv",      "CMCTV",        "CMCTV",      "TV",    "#F59E0B", "#EA580C", "accent", r"(?i)(?:@|-|\[|\b)cmctv\b"),
+    ("rg-starfall",   "StarfallWeb",  "Starfall",   "WEB",   "#67E8F9", "#818CF8", "accent", r"(?i)(?:(?:@|-|\[)starfall\b|\bstarfallweb\b)"),
+    # International Prestige Remux / Blu-ray / WEB-DL Groups (15)
+    ("rg-framestor",  "FraMeSToR",    "FraMeSToR",  "REMUX", "#F5C451", "#38BDF8", "gold",   r"(?i)(?:@|-|\[|\b)framestor\b"),
+    ("rg-flux",       "FLUX",         "FLUX",       "WEB",   "#22D3EE", "#6366F1", "gold",   r"(?i)(?:@|-|\[)flux\b"),
+    ("rg-ntb",        "NTb",          "NTb",        "WEB",   "#34D399", "#38BDF8", "gold",   r"(?i)(?:@|-|\[|\b)ntb\b"),
+    ("rg-ctrlhd",     "CtrlHD",       "CtrlHD",     "ENC",   "#60A5FA", "#A78BFA", "gold",   r"(?i)(?:@|-|\[|\b)ctrlhd\b"),
+    ("rg-don",        "DON",          "DON",        "ENC",   "#F5C451", "#EF4444", "gold",   r"(?i)(?:@|-|\[)don(?=$|[\s._\-\]])"),
+    ("rg-epsilon",    "EPSiLON",      "EPSiLON",    "REMUX", "#818CF8", "#38BDF8", "gold",   r"(?i)(?:@|-|\[)epsilon\b"),
+    ("rg-triton",     "TRiToN",       "TRiToN",     "REMUX", "#38BDF8", "#14B8A6", "accent", r"(?i)(?:@|-|\[)triton\b"),
+    ("rg-cinephiles", "CiNEPHiLES",   "CiNEPHiLES", "REMUX", "#F5C451", "#F472B6", "gold",   r"(?i)(?:@|-|\[)cinephiles\b"),
+    ("rg-kralimarko", "KRaLiMaRKo",   "KRaLiMaRKo", "REMUX", "#FB923C", "#F43F5E", "accent", r"(?i)(?:@|-|\[|\b)kralimarko\b"),
+    ("rg-tepes",      "TEPES",        "TEPES",      "WEB",   "#A78BFA", "#EC4899", "accent", r"(?i)(?:@|-|\[|\b)tepes\b"),
+    ("rg-playbd",     "PlayBD",       "PlayBD",     "BD",    "#38BDF8", "#2563EB", "accent", r"(?i)(?:@|-|\[|\b)play(?:bd|web)\b"),
+    ("rg-decibel",    "decibeL",      "decibeL",    "ENC",   "#2DD4BF", "#10B981", "accent", r"(?i)(?:@|-|\[)decibel\b"),
+    ("rg-ntg",        "NTG",          "NTG",        "WEB",   "#94A3B8", "#38BDF8", "silver", r"(?i)(?:@|-|\[|\b)ntg\b"),
+    ("rg-sparks",     "SPARKS",       "SPARKS",     "SCENE", "#FBBF24", "#F97316", "silver", r"(?i)(?:@|-|\[)sparks\b"),
+    ("rg-mzabi",      "MZABI",        "MZABI",      "WEB",   "#34D399", "#06B6D4", "accent", r"(?i)(?:@|-|\[|\b)mzabi\b"),
+    # Top Anime BD-Rip / Encode Groups (7)
+    ("rg-vcb",        "VCB-Studio",   "VCB-Studio", "ANIME", "#FB7299", "#38BDF8", "gold",   r"(?i)(?:@|-|\[|\b)vcb[\s._-]?studio\b"),
+    ("rg-snow",       "Snow-Raws",    "Snow-Raws",  "ANIME", "#E0F2FE", "#38BDF8", "accent", r"(?i)(?:@|-|\[|\b)snow[\s._-]?raws\b"),
+    ("rg-reinforce",  "ReinForce",    "ReinForce",  "ANIME", "#818CF8", "#C084FC", "accent", r"(?i)(?:@|-|\[)reinforce\b"),
+    ("rg-moozzi2",    "Moozzi2",      "Moozzi2",    "ANIME", "#F472B6", "#A855F7", "accent", r"(?i)(?:@|-|\[|\b)moozzi2\b"),
+    ("rg-beatrice",   "Beatrice-Raws","Beatrice",   "ANIME", "#FBBF24", "#FB7185", "accent", r"(?i)(?:@|-|\[|\b)beatrice[\s._-]?raws\b"),
+    ("rg-ohys",       "Ohys-Raws",    "Ohys-Raws",  "ANIME", "#34D399", "#22D3EE", "accent", r"(?i)(?:@|-|\[|\b)ohys[\s._-]?raws\b"),
+    ("rg-lolihouse",  "LoliHouse",    "LoliHouse",  "ANIME", "#FDA4AF", "#F472B6", "accent", r"(?i)(?:@|-|\[|\b)lolihouse\b"),
+]
+
+for bid, name, lbl, sub, c1, c2, tier, pat in _RELEASE_GROUPS:
+    BADGES.append({
+        "id": bid, "group": "grg", "name": name,
+        "label": lbl, "sub": sub, "tag_left": sub, "icon": "chip",
+        "accent": c1, "accent2": c2, "tier": tier,
+        "pattern": pat,
+    })
+
+_FANSUB_GROUPS = [
+    # Drama & Movie Fansubs (11)
+    ("fan-yyets",      "YYeTs 人人",   "人人字幕",   "YYeTs",  "#38BDF8", "#F5C451", "gold",   r"(?i)(?:\byyets\b|人人影视|人人字幕组?)"),
+    ("fan-yuanjian",   "远鉴字幕组",   "远鉴字幕",   "SUB",    "#60A5FA", "#38BDF8", "accent", r"(?i)(?:远鉴字幕组?|遠鑑|\byuanjian\b)"),
+    ("fan-shenying",   "深影字幕组",   "深影字幕",   "SUB",    "#818CF8", "#6366F1", "accent", r"(?i)(?:深影字幕组?|\bshenying\b)"),
+    ("fan-fix",        "FIX 字幕侠",   "FIX字幕侠",  "SUB",    "#F43F5E", "#FB923C", "accent", r"(?i)(?:字幕侠|\bfix字幕|\bfix[\s._-]?sub\b)"),
+    ("fan-new",        "NEW字幕组",    "NEW字幕",    "SUB",    "#34D399", "#0EA5E9", "accent", r"(?i)(?:new字幕组?|\bnewsub\b)"),
+    ("fan-ydy",        "伊甸园 YDY",   "伊甸园",     "YDY",    "#22C55E", "#FACC15", "accent", r"(?i)(?:伊甸园|\bydy\b)"),
+    ("fan-ragbear",    "破烂熊",       "破烂熊",     "SUB",    "#FB923C", "#F59E0B", "accent", r"(?i)(?:破烂熊|\bragbear\b)"),
+    ("fan-dianbo",     "电波字幕组",   "电波字幕",   "SUB",    "#22D3EE", "#A855F7", "accent", r"(?i)(?:电波字幕组?|電波字幕)"),
+    ("fan-naika",      "耐卡字幕组",   "耐卡字幕",   "SUB",    "#F472B6", "#EC4899", "accent", r"(?i)(?:耐卡字幕组?|\bnaika\b)"),
+    ("fan-caqiang",    "擦枪字幕组",   "擦枪字幕",   "SUB",    "#FBBF24", "#EF4444", "accent", r"(?i)(?:擦枪字幕组?)"),
+    ("fan-kamigami",   "诸神字幕组",   "诸神字幕",   "KAMI",   "#F5C451", "#C084FC", "gold",   r"(?i)(?:\bkamigami\b|诸神字幕组?|諸神字幕)"),
+    # Top Anime Fansubs (17)
+    ("fan-nekomoe",    "喵萌奶茶屋",   "喵萌奶茶屋", "SUB",    "#FDA4AF", "#F472B6", "accent", r"(?i)(?:\bnekomoe\b|喵萌奶茶屋|喵萌)"),
+    ("fan-sakurato",   "桜都字幕组",   "桜都字幕",   "SUB",    "#F9A8D4", "#FB7185", "accent", r"(?i)(?:\bsakurato\b|桜都|樱都)"),
+    ("fan-sweetsub",   "SweetSub",     "SweetSub",   "SUB",    "#F472B6", "#FBBF24", "accent", r"(?i)\bsweetsub\b"),
+    ("fan-kitauji",    "北宇治字幕组", "北宇治",     "SUB",    "#38BDF8", "#FDE047", "accent", r"(?i)(?:\bkitauji\b|北宇治)"),
+    ("fan-boxue",      "拨雪寻春",     "拨雪寻春",   "SUB",    "#67E8F9", "#34D399", "accent", r"(?i)(?:拨雪寻春|撥雪尋春)"),
+    ("fan-sumisora",   "澄空学园",     "澄空学园",   "SUB",    "#38BDF8", "#60A5FA", "accent", r"(?i)(?:\bsumisora\b|澄空学园|澄空)"),
+    ("fan-huameng",    "华盟字幕社",   "华盟字幕",   "CASO",   "#FB923C", "#F43F5E", "accent", r"(?i)(?:(?:@|-|\[)caso\b|华盟字幕|華盟字幕|华盟)"),
+    ("fan-airota",     "千夏字幕组",   "千夏字幕",   "SUB",    "#4ADE80", "#38BDF8", "accent", r"(?i)(?:\bairota\b|千夏字幕组?|千夏)"),
+    ("fan-dmg",        "动漫国 DMG",   "动漫国",     "DMG",    "#A78BFA", "#38BDF8", "accent", r"(?i)(?:\bdmg\b|动漫国字幕组?|动漫国)"),
+    ("fan-lksub",      "轻之国度",     "轻之国度",   "LK",     "#60A5FA", "#22D3EE", "accent", r"(?i)(?:\blksub\b|轻之国度)"),
+    ("fan-ktxp",       "极影 KTXP",    "极影字幕",   "KTXP",   "#FBBF24", "#38BDF8", "accent", r"(?i)(?:\bktxp\b|极影字幕社?|极影)"),
+    ("fan-comicat",    "漫猫字幕组",   "漫猫字幕",   "SUB",    "#FB7185", "#F59E0B", "accent", r"(?i)(?:\bcomicat\b|漫猫字幕组?|漫猫)"),
+    ("fan-huanying",   "幻樱字幕组",   "幻樱字幕",   "SUB",    "#F472B6", "#C084FC", "accent", r"(?i)(?:幻樱字幕组?|幻櫻)"),
+    ("fan-sbsub",      "银色子弹",     "银色子弹",   "SUB",    "#CBD5E1", "#38BDF8", "silver", r"(?i)(?:\bsbsub\b|银色子弹|銀色子彈)"),
+    ("fan-uha",        "悠哈璃羽",     "悠哈璃羽",   "UHA",    "#67E8F9", "#A78BFA", "accent", r"(?i)(?:\buha[\s._-]?wings?\b|悠哈璃羽|悠哈)"),
+    ("fan-subsplease", "SubsPlease",   "SubsPlease", "EN",     "#22D3EE", "#3B82F6", "accent", r"(?i)\bsubsplease\b"),
+    ("fan-erai",       "Erai-raws",    "Erai-raws",  "EN",     "#A78BFA", "#EC4899", "accent", r"(?i)\berai[\s._-]?raws\b"),
+]
+
+for bid, name, lbl, sub, c1, c2, tier, pat in _FANSUB_GROUPS:
+    BADGES.append({
+        "id": bid, "group": "gfan", "name": name,
+        "label": lbl, "sub": sub, "tag_left": sub, "icon": "sub",
+        "accent": c1, "accent2": c2, "tier": tier,
+        "pattern": pat,
+    })
+
 
 if __name__ == "__main__":
     print(f"Total groups: {len(GROUPS)}")
