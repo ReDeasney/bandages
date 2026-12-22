@@ -1,10 +1,21 @@
 """
-CineBadges — Theme #7: Monster Comic v2 (全字符独立配色 · 0-9 / A-Z 专属歪扭手绘怪兽字库!)
-Every single digit (0-9) and letter (A-Z) is its OWN individually art-directed, crooked,
-jagged comic monster character with its OWN distinct neo-pop color and built-in anatomy
-(horns, googly eyes, shark fangs, sticking tongues, bat ears, lightning bolts, tails)!
-Zero repetitive left-side group mascots — every word spells out a completely unique
-multi-colored monster parade!
+CineBadges — Theme #7: Monster Comic v3 (灵魂歪扭手写体 · 经典 Logo 怪兽化 · Signature 克制高级配色)
+Three strict art-direction pillars:
+  1. Authentic Image-2 (`font41`–`font82`) Crooked Angular Wire/Marker Typography:
+     - Sharp jagged elbows, kinked stems, slightly overshooting brush-pen joints,
+       alternating wild tilts & bouncing baselines, PLUS multiple hand-drawn variants
+       for common letters so repeated letters in the same word NEVER look cloned!
+  2. Signature-Grade Harmonious Brand & Semantic Palette:
+     - Zero clown-rainbow chaos! Every badge stays within its authentic cinema/brand
+       2-color harmony (Cinema Gold for 4K/IMAX, Dolby Crisp White + Violet, DTS Amber,
+       Blu-ray Sapphire, Netflix Crimson, Bilibili Pink, ViuTV White + Blue/Amber,
+       Prime Cyan, YouTube Red, iQIYI Green, etc.).
+  3. Bespoke Monsterized Classic Logos:
+     - Instead of generic filler mascots, the actual iconic logos (Dolby Double-D,
+       HDR Spectral Ribbon, DTS Acoustic Rings, Blu-ray Disc, REMUX Diamond, Bilibili TV,
+       Netflix N, Disney+ Star Arc, Prime Smile Arrow, YouTube Play Tooth, ViuTV Eyeball-i,
+       Youku >< Wink, TVB RGB Bars, Max/HBO O-Eye, Apple TV+ Bite, Codec Bug-Chip,
+       CC Subtitle Bubble) are themselves transformed into cheeky hand-inked monsters!
 """
 
 import os
@@ -17,769 +28,651 @@ from playwright.sync_api import sync_playwright
 from catalog import BADGES
 
 ROOT = Path(__file__).resolve().parent
-CANVAS_H = 210
+CANVAS_H = 196
 TARGET_H = 128
-
-INK = "#090B14"
+INK = "#07090F"
 
 # ---------------------------------------------------------------------------
-# Curated Per-Character Vibrant Monster Palette (36 distinct lively assignments
-# designed so common cinema words like 4K, HDR10+, ATMOS, DTS:X, HEVC, AV1,
-# DOLBY, VISION, BLU-RAY, WEB-DL, NETFLIX, VIUTV, FRDS, MKV, ASS, PGS, SRT
-# ALWAYS produce rich, joyful, zero-monotone color combinations!)
-# Format: (fill_top, fill_bot, accent_prop)
+# Authentic Image-2 (`font41`–`font82`) Jagged Crooked Hand-Inked Stroke Font!
+# Each char maps to a LIST of 1–3 slightly different wild crooked variants:
+#   (advance_w, [svg_path_d, ...])
+# Notice the authentic traits straight from font41..font82:
+#   - Kinked mid-stems (no straight boring verticals!)
+#   - Overshooting crossed joints (like fierce black-marker sketches!)
+#   - Sharp jagged angular bowls (crooked pentagons/hexagons, NEVER smooth circles!)
 # ---------------------------------------------------------------------------
-CHAR_COLORS = {
-    # Digits 0-9
-    "0": ("#C084FC", "#9333EA", "#FFE44D"),  # Electric Violet + Gold horn
-    "1": ("#4ADE80", "#10B981", "#FF4D94"),  # Neon Mint + Pink mohawk
-    "2": ("#38BDF8", "#0284C7", "#FFE44D"),  # Pop Sky Blue + Gold teeth
-    "3": ("#FB7185", "#E11D48", "#38F2FF"),  # Bubblegum Rose + Aqua tongue
-    "4": ("#FF9F1C", "#EA580C", "#FFE44D"),  # Electric Tangerine + Lightning Gold
-    "5": ("#FACC15", "#EAB308", "#FF4D94"),  # Acid Banana + Pink cap
-    "6": ("#2DD4BF", "#0D9488", "#FF7A1A"),  # Cyber Teal + Orange antenna
-    "7": ("#FF5CA8", "#DB2777", "#A3FF12"),  # Hot Magenta + Slime fins
-    "8": ("#818CF8", "#4F46E5", "#FFE44D"),  # Indigo Pop + Gold feelers
-    "9": ("#A3FF12", "#22C55E", "#FF4D94"),  # Toxic Slime + Pink tail
-    # Letters A-Z
-    "A": ("#FF5E7E", "#E11D48", "#FFE44D"),  # Punchy Coral-Red + Gold horns
-    "B": ("#38BDF8", "#2563EB", "#FFE44D"),  # Electric Cobalt + Gold fin
-    "C": ("#A3FF12", "#16A34A", "#FF4D94"),  # Slime Chomper + Pink accent
-    "D": ("#00E5FF", "#0284C7", "#FFE44D"),  # Laser Cyan + Gold horn
-    "E": ("#60A5FA", "#3B82F6", "#A3FF12"),  # Bright Azure + Lime claws
-    "F": ("#2DD4BF", "#0D9488", "#FF4D94"),  # Aqua Imp + Pink tongue
-    "G": ("#4ADE80", "#15803D", "#FF9F1C"),  # Emerald Gator + Orange eye
-    "H": ("#FF4D94", "#BE185D", "#FFE44D"),  # Bubblegum Pink + Gold horns
-    "I": ("#FFE44D", "#F59E0B", "#00E5FF"),  # Electric Yellow + Cyan tuft
-    "J": ("#C084FC", "#7E22CE", "#A3FF12"),  # Grape Slime + Lime drip
-    "K": ("#A3FF12", "#10B981", "#FF4D94"),  # Electric Lime + Pink spark
-    "L": ("#FDE047", "#EAB308", "#FF5E7E"),  # Canary Yellow + Coral boots
-    "M": ("#F59E0B", "#D97706", "#38F2FF"),  # Amber Bat + Cyan eyes
-    "N": ("#FF2E4C", "#B91C1C", "#FFE44D"),  # Crimson Devil-N + Gold horns
-    "O": ("#E879F9", "#A21CAF", "#FFE44D"),  # Orchid Ring + Gold rim
-    "P": ("#FB923C", "#EA580C", "#38F2FF"),  # Tangerine Cyclops + Cyan crown
-    "Q": ("#34D399", "#059669", "#FF4D94"),  # Mint Devil-Tail + Pink tip
-    "R": ("#FFE066", "#F59E0B", "#FF4D94"),  # Solar Gold Dino + Pink spikes
-    "S": ("#22D3EE", "#0891B2", "#FF4D94"),  # Cyber Snake + Pink forked tongue
-    "T": ("#38F2FF", "#0284C7", "#FFE44D"),  # Hammerhead Aqua + Gold grin
-    "U": ("#A78BFA", "#6D28D9", "#A3FF12"),  # Lavender Bucket + Slime horns
-    "V": ("#FF8C1A", "#DC2626", "#FFE44D"),  # Flame Alien + Gold antennae
-    "W": ("#F472B6", "#DB2777", "#FFE44D"),  # Flamingo Mega-W + Gold crown
-    "X": ("#A3FF12", "#65A30D", "#FF4D94"),  # Acid Ninja-X + Pink mask
-    "Y": ("#38BDF8", "#6366F1", "#FFE44D"),  # Sky Stalk-Y + Gold eyes
-    "Z": ("#FFE44D", "#EA580C", "#38F2FF"),  # Zap-Bolt Z + Cyan spark
-    # Punctuation mini-critters
-    "+": ("#FF4D94", "#F59E0B", "#FFE44D"),
-    "-": ("#FFE44D", "#FB923C", "#FFFFFF"),
-    ":": ("#38F2FF", "#A855F7", "#FFE44D"),
-    ".": ("#A3FF12", "#22C55E", "#FFFFFF"),
-    "/": ("#FB7185", "#F43F5E", "#FFE44D"),
-    "&": ("#C084FC", "#EC4899", "#FFE44D"),
-    "'": ("#FFE44D", "#F97316", "#FFFFFF"),
+CROOKED_VARIANTS = {
+    "A": [
+        (42, ["M 5 55 L 17 26 L 23 5 L 30 31 L 39 54", "M 8 38 L 22 33 L 38 35"]),
+        (42, ["M 7 54 L 19 8 L 25 14 L 36 55", "M 10 34 L 35 39"]),
+    ],
+    "B": [
+        (40, ["M 9 56 L 12 29 L 10 6", "M 7 10 L 29 7 L 35 19 L 21 30 L 37 38 L 30 53 L 7 52"]),
+    ],
+    "C": [
+        (38, ["M 35 15 L 22 6 L 9 19 L 11 38 L 7 47 L 20 55 L 36 45"]),
+    ],
+    "D": [
+        (42, ["M 10 56 L 8 30 L 12 6", "M 7 10 L 28 11 L 38 25 L 33 45 L 18 54 L 6 52"]),
+        (42, ["M 11 55 L 10 7", "M 8 11 L 31 8 L 36 29 L 26 53 L 8 51"]),
+    ],
+    "E": [
+        (38, ["M 35 8 L 11 11 L 13 31 L 8 53 L 36 49", "M 8 31 L 31 27"]),
+        (38, ["M 34 11 L 9 8 L 11 54 L 35 51", "M 10 29 L 29 33"]),
+    ],
+    "F": [
+        (36, ["M 35 8 L 11 11 L 13 30 L 9 55", "M 7 31 L 30 27"]),
+    ],
+    "G": [
+        (42, ["M 35 15 L 20 6 L 8 20 L 10 44 L 22 55 L 36 47 L 35 29 L 21 32"]),
+    ],
+    "H": [
+        (42, ["M 10 6 L 12 31 L 8 55", "M 34 8 L 32 33 L 36 54", "M 6 33 L 23 28 L 38 30"]),
+    ],
+    "I": [
+        (24, ["M 5 11 L 20 7", "M 13 6 L 10 31 L 13 55", "M 5 54 L 20 50"]),
+        (24, ["M 6 9 L 19 12", "M 11 8 L 14 33 L 10 54", "M 6 51 L 20 54"]),
+    ],
+    "J": [
+        (34, ["M 26 7 L 28 38 L 22 54 L 11 52 L 6 41"]),
+    ],
+    "K": [
+        (42, ["M 10 6 L 12 30 L 9 55", "M 36 8 L 20 24 L 8 33 L 24 41 L 37 54"]),
+    ],
+    "L": [
+        (36, ["M 12 6 L 9 32 L 10 53 L 35 49"]),
+        (36, ["M 10 8 L 13 52 L 34 54"]),
+    ],
+    "M": [
+        # Directly echoing font47 & font48!
+        (50, ["M 6 55 L 11 8 L 23 41 L 34 7 L 40 31 L 45 54"]),
+        (50, ["M 8 54 L 9 10 L 25 36 L 37 9 L 43 55"]),
+    ],
+    "N": [
+        # Directly echoing font41, font42 & font44!
+        (44, ["M 9 55 L 11 7 L 23 30 L 34 53 L 37 6"]),
+        (44, ["M 8 53 L 13 9 L 33 50 L 35 8"]),
+    ],
+    "O": [
+        # Directly echoing font49!
+        (42, ["M 21 6 L 35 14 L 38 34 L 27 54 L 12 49 L 7 25 L 19 8"]),
+        (42, ["M 18 7 L 36 16 L 33 44 L 20 55 L 8 42 L 11 16 L 23 6"]),
+    ],
+    "P": [
+        # Directly echoing font50 & font51!
+        (40, ["M 11 56 L 9 31 L 12 6", "M 7 11 L 32 8 L 36 24 L 22 34 L 8 29"]),
+        (40, ["M 10 55 L 12 8 L 34 12 L 31 27 L 8 31"]),
+    ],
+    "Q": [
+        # Directly echoing font63!
+        (44, ["M 20 7 L 35 15 L 36 37 L 24 53 L 9 46 L 8 22 L 21 7", "M 24 36 L 40 56"]),
+    ],
+    "R": [
+        # Directly echoing font53, font55 & font61!
+        (42, ["M 10 55 L 12 7", "M 7 11 L 32 9 L 36 22 L 21 32 L 8 29", "M 19 29 L 37 54"]),
+        (42, ["M 11 54 L 9 8 L 31 11 L 34 25 L 11 30", "M 22 28 L 34 45 L 38 55"]),
+    ],
+    "S": [
+        # Directly echoing font57 & font60!
+        (38, ["M 34 11 L 16 7 L 8 20 L 17 31 L 34 36 L 28 51 L 12 54 L 6 44"]),
+        (38, ["M 32 13 L 19 6 L 10 17 L 32 37 L 25 53 L 8 49"]),
+    ],
+    "T": [
+        # Directly echoing font64!
+        (38, ["M 5 12 L 22 9 L 36 7", "M 21 8 L 19 32 L 21 55"]),
+        (38, ["M 6 9 L 35 12", "M 20 9 L 17 55"]),
+    ],
+    "U": [
+        # Directly echoing font66 & font69!
+        (42, ["M 8 8 L 12 45 L 24 54 L 35 44 L 34 6"]),
+        (42, ["M 10 7 L 9 42 L 21 55 L 33 48 L 36 9"]),
+    ],
+    "V": [
+        # Directly echoing font67 & font68!
+        (42, ["M 6 9 L 16 33 L 22 54 L 30 28 L 37 7"]),
+        (42, ["M 8 7 L 21 53 L 35 9"]),
+    ],
+    "W": [
+        # Directly echoing font70, font73 & font74!
+        (52, ["M 6 8 L 14 54 L 26 23 L 36 53 L 47 7"]),
+        (52, ["M 7 10 L 16 53 L 27 26 L 38 54 L 46 9"]),
+    ],
+    "X": [
+        # Directly echoing font75!
+        (42, ["M 7 9 L 22 30 L 37 54", "M 36 8 L 19 33 L 6 53"]),
+    ],
+    "Y": [
+        # Directly echoing font78 & font82!
+        (40, ["M 6 8 L 21 31 L 36 7", "M 21 30 L 18 44 L 20 55"]),
+        (40, ["M 8 7 L 20 33 L 34 9", "M 20 31 L 17 55"]),
+    ],
+    "Z": [
+        (38, ["M 6 12 L 35 7 L 21 31 L 7 52 L 36 49"]),
+    ],
+    "0": [
+        (40, ["M 19 6 L 34 15 L 35 42 L 22 55 L 9 45 L 7 18 L 20 7", "M 13 40 L 29 19"]),
+    ],
+    "1": [
+        (28, ["M 8 19 L 20 6 L 18 32 L 19 54", "M 7 54 L 26 51"]),
+    ],
+    "2": [
+        (38, ["M 7 19 L 19 7 L 34 14 L 31 28 L 8 53 L 36 50"]),
+    ],
+    "3": [
+        (38, ["M 8 12 L 27 7 L 35 18 L 18 29 L 35 38 L 28 53 L 8 50"]),
+    ],
+    "4": [
+        (42, ["M 29 55 L 31 6 L 6 38 L 38 33"]),
+    ],
+    "5": [
+        (38, ["M 34 8 L 11 9 L 9 30 L 28 26 L 36 39 L 27 53 L 8 50"]),
+    ],
+    "6": [
+        (40, ["M 32 8 L 16 11 L 8 29 L 10 48 L 23 55 L 35 43 L 31 30 L 11 32"]),
+    ],
+    "7": [
+        (38, ["M 6 11 L 36 7 L 25 32 L 14 55"]),
+    ],
+    "8": [
+        (40, ["M 19 6 L 33 13 L 29 27 L 13 30 L 8 17 L 20 7", "M 14 29 L 34 36 L 32 50 L 19 55 L 8 46 L 10 34"]),
+    ],
+    "9": [
+        (40, ["M 11 52 L 27 52 L 35 33 L 32 12 L 19 6 L 8 16 L 11 30 L 32 28"]),
+    ],
+    "+": [(34, ["M 18 14 L 16 46", "M 4 32 L 31 28"])],
+    "-": [(26, ["M 4 32 L 23 28"])],
+    ":": [(18, ["M 8 18 L 11 22", "M 7 41 L 11 45"])],
+    ".": [(16, ["M 6 47 L 10 51"])],
+    "/": [(28, ["M 23 6 L 5 55"])],
+    "&": [(42, ["M 34 50 L 11 24 L 16 9 L 29 11 L 25 24 L 8 39 L 15 53 L 30 48 L 37 33"])],
+    "'": [(14, ["M 8 8 L 5 21"])],
+    " ": [(22, [])],
 }
-
-CJK_PALETTE = [
-    ("#FFE44D", "#F59E0B", "#00E5FF"),
-    ("#FF5CA8", "#E11D48", "#FFE44D"),
-    ("#38F2FF", "#2563EB", "#A3FF12"),
-    ("#A3FF12", "#16A34A", "#FF4D94"),
-    ("#C084FC", "#7C3AED", "#FFE44D"),
-    ("#FF9F1C", "#EA580C", "#38F2FF"),
-    ("#2DD4BF", "#0D9488", "#FF5CA8"),
-    ("#FB7185", "#F43F5E", "#FFE44D"),
-]
-
-
-def _eye(cx, cy, r=6.2, px_off=1.2, py_off=0.0):
-    """Crisp cartoon googly eye (white sclera, thick ink ring, dark pupil, bright glint)."""
-    pr = max(2.2, r * 0.44)
-    return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>'
-        f'<circle cx="{cx + px_off:.1f}" cy="{cy + py_off:.1f}" r="{pr:.1f}" fill="{INK}"/>'
-        f'<circle cx="{cx + px_off + 1.0:.1f}" cy="{cy + py_off - 1.2:.1f}" r="{max(1.0, pr*0.38):.1f}" fill="#FFFFFF"/>'
-    )
-
-
-def _glint(d):
-    """Crisp glossy vinyl comic edge highlight."""
-    return f'<path d="{d}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.62"/>'
-
-
-# ---------------------------------------------------------------------------
-# ALL 36 BESPOKE CROOKED ANGULAR MONSTER GLYPHS (0-9, A-Z) + SYMBOLS
-# Canvas box per glyph: x in [0..adv], y in [0..84] (main body roughly y=14..74,
-# top horns/antennae extend into y=2..16, tails/feet extend to y=74..82!)
-# Returns (advance_width, body_svg_with_fill_placeholder, extras_svg_over_body)
-# Using {FILL} and {ACC} placeholders so each character gets its unique gradient!
-# ---------------------------------------------------------------------------
-def build_monster_glyph(ch: str, fill_ref: str, acc: str):
-    c = ch.upper()
-    F = fill_ref
-    A = acc
-    S = f'stroke="{INK}" stroke-width="4.4" stroke-linejoin="miter" paint-order="stroke fill"'
-    SH = f'stroke="{INK}" stroke-width="5.2" stroke-linejoin="miter" paint-order="stroke fill"'
-    # Hole color matches dark card void cleanly while keeping dark ink rim!
-    HOLE = "#10131D"
-
-    # ============================== DIGITS 0-9 ==============================
-    if c == "0":
-        # Cyclops Donut Monster — crooked angular ring + giant cyclops eyeball inside + top horn!
-        body = f'''
-          <polygon points="22,15 31,1 40,15" fill="{A}" {SH}/>
-          <polygon points="16,14 45,12 56,34 51,67 30,75 9,64 6,31" fill="{F}" {S}/>
-          <polygon points="21,28 40,27 42,57 22,59" fill="{HOLE}" stroke="{INK}" stroke-width="3.6"/>
-        '''
-        extras = (
-            _eye(31, 43, 8.2, 1.5, -0.5)
-            + f'<path d="M21 63 L31 67 L42 62" stroke="{INK}" stroke-width="3.4" fill="none"/>'
-            + _glint("M14 28 L19 19 L35 18")
-        )
-        return 62, body, extras
-
-    if c == "1":
-        # Spiky Mohawk Stick Monster — crooked tall pillar + jagged mohawk + googly eyes + cheeky fang!
-        body = f'''
-          <polygon points="17,16 14,1 26,11 35,0 41,15" fill="{A}" {SH}/>
-          <polygon points="9,26 26,12 41,14 38,63 49,62 48,74 9,75 10,63 21,63 23,31 11,36" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(26, 26, 5.5, 1.2)
-            + _eye(36, 25, 4.5, -0.8)
-            + f'<path d="M23 42 L35 40" stroke="{INK}" stroke-width="3.2"/>'
-            + f'<polygon points="28,42 31,49 34,41" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M28 19 L27 56")
-        )
-        return 54, body, extras
-
-    if c == "2":
-        # Swan-Neck Chomp Monster — crooked angular 2 + googly eyes on crest + chomping teeth on base!
-        body = f'''
-          <polygon points="8,28 19,12 45,13 54,28 46,44 26,60 54,58 55,74 7,74 8,60 35,38 38,26 24,25 18,34" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(27, 21, 5.4, 1.2)
-            + _eye(40, 21, 4.4, -0.8)
-            + f'<polygon points="26,60 30,68 34,60" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + f'<polygon points="39,59 43,67 47,59" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M19 18 L39 18")
-        )
-        return 60, body, extras
-
-    if c == "3":
-        # Twin-Belly Grin Monster — crooked angular 3 + mismatched eyes + cheeky cyan tongue peeking out!
-        body = f'''
-          <polygon points="10,14 47,12 55,27 41,42 56,55 46,74 9,73 10,59 37,60 39,51 22,47 22,36 37,34 38,25 11,26" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(34, 21, 5.5, 1.2)
-            + _eye(45, 22, 4.2, -0.6)
-            + f'<path d="M16 49 L27 48 L26 60 L15 58 Z" fill="{A}" {SH}/>'
-            + _glint("M16 18 L41 17")
-        )
-        return 61, body, extras
-
-    if c == "4":
-        # Lightning-Horned Triangle Monster — plump bright lightning horn on peak + staring eye inside 4 + side fang!
-        body = f'''
-          <polygon points="32,14 43,0 41,10 53,5 44,18" fill="{A}" {SH}/>
-          <polygon points="33,12 48,14 46,47 56,46 55,59 46,59 45,74 30,75 31,59 5,60 6,46" fill="{F}" {S}/>
-          <polygon points="21,47 33,28 32,47" fill="{HOLE}" stroke="{INK}" stroke-width="3.2"/>
-        '''
-        extras = (
-            _eye(39, 34, 6.2, -1.2)
-            + f'<polygon points="17,59 21,67 25,59" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>'
-            + _glint("M14 48 L33 21")
-        )
-        return 61, body, extras
-
-    if c == "5":
-        # Grumpy Cap Monster — crooked angular 5 + fierce cute eyes under roof + spiky chin teeth!
-        body = f'''
-          <polygon points="40,13 52,1 55,16" fill="{A}" {SH}/>
-          <polygon points="12,13 51,11 50,24 25,25 23,36 47,36 55,52 46,74 9,73 11,59 38,60 40,49 10,48" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(23, 39, 5.6, 1.2)
-            + _eye(36, 40, 4.6, -0.8)
-            + f'<polygon points="22,60 26,68 30,60" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M17 18 L43 17")
-        )
-        return 60, body, extras
-
-    if c == "6":
-        # Chubby Belly Cyclops — curly top antenna + crooked 6 + giant goofy eyeball in lower belly!
-        body = f'''
-          <path d="M40 13 L48 3 L54 9" stroke="{A}" stroke-width="5" fill="none" stroke-linecap="square"/>
-          <polygon points="44,12 18,14 7,39 10,67 31,75 53,66 54,43 34,37 22,42 26,26 45,24" fill="{F}" {S}/>
-          <polygon points="22,50 40,49 41,62 23,63" fill="{HOLE}" stroke="{INK}" stroke-width="3.2"/>
-        '''
-        extras = (
-            _eye(32, 55, 7.6, 1.4)
-            + _glint("M15 36 L22 20 L39 18")
-        )
-        return 60, body, extras
-
-    if c == "7":
-        # Shark-Jaw Boomerang Monster — crooked 7 + slanted shark eyes + sharp teeth under top bar!
-        body = f'''
-          <polygon points="7,14 55,11 54,25 32,75 16,74 36,27 8,28" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(25, 20, 5.2, 1.2)
-            + _eye(39, 19, 4.4, -0.8)
-            + f'<polygon points="15,28 19,36 23,28" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + f'<polygon points="24,27 28,35 32,27" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M13 19 L46 17")
-        )
-        return 60, body, extras
-
-    if c == "8":
-        # Twin-Stack Bug Monster — antennae + crooked 8 + twin eyes in top loop + zig-zag grin in bottom!
-        body = f'''
-          <path d="M21 13 L14 3 M41 13 L49 3" stroke="{A}" stroke-width="4.8" fill="none"/>
-          <polygon points="17,13 44,12 52,29 44,42 55,56 46,74 16,75 7,57 17,43 9,29" fill="{F}" {S}/>
-          <polygon points="22,23 39,23 38,35 23,35" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-          <polygon points="21,50 41,49 40,63 22,63" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(24, 28, 5.8, 1.2)
-            + _eye(39, 27, 4.8, -0.8)
-            + f'<path d="M20 56 L27 52 L34 59 L42 54" stroke="{A}" stroke-width="3.6" fill="none"/>'
-            + _glint("M15 24 L21 17")
-        )
-        return 60, body, extras
-
-    if c == "9":
-        # Big-Head Tadpole Monster — giant staring eye in top head + spiky tail curl at bottom!
-        body = f'''
-          <polygon points="16,13 45,12 55,33 48,66 20,75 11,64 36,61 40,46 17,48 7,33" fill="{F}" {S}/>
-          <polygon points="20,23 39,23 39,37 21,37" fill="{HOLE}" stroke="{INK}" stroke-width="3.2"/>
-          <polygon points="13,65 5,74 19,73" fill="{A}" {S}/>
-        '''
-        extras = (
-            _eye(30, 30, 7.6, 1.4)
-            + _glint("M15 22 L23 17 L40 17")
-        )
-        return 60, body, extras
-
-    # ============================== LETTERS A-Z ==============================
-    if c == "A":
-        # Pointy-Eared Pyramid Monster — bright plump devil horns at peak + wide peeking eyes + fang triangle!
-        body = f'''
-          <polygon points="19,18 11,1 30,13" fill="{A}" {SH}/>
-          <polygon points="43,17 52,0 33,13" fill="{A}" {SH}/>
-          <polygon points="31,11 58,73 41,75 37,61 23,62 19,75 4,73" fill="{F}" {S}/>
-          <polygon points="31,32 37,49 24,49" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(25, 31, 5.5, 1.2)
-            + _eye(38, 30, 4.6, -0.8)
-            + f'<polygon points="26,61 30,69 34,61" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>'
-            + _glint("M14 58 L28 21")
-        )
-        return 62, body, extras
-
-    if c == "B":
-        # Chubby Twin-Tooth Monster — spiky back fin + crooked B + eyes in upper bump + fang grin in lower!
-        body = f'''
-          <polygon points="9,24 2,17 10,33 2,42 10,50" fill="{A}" {S}/>
-          <polygon points="10,13 43,12 52,26 42,41 55,55 46,74 9,74" fill="{F}" {S}/>
-          <polygon points="24,23 37,24 36,35 24,35" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-          <polygon points="24,49 40,49 39,62 24,62" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(26, 26, 5.6, 1.2)
-            + _eye(38, 25, 4.6, -0.8)
-            + f'<polygon points="28,49 32,57 36,49" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M16 20 L16 62")
-        )
-        return 60, body, extras
-
-    if c == "C":
-        # Pac-Chomper Jaw Monster — wide open crooked C-jaw lined with sharp shark fangs + peeking eyes!
-        body = f'''
-          <polygon points="53,23 39,11 14,15 5,42 15,72 42,75 54,60 41,53 33,60 22,57 20,30 33,25 41,32" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(25, 22, 5.8, 1.4)
-            + _eye(37, 20, 4.5, -0.6)
-            + f'<polygon points="35,28 38,37 43,31" fill="#FFFFFF" stroke="{INK}" stroke-width="2.1"/>'
-            + f'<polygon points="34,58 39,49 43,56" fill="#FFFFFF" stroke="{INK}" stroke-width="2.1"/>'
-            + _glint("M13 38 L18 22")
-        )
-        return 59, body, extras
-
-    if c == "D":
-        # Round-Bellied Horned Monster — crooked D + plump top devil horn + cheerful cyclops eye in belly!
-        body = f'''
-          <polygon points="13,15 8,0 28,13" fill="{A}" {SH}/>
-          <polygon points="9,13 39,12 56,33 52,63 36,74 8,74" fill="{F}" {S}/>
-          <polygon points="24,27 39,29 41,56 24,59" fill="{HOLE}" stroke="{INK}" stroke-width="3.2"/>
-        '''
-        extras = (
-            _eye(33, 41, 7.6, 1.4)
-            + f'<path d="M23 63 L33 67 L43 62" stroke="{INK}" stroke-width="3.2" fill="none"/>'
-            + _glint("M16 21 L16 62")
-        )
-        return 61, body, extras
-
-    if c == "E":
-        # Three-Claw Comb Monster — crooked E + eyes on spine + sharp claw-tips on the 3 bars!
-        body = f'''
-          <polygon points="9,13 52,11 50,25 25,26 25,36 46,35 45,48 25,49 25,60 52,59 51,74 8,74" fill="{F}" {S}/>
-          <polygon points="50,14 58,18 49,23" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-          <polygon points="45,38 53,41 44,46" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-          <polygon points="50,62 58,66 49,71" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-        '''
-        extras = (
-            _eye(19, 28, 5.4, 1.2)
-            + _eye(19, 43, 4.5, 1.0)
-            + _glint("M16 19 L43 17")
-        )
-        return 60, body, extras
-
-    if c == "F":
-        # Flag-Tongue Imp — crooked F + googly eyes + cheeky pink wiggly tongue off middle bar!
-        body = f'''
-          <polygon points="9,13 52,11 50,26 25,27 25,37 45,36 44,50 25,51 24,74 8,74" fill="{F}" {S}/>
-          <path d="M43 40 L55 42 L53 53 L43 49 Z" fill="{A}" stroke="{INK}" stroke-width="3.2"/>
-        '''
-        extras = (
-            _eye(22, 22, 5.6, 1.2)
-            + _eye(35, 21, 4.6, -0.8)
-            + _glint("M16 20 L16 63")
-        )
-        return 58, body, extras
-
-    if c == "G":
-        # Biting Gator Monster — crooked G + peeking eye on top arch + biting fang on inward bar!
-        body = f'''
-          <polygon points="53,23 39,11 14,15 5,43 15,72 47,74 55,44 33,43 32,55 40,56 38,61 21,60 20,30 35,24 43,31" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(24, 22, 5.8, 1.4)
-            + _eye(37, 21, 4.5, -0.6)
-            + f'<polygon points="36,43 40,51 44,43" fill="#FFFFFF" stroke="{INK}" stroke-width="2.1"/>'
-            + _glint("M13 39 L18 22")
-        )
-        return 60, body, extras
-
-    if c == "H":
-        # Twin-Tower Bridge Monster — plump bright horns on both pillars + mismatched pillar eyes + stitched bridge grin!
-        body = f'''
-          <polygon points="11,14 9,0 25,13" fill="{A}" {SH}/>
-          <polygon points="51,14 55,0 38,13" fill="{A}" {SH}/>
-          <polygon points="8,13 24,12 24,35 40,34 40,12 56,14 55,74 39,75 40,49 24,50 23,74 7,73" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(16, 26, 5.8, 1.2)
-            + _eye(48, 25, 4.8, -1.0)
-            + f'<path d="M22 43 L28 40 L33 45 L41 41" stroke="{INK}" stroke-width="3.2" fill="none"/>'
-            + _glint("M15 36 L15 64")
-        )
-        return 62, body, extras
-
-    if c == "I":
-        # Totem Cyclops Pillar — bright spiky hair tuft + wobbly crooked I + giant center cyclops eye!
-        body = f'''
-          <polygon points="13,14 10,1 21,9 29,0 33,14" fill="{A}" {SH}/>
-          <polygon points="7,13 37,11 36,24 29,25 29,61 37,61 36,74 6,75 7,62 15,61 15,25 7,25" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(22, 42, 7.2, 1.0)
-            + _glint("M12 18 L30 17")
-        )
-        return 43, body, extras
-
-    if c == "J":
-        # Hook-Tail Slime Monster — crooked J + googly eyes + slime drip blob at bottom hook!
-        body = f'''
-          <polygon points="26,13 48,11 46,60 33,75 12,73 6,56 19,51 23,60 32,58 33,25 24,25" fill="{F}" {S}/>
-          <polygon points="16,72 13,82 23,74" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-        '''
-        extras = (
-            _eye(34, 24, 5.6, -1.0)
-            + _eye(43, 25, 4.4, -0.8)
-            + _glint("M38 32 L38 56")
-        )
-        return 53, body, extras
-
-    if c == "K":
-        # Kick-Boxing Spiky Monster — crooked K + angry-cute eyes + comic star kick!
-        body = f'''
-          <polygon points="8,13 24,12 24,35 42,12 56,16 37,41 58,72 41,75 24,49 23,74 7,74" fill="{F}" {S}/>
-          <polygon points="52,4 54,10 60,12 54,14 52,20 50,14 44,12 50,10" fill="{A}" stroke="{INK}" stroke-width="2.2"/>
-        '''
-        extras = (
-            _eye(17, 26, 5.6, 1.4)
-            + _eye(17, 41, 4.5, 1.2)
-            + _glint("M15 50 L15 65")
-        )
-        return 62, body, extras
-
-    if c == "L":
-        # Boot-Foot Monster — long wobbly neck + top eyes + chunky claw toes at bottom-right!
-        body = f'''
-          <polygon points="9,12 26,13 25,58 53,56 54,74 8,74" fill="{F}" {S}/>
-          <polygon points="52,58 60,61 52,65" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-          <polygon points="52,66 60,70 51,73" fill="{A}" stroke="{INK}" stroke-width="2.6"/>
-        '''
-        extras = (
-            _eye(17, 24, 5.8, 1.4)
-            + _eye(18, 38, 4.6, 1.2)
-            + f'<path d="M24 65 L39 64" stroke="{INK}" stroke-width="3.2"/>'
-            + _glint("M15 44 L15 65")
-        )
-        return 60, body, extras
-
-    if c == "M":
-        # Twin-Horned Bat Monster — crooked wide M + eyes on both peaks + vampire fangs on middle V!
-        body = f'''
-          <polygon points="6,74 10,12 24,13 35,38 46,12 60,14 64,74 49,75 48,37 35,58 22,38 20,74" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(18, 25, 5.4, 1.2)
-            + _eye(52, 24, 5.0, -1.0)
-            + f'<polygon points="30,49 33,59 36,51" fill="#FFFFFF" stroke="{INK}" stroke-width="2.1"/>'
-            + f'<polygon points="36,50 40,59 42,48" fill="#FFFFFF" stroke="{INK}" stroke-width="2.1"/>'
-            + _glint("M14 45 L14 66")
-        )
-        return 68, body, extras
-
-    if c == "N":
-        # Devil-Horned Zigzag Monster — plump bright devil horns on both peaks + sneaky eyes + crooked bold N!
-        body = f'''
-          <polygon points="11,15 5,0 25,13" fill="{A}" {SH}/>
-          <polygon points="51,15 58,0 38,13" fill="{A}" {SH}/>
-          <polygon points="8,74 10,12 25,13 42,46 42,12 56,14 55,74 41,75 23,41 22,74" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(18, 26, 5.6, 1.4)
-            + _eye(48, 26, 4.8, -1.0)
-            + _glint("M15 44 L15 65")
-        )
-        return 62, body, extras
-
-    if c == "O":
-        # Big-Mouth Ring Monster — chunky crooked polygon O + two eyes on top rim + fang inside mouth!
-        body = f'''
-          <polygon points="29,11 51,18 58,43 49,68 27,75 9,64 6,36 14,17" fill="{F}" {S}/>
-          <polygon points="22,33 41,32 42,56 23,58" fill="{HOLE}" stroke="{INK}" stroke-width="3.4"/>
-        '''
-        extras = (
-            _eye(24, 21, 5.8, 1.2)
-            + _eye(39, 20, 4.8, -0.8)
-            + f'<polygon points="26,33 30,42 34,33" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>'
-            + f'<polygon points="34,56 38,48 41,56" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>'
-            + _glint("M13 38 L17 24")
-        )
-        return 63, body, extras
-
-    if c == "P":
-        # Lollipop-Head Cyclops — tiny crooked crown + crooked P + giant eye in upper loop!
-        body = f'''
-          <polygon points="21,12 24,2 32,9 39,2 42,13" fill="{A}" {S}/>
-          <polygon points="9,74 10,13 44,12 54,28 45,49 25,49 24,74" fill="{F}" {S}/>
-          <polygon points="24,24 39,25 38,37 24,38" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(33, 30, 7.2, 1.2)
-            + _glint("M16 22 L16 64")
-        )
-        return 59, body, extras
-
-    if c == "Q":
-        # Devil-Tail Ring Monster — crooked O body + sharp arrow-tipped devil tail bottom-right!
-        body = f'''
-          <polygon points="28,11 50,18 57,43 47,68 26,74 9,63 6,35 14,17" fill="{F}" {S}/>
-          <polygon points="22,31 40,31 40,54 22,55" fill="{HOLE}" stroke="{INK}" stroke-width="3.4"/>
-          <path d="M39 54 L54 70" stroke="{INK}" stroke-width="9" stroke-linecap="square"/>
-          <path d="M39 54 L54 70" stroke="{A}" stroke-width="4.5" stroke-linecap="square"/>
-          <polygon points="50,74 62,76 58,64" fill="{A}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(24, 22, 5.6, 1.2)
-            + _eye(39, 21, 4.6, -0.8)
-            + _glint("M14 38 L17 24")
-        )
-        return 65, body, extras
-
-    if c == "R":
-        # Strutting Dino-Leg Monster — spiky dorsal fins + eye inside loop + kicking monster leg!
-        body = f'''
-          <polygon points="10,22 2,16 10,32 2,40 10,48" fill="{A}" {S}/>
-          <polygon points="9,74 10,13 44,12 54,28 42,46 57,72 41,75 28,49 24,49 24,74" fill="{F}" {S}/>
-          <polygon points="24,24 38,24 38,36 24,36" fill="{HOLE}" stroke="{INK}" stroke-width="3"/>
-        '''
-        extras = (
-            _eye(32, 29, 6.8, 1.4)
-            + _glint("M16 22 L16 64")
-        )
-        return 61, body, extras
-
-    if c == "S":
-        # Slithering Fang-Snake Monster — crooked lightning S + eyes on top hood + forked pink tongue!
-        body = f'''
-          <polygon points="49,17 26,11 8,24 14,43 39,50 37,59 12,58 9,71 37,75 55,61 49,40 24,33 25,24 47,26" fill="{F}" {S}/>
-          <path d="M47 21 L57 17 M53 19 L59 23" stroke="{A}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-        '''
-        extras = (
-            _eye(22, 21, 5.4, 1.4)
-            + _eye(34, 19, 4.4, -0.6)
-            + _glint("M16 32 L40 42")
-        )
-        return 60, body, extras
-
-    if c == "T":
-        # Hammerhead Shark Monster — wide crooked T-bar with eyes on LEFT & RIGHT hammer tips + grin!
-        body = f'''
-          <polygon points="5,14 58,11 56,28 39,28 38,74 22,75 24,28 6,29" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(14, 20, 5.5, 1.2)
-            + _eye(49, 19, 5.2, -1.2)
-            + f'<path d="M24 36 L31 40 L38 35" stroke="{INK}" stroke-width="3.4" fill="none"/>'
-            + f'<polygon points="28,38 31,45 34,37" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>'
-            + _glint("M28 45 L28 66")
-        )
-        return 62, body, extras
-
-    if c == "U":
-        # Smiling Bucket Monster — plump bright twin horns on U tips + googly eyes + goofy stitched smile on bottom!
-        body = f'''
-          <polygon points="11,15 5,0 24,13" fill="{A}" {SH}/>
-          <polygon points="50,15 58,0 39,13" fill="{A}" {SH}/>
-          <polygon points="8,13 24,13 24,55 39,55 40,12 56,14 53,67 32,75 10,67" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(17, 29, 5.6, 1.2)
-            + _eye(47, 28, 4.8, -1.0)
-            + f'<path d="M20 64 L31 68 L44 63" stroke="{INK}" stroke-width="3.4" fill="none"/>'
-            + _glint("M14 40 L15 60")
-        )
-        return 62, body, extras
-
-    if c == "V":
-        # Pointy-Chin Alien Monster — twin alien antennae + crooked sharp V + eyes + tiny chin fang!
-        body = f'''
-          <path d="M16 13 L10 3 M48 13 L55 3" stroke="{A}" stroke-width="4.8" fill="none"/>
-          <circle cx="10" cy="3" r="3.5" fill="{A}" stroke="{INK}" stroke-width="2.2"/>
-          <circle cx="55" cy="3" r="3.5" fill="{A}" stroke="{INK}" stroke-width="2.2"/>
-          <polygon points="6,14 23,13 33,51 43,12 59,15 39,74 25,74" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(18, 25, 5.5, 1.4)
-            + _eye(47, 24, 4.8, -1.2)
-            + _glint("M16 36 L28 65")
-        )
-        return 63, body, extras
-
-    if c == "W":
-        # Crown-Spiked Mega Monster — wide jagged W + eyes + grinning jagged bottom!
-        body = f'''
-          <polygon points="5,14 20,13 25,49 34,25 43,25 51,49 56,12 71,15 58,74 44,74 37,49 30,74 16,74" fill="{F}" {S}/>
-          <polygon points="32,24 38,11 44,24" fill="{A}" {S}/>
-        '''
-        extras = (
-            _eye(22, 57, 5.4, 1.2)
-            + _eye(52, 57, 4.8, -1.0)
-            + _glint("M12 22 L19 52")
-        )
-        return 74, body, extras
-
-    if c == "X":
-        # Crossbones Ninja Monster — wild crooked X + mismatched eyes right at intersection!
-        body = f'''
-          <polygon points="8,14 24,11 33,31 44,12 59,16 42,43 59,72 42,75 32,53 21,74 6,71 23,43" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(27, 42, 5.6, 1.0)
-            + _eye(39, 41, 4.6, -1.0)
-            + f'<path d="M27 52 L38 51" stroke="{A}" stroke-width="3.6"/>'
-            + _glint("M15 20 L27 36")
-        )
-        return 63, body, extras
-
-    if c == "Y":
-        # Slingshot Stalk-Eye Monster — crooked Y with big googly eyeballs perched on BOTH top branches!
-        body = f'''
-          <polygon points="7,14 23,12 32,34 42,12 57,15 39,48 38,74 23,75 24,48" fill="{F}" {S}/>
-        '''
-        extras = (
-            _eye(16, 16, 6.4, 1.2)
-            + _eye(48, 16, 5.6, -1.2)
-            + f'<path d="M26 53 L32 57 L37 52" stroke="{INK}" stroke-width="3.2" fill="none"/>'
-            + _glint("M29 58 L29 69")
-        )
-        return 62, body, extras
-
-    if c == "Z":
-        # Zap-Bolt Lightning Monster — crooked jagged Z + eyes + zapping tail spark!
-        body = f'''
-          <polygon points="8,14 55,11 54,25 27,59 55,58 54,74 6,74 8,60 35,26 9,27" fill="{F}" {S}/>
-          <polygon points="55,5 58,11 64,12 58,15 56,21 53,15 47,13 53,11" fill="{A}" stroke="{INK}" stroke-width="2"/>
-        '''
-        extras = (
-            _eye(22, 20, 5.2, 1.2)
-            + _eye(35, 19, 4.4, -0.8)
-            + _glint("M16 66 L46 65")
-        )
-        return 61, body, extras
-
-    # ============================== PUNCTUATION ==============================
-    if c == "+":
-        body = f'<polygon points="18,16 32,15 32,33 48,32 49,47 32,47 32,64 17,64 18,47 3,48 3,33 18,33" fill="{F}" {S}/>'
-        extras = _eye(25, 40, 5.8, 1.0)
-        return 52, body, extras
-
-    if c == "-":
-        body = f'<polygon points="4,37 32,34 31,49 3,51" fill="{F}" {S}/>'
-        return 36, body, ""
-
-    if c == ":":
-        body = ""
-        extras = _eye(14, 28, 7.0, 1.2) + _eye(15, 56, 6.4, -1.0)
-        return 30, body, extras
-
-    if c == ".":
-        body = ""
-        extras = _eye(14, 62, 6.8, 1.0)
-        return 28, body, extras
-
-    if c == "/":
-        body = f'<polygon points="24,11 36,13 15,75 3,73" fill="{F}" {S}/>'
-        return 39, body, ""
-
-    if c == "&":
-        # Clear recognizable Ampersand Monster with open right cross-tail!
-        body = f'''
-          <polygon points="24,12 43,17 41,33 29,42 44,53 51,42 58,48 48,62 56,72 44,75 37,67 23,75 8,62 11,44 21,37 15,23" fill="{F}" {S}/>
-          <polygon points="23,21 32,22 31,30 23,31" fill="{HOLE}" stroke="{INK}" stroke-width="2.6"/>
-          <polygon points="20,49 32,51 29,61 19,59" fill="{HOLE}" stroke="{INK}" stroke-width="2.6"/>
-        '''
-        extras = _eye(28, 25, 5.2, 1.0) + _eye(25, 54, 5.4, 1.2)
-        return 60, body, extras
-
-    if c == "'":
-        body = f'<polygon points="7,11 19,12 13,31 5,29" fill="{F}" {S}/>'
-        return 22, body, ""
-
-    return 24, "", ""
 
 
 def has_cjk(text: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in text)
 
 
-def _seed_val(key: str, idx: int) -> float:
-    h = hashlib.md5(f"{key}:{idx}".encode("utf-8")).digest()
-    return (h[0] / 255.0) * 2.0 - 1.0
+def _seed_hash(key: str, idx: int) -> int:
+    return hashlib.md5(f"{key}:{idx}".encode("utf-8")).digest()[0]
 
 
-def _render_ascii_monster_word(text: str, seed_key: str, scale: float = 1.0, uid: str = "m") -> str:
-    """Renders any ASCII string as a multi-colored crooked monster-character parade!"""
+def _seed_f(key: str, idx: int) -> float:
+    return (_seed_hash(key, idx) / 255.0) * 2.0 - 1.0
+
+
+def _eye(cx, cy, r=6.0, px=1.2, py=0.0):
+    pr = max(2.0, r * 0.44)
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>'
+        f'<circle cx="{cx + px:.1f}" cy="{cy + py:.1f}" r="{pr:.1f}" fill="{INK}"/>'
+        f'<circle cx="{cx + px + 0.9:.1f}" cy="{cy + py - 1.1:.1f}" r="{max(0.9, pr*0.36):.1f}" fill="#FFFFFF"/>'
+    )
+
+
+# ---------------------------------------------------------------------------
+# Signature-Harmonious 2-Color Resolution per Badge (NEVER clown-rainbow!)
+# Returns (word_top_color, word_bot_color, logo_primary, logo_secondary)
+# ---------------------------------------------------------------------------
+def resolve_harmonious_palette(badge: dict):
+    bid = badge["id"]
+    grp = badge["group"]
+    a1 = badge.get("accent", "#38BDF8")
+    a2 = badge.get("accent2", a1)
+    tier = badge.get("tier", "accent")
+
+    # Authentic brand & flagship cinema harmonies (matching Signature's luxury restraint!)
+    BRAND_OVERRIDES = {
+        "sp-netflix":  ("#FF2E43", "#DC2626", "#FF2E43", "#FFE44D"),
+        "sp-bilibili": ("#FB7299", "#F472B6", "#FB7299", "#38BDF8"),
+        "sp-bstation": ("#38BDF8", "#FB7299", "#38BDF8", "#FB7299"),
+        "sp-disney":   ("#E0F2FE", "#38BDF8", "#38BDF8", "#FDE047"),
+        "sp-apple":    ("#FFFFFF", "#CBD5E1", "#F8FAFC", "#94A3B8"),
+        "sp-prime":    ("#FFFFFF", "#7DD3FC", "#00A8E1", "#38BDF8"),
+        "sp-youtube":  ("#FFFFFF", "#E2E8F0", "#FF1E38", "#FFFFFF"),
+        "sp-hulu":     ("#4ADE80", "#1CE783", "#1CE783", "#A3FF12"),
+        "sp-iqiyi":    ("#4ADE80", "#00CC4C", "#00CC4C", "#FFFFFF"),
+        "sp-wetv":     ("#FFFFFF", "#E0F2FE", "#38BDF8", "#FB923C"),
+        "sp-youku":    ("#FFFFFF", "#E2E8F0", "#38BDF8", "#F43F5E"),
+        "sp-mgtv":     ("#FDE047", "#FB923C", "#FB923C", "#FACC15"),
+        "sp-viutv":    ("#FFFFFF", "#E0F2FE", "#00AEEF", "#FBBF24"),
+        "sp-tvb":      ("#FFFFFF", "#E2E8F0", "#3B82F6", "#22C55E"),
+        "sp-max":      ("#C7D2FE", "#818CF8", "#6366F1", "#38BDF8"),
+        "sp-crunchy":  ("#FDBA74", "#F97316", "#F97316", "#FFFFFF"),
+        "sp-cctv":     ("#FFFFFF", "#FEE2E2", "#EF4444", "#F5C451"),
+        "res-8k":      ("#FFF7D1", "#F5C451", "#F5C451", "#F97316"),
+        "res-4k":      ("#FFF7D1", "#F5C451", "#F5C451", "#FBBF24"),
+        "ed-imax":     ("#7DD3FC", "#38BDF8", "#38BDF8", "#FFFFFF"),
+        "ed-imax-e":   ("#BAE6FD", "#38BDF8", "#38BDF8", "#F5C451"),
+        "ed-criterion":("#FFF7D1", "#E2C07D", "#F5C451", "#FFFFFF"),
+    }
+    if bid in BRAND_OVERRIDES:
+        return BRAND_OVERRIDES[bid]
+
+    if grp == "gdv" or bid.startswith("vis-dv") or badge.get("icon") == "dolby":
+        return ("#FFFFFF", "#E2E8F0", "#FFFFFF", a1)
+    if badge.get("icon") == "dts":
+        return ("#FFE4A0", "#FF8C00", "#FF8C00", "#FFE082")
+    if badge.get("icon") == "prism" or bid.startswith("vis-hdr"):
+        return ("#FFFFFF", "#F8FAFC", a1, a2)
+    if grp in ("gs", "gdisc") and badge.get("icon") in ("disc", "remux"):
+        return ("#E0F2FE", a1, a1, a2)
+    if tier == "gold":
+        return ("#FFF7D1", a1, a1, a2)
+    if tier == "silver":
+        return ("#F8FAFC", "#CBD5E1", a1, a2)
+    if tier == "warn":
+        return ("#FFE4E6", "#FB7185", "#F43F5E", "#FBBF24")
+    # Default Signature-like restraint: crisp white-to-accent wordmark + accent logo!
+    return ("#FFFFFF", a1, a1, a2)
+
+
+# ---------------------------------------------------------------------------
+# BESPOKE MONSTERIZED CLASSIC LOGOS!
+# The actual iconic logos (Dolby Double-D, HDR Prism, DTS Rings, Blu-ray Disc,
+# Bilibili Little TV, Netflix N, Disney+ Comet Arc, Prime Smile, YouTube Play Tooth,
+# Youku >< Wink, ViuTV Eyeball, TVB RGB Bars, HBO/Max Eye, Apple Bite, etc.)
+# transformed directly into cheeky crooked hand-inked monsters!
+# ---------------------------------------------------------------------------
+def monsterized_brand_logo_svg(badge: dict, c1: str, c2: str) -> str:
+    bid = badge["id"]
+    grp = badge["group"]
+    icon = badge.get("icon", "star")
+    S = f'stroke="{INK}" stroke-width="4.4" stroke-linejoin="miter" paint-order="stroke fill"'
+
+    # 1. DOLBY DOUBLE-D MONSTER (The iconic opposing D-D themselves come alive!)
+    if icon == "dolby" or bid.startswith("dv-") or (grp == "gv" and "dv" in bid):
+        return f"""<svg width="86" height="68" viewBox="0 0 92 74" fill="none">
+          <g {S}>
+            <!-- Left crooked Dolby D -->
+            <path d="M8 12 L27 10 L42 23 L40 53 L26 64 L7 61 Z" fill="#FFFFFF"/>
+            <!-- Right crooked Dolby D -->
+            <path d="M84 11 L65 10 L50 24 L52 53 L66 64 L85 60 Z" fill="#FFFFFF"/>
+            <!-- Tiny mischievous Dolby-colored horns -->
+            <polygon points="10,12 5,1 20,10" fill="{c2}"/>
+            <polygon points="82,11 87,1 72,10" fill="{c2}"/>
+          </g>
+          {_eye(25, 31, 6.8, 1.5)}
+          {_eye(67, 32, 6.2, -1.4)}
+          <path d="M16 49 L25 46 L32 50" stroke="{INK}" stroke-width="3.4" fill="none"/>
+          <path d="M60 50 L68 46 L76 49" stroke="{INK}" stroke-width="3.4" fill="none"/>
+        </svg>"""
+
+    # 2. HDR SPECTRAL PRISM RIBBON MONSTER (Classic 5-bar rainbow prism with cheeky eyes & grin!)
+    if icon == "prism" or bid.startswith("vis-hdr"):
+        return f"""<svg width="78" height="72" viewBox="0 0 84 78" fill="none">
+          <g {S}>
+            <polygon points="6,28 19,25 18,58 7,60" fill="#FF4D6D"/>
+            <polygon points="21,17 34,15 33,65 21,66" fill="#FFB703"/>
+            <polygon points="36,8 50,6 49,71 36,72" fill="#2EC4B6"/>
+            <polygon points="52,16 65,18 64,65 52,64" fill="#3B82F6"/>
+            <polygon points="67,27 79,29 78,58 67,57" fill="#A855F7"/>
+          </g>
+          {_eye(31, 34, 6.6, 1.3)}
+          {_eye(52, 33, 5.8, -1.1)}
+          <path d="M31 51 L41 55 L52 50" stroke="{INK}" stroke-width="3.8" fill="none"/>
+          <polygon points="38,53 42,61 46,53" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>
+        </svg>"""
+
+    # 3. DTS ORANGE SOUNDWAVE RINGS MONSTER (Classic DTS concentric amber waves turning into roaring mouth!)
+    if icon == "dts":
+        return f"""<svg width="82" height="68" viewBox="0 0 88 74" fill="none">
+          <g {S}>
+            <!-- Roaring Amber DTS Wave Core -->
+            <polygon points="10,20 26,11 45,17 48,37 42,58 22,64 8,50" fill="#FF8C00"/>
+            <polygon points="21,37 44,31 44,51 24,54" fill="{INK}"/>
+            <polygon points="26,37 30,44 34,36" fill="#FFFFFF" stroke="none"/>
+            <polygon points="35,52 39,45 42,51" fill="#FFFFFF" stroke="none"/>
+            <!-- Crooked DTS Concentric Acoustic Arcs -->
+            <path d="M55 20 L65 26 L63 45 L55 53" stroke="#FFB703" stroke-width="6.5" fill="none" stroke-linecap="square"/>
+            <path d="M67 11 L80 22 L78 51 L67 62" stroke="#FFE082" stroke-width="6.5" fill="none" stroke-linecap="square"/>
+          </g>
+          {_eye(24, 24, 6.4, 1.4)}
+        </svg>"""
+
+    # 4. BILIBILI LITTLE TV MONSTER (Classic Bilibili pink TV twisted into chaotic winking gremlin!)
+    if bid in ("sp-bilibili", "sp-bstation"):
+        return f"""<svg width="78" height="72" viewBox="0 0 84 78" fill="none">
+          <g {S}>
+            <!-- Classic Twitching Antennas -->
+            <path d="M27 21 L14 4 M55 20 L69 3" stroke="{c1}" stroke-width="6.5" stroke-linecap="square"/>
+            <!-- Crooked Pink Bili TV Shell -->
+            <polygon points="9,22 74,18 77,64 11,68" fill="{c1}"/>
+            <polygon points="17,29 66,26 69,56 19,59" fill="#131724" stroke-width="3.2"/>
+          </g>
+          <!-- Mischievous > < Comic Eyes + Cat Mouth :3 -->
+          <path d="M25 36 L36 42 L26 48" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="square" fill="none"/>
+          <path d="M59 35 L48 41 L58 47" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="square" fill="none"/>
+          <path d="M36 51 L41 48 L46 52 L51 48" stroke="{c2}" stroke-width="3.2" fill="none"/>
+        </svg>"""
+
+    # 5. NETFLIX CRIMSON `N` MONSTER (Iconic N ribbon with devil horns & peeking eyes!)
+    if bid == "sp-netflix":
+        return f"""<svg width="64" height="72" viewBox="0 0 68 78" fill="none">
+          <g {S}>
+            <polygon points="13,16 6,2 25,13" fill="#FFE44D"/>
+            <polygon points="53,15 62,1 43,12" fill="#FFE44D"/>
+            <polygon points="10,70 12,15 27,14 43,45 42,13 58,15 56,69 42,70 26,39 25,70" fill="#E50914"/>
+          </g>
+          {_eye(20, 27, 5.8, 1.3)}
+          {_eye(48, 27, 5.2, -1.2)}
+        </svg>"""
+
+    # 6. DISNEY+ COMET-STAR ARC MONSTER (Iconic Disney shooting arc + grinning star!)
+    if bid == "sp-disney":
+        return f"""<svg width="78" height="70" viewBox="0 0 84 74" fill="none">
+          <path d="M8 56 C18 22 48 12 72 28" stroke="{INK}" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M8 56 C18 22 48 12 72 28" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <g {S}>
+            <polygon points="52,5 59,21 77,22 63,34 68,52 52,42 36,52 41,34 27,22 45,21" fill="#FDE047"/>
+          </g>
+          {_eye(47, 30, 5.2, 1.2)}
+          {_eye(58, 29, 4.6, -1.0)}
+        </svg>"""
+
+    # 7. PRIME VIDEO SMILE-ARROW MONSTER (The iconic Prime smile arrow literally IS the monster's grin!)
+    if bid == "sp-prime":
+        return f"""<svg width="76" height="68" viewBox="0 0 82 72" fill="none">
+          {_eye(26, 23, 9.0, 1.5)}
+          {_eye(53, 21, 7.6, -1.2)}
+          <path d="M12 41 C28 60 54 60 70 40" stroke="{INK}" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+          <path d="M12 41 C28 60 54 60 70 40" stroke="#00A8E1" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          <polygon points="62,34 76,37 72,51" fill="#00A8E1" {S}/>
+          <polygon points="32,51 36,59 41,52" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>
+        </svg>"""
+
+    # 8. YOUTUBE PLAY-TOOTH MONSTER (Classic red Play box turned into chomping mouth with Play triangle tooth!)
+    if bid == "sp-youtube":
+        return f"""<svg width="78" height="64" viewBox="0 0 84 68" fill="none">
+          <g {S}>
+            <polygon points="9,16 74,11 78,56 12,60" fill="#FF0033"/>
+            <!-- Iconic Play Triangle turned into cheeky biting shark-tooth! -->
+            <polygon points="34,23 58,35 33,47" fill="#FFFFFF"/>
+          </g>
+          {_eye(24, 21, 6.2, 1.4)}
+          {_eye(60, 19, 5.4, -1.2)}
+        </svg>"""
+
+    # 9. VIUTV EYEBALL-DOT + BLUE TV MONSTER!
+    if bid == "sp-viutv":
+        return f"""<svg width="74" height="72" viewBox="0 0 78 76" fill="none">
+          <g {S}>
+            <!-- Iconic Amber i-Dot turned into Floating Monster Eyeball! -->
+            <circle cx="24" cy="18" r="11.5" fill="#FBBF24"/>
+            <circle cx="26" cy="18" r="4.8" fill="{INK}" stroke="none"/>
+            <circle cx="28" cy="16" r="2" fill="#FFFFFF" stroke="none"/>
+            <!-- Iconic ViuTV Blue TV Pill turned into Grinning Monster -->
+            <polygon points="11,34 67,29 71,65 13,69" fill="#0099DC"/>
+          </g>
+          {_eye(32, 47, 6.0, 1.2)}
+          {_eye(51, 46, 5.2, -1.0)}
+          <path d="M32 59 L42 62 L53 57" stroke="{INK}" stroke-width="3.6" fill="none"/>
+        </svg>"""
+
+    # 10. YOUKU `><` WINKING MONSTER (Iconic blue & red `><` chevrons ARE winking monster eyes!)
+    if bid == "sp-youku":
+        return f"""<svg width="76" height="62" viewBox="0 0 82 66" fill="none">
+          <path d="M12 14 L36 33 L12 52" stroke="{INK}" stroke-width="14" stroke-linecap="square" fill="none"/>
+          <path d="M12 14 L36 33 L12 52" stroke="#38BDF8" stroke-width="8" stroke-linecap="square" fill="none"/>
+          <path d="M70 14 L46 33 L70 52" stroke="{INK}" stroke-width="14" stroke-linecap="square" fill="none"/>
+          <path d="M70 14 L46 33 L70 52" stroke="#F43F5E" stroke-width="8" stroke-linecap="square" fill="none"/>
+          <path d="M30 52 L41 58 L52 52" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+        </svg>"""
+
+    # 11. TVB RGB STRIPES MONSTER (3 iconic Blue/Green/Red stripes as quirky leaning mini-monsters!)
+    if bid == "sp-tvb":
+        return f"""<svg width="72" height="68" viewBox="0 0 76 72" fill="none">
+          <g {S}>
+            <polygon points="8,14 25,11 23,61 6,63" fill="#3B82F6"/>
+            <polygon points="29,9 46,12 45,62 28,60" fill="#22C55E"/>
+            <polygon points="50,13 68,10 66,61 49,63" fill="#EF4444"/>
+          </g>
+          {_eye(16, 28, 5.2, 1.0)}
+          {_eye(37, 25, 5.6, 0.0)}
+          {_eye(58, 28, 5.2, -1.0)}
+        </svg>"""
+
+    # 12. APPLE TV+ BITING SCREEN MONSTER!
+    if bid in ("sp-apple", "sp-itunes"):
+        return f"""<svg width="72" height="68" viewBox="0 0 78 72" fill="none">
+          <g {S}>
+            <polygon points="34,15 41,3 48,14" fill="{c2}"/>
+            <polygon points="10,18 68,14 71,56 12,60" fill="#F8FAFC"/>
+            <!-- Cheeky Bite-Mark Mouth on right edge! -->
+            <polygon points="70,32 54,39 71,47" fill="{INK}" stroke="none"/>
+            <polygon points="58,37 62,43 65,36" fill="#FFFFFF" stroke="none"/>
+          </g>
+          {_eye(31, 35, 6.8, 1.4)}
+          {_eye(47, 34, 5.6, 1.0)}
+        </svg>"""
+
+    # 13. MAX / HBO EYEBALL-O MONSTER (Iconic bullseye O literally becomes a giant staring monster eye!)
+    if bid == "sp-max":
+        return f"""<svg width="68" height="68" viewBox="0 0 74 74" fill="none">
+          <g {S}>
+            <polygon points="36,5 62,15 69,39 58,64 33,69 10,56 6,30 19,10" fill="#6366F1"/>
+          </g>
+          {_eye(37, 37, 15.0, 2.5, -1.0)}
+        </svg>"""
+
+    # 13b. 腾讯视频 WeTV PLAY-PRISM MONSTER!
+    if bid == "sp-wetv":
+        return f"""<svg width="70" height="68" viewBox="0 0 76 72" fill="none">
+          <g {S}>
+            <polygon points="11,9 69,36 10,64" fill="#38BDF8"/>
+            <polygon points="11,9 44,24 11,38" fill="#FB923C" stroke-width="2.6"/>
+            <polygon points="10,64 44,48 11,36" fill="#22C55E" stroke-width="2.6"/>
+          </g>
+          {_eye(29, 31, 6.2, 1.4)}
+          {_eye(43, 39, 5.2, -0.8)}
+        </svg>"""
+
+    # 13c. 爱奇艺 iQIYI GREEN EMERALD IMP!
+    if bid == "sp-iqiyi":
+        return f"""<svg width="70" height="64" viewBox="0 0 76 68" fill="none">
+          <g {S}>
+            <polygon points="9,15 66,11 70,54 11,58" fill="#00CC4C"/>
+            <polygon points="18,14 14,3 28,12" fill="#A3FF12"/>
+          </g>
+          {_eye(28, 32, 7.0, 1.4)}
+          {_eye(50, 31, 6.0, -1.0)}
+          <path d="M30 46 L40 49 L50 45" stroke="{INK}" stroke-width="3.6" fill="none"/>
+        </svg>"""
+
+    # 13d. 芒果TV MANGO MONSTER!
+    if bid == "sp-mgtv":
+        return f"""<svg width="68" height="68" viewBox="0 0 74 74" fill="none">
+          <g {S}>
+            <polygon points="35,14 45,3 54,13 42,19" fill="#4ADE80"/>
+            <polygon points="28,14 54,20 62,48 42,68 15,61 11,33" fill="#FB923C"/>
+          </g>
+          {_eye(30, 36, 6.6, 1.2)}
+          {_eye(46, 35, 5.4, -1.0)}
+          <path d="M29 51 L38 55 L48 50" stroke="{INK}" stroke-width="3.6" fill="none"/>
+        </svg>"""
+
+    # 13e. IMAX / IMAX ENHANCED WIDE-FRAME CINEMA MONSTER!
+    if bid in ("ed-imax", "ed-imax-e"):
+        return f"""<svg width="72" height="66" viewBox="0 0 78 70" fill="none">
+          <g {S}>
+            <polygon points="8,11 70,8 73,61 10,64" fill="#38BDF8"/>
+            <polygon points="16,20 63,18 65,52 17,54" fill="#0D1322" stroke-width="3"/>
+          </g>
+          {_eye(32, 35, 7.2, 1.4)}
+          {_eye(51, 34, 6.2, -1.2)}
+          <path d="M31 46 L42 49 L52 45" stroke="#F5C451" stroke-width="3.6" fill="none"/>
+        </svg>"""
+
+    # 14. BLU-RAY / BDMV OPTICAL DISC MONSTER (Iconic Blu-ray Disc + Swoosh coming alive!)
+    if icon == "disc" and grp in ("gs", "gdisc"):
+        return f"""<svg width="72" height="70" viewBox="0 0 78 74" fill="none">
+          <g {S}>
+            <polygon points="38,5 63,14 71,38 59,62 34,68 11,55 7,29 20,10" fill="{c1}"/>
+            <circle cx="38" cy="39" r="9.5" fill="{INK}"/>
+          </g>
+          {_eye(27, 24, 7.0, 1.4)}
+          {_eye(49, 23, 5.8, -1.0)}
+          <path d="M12 63 C30 72 52 70 69 57" stroke="{c2}" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <polygon points="44,53 48,61 52,51" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>
+        </svg>"""
+
+    # 15. REMUX FACETED MASTER DIAMOND MONSTER!
+    if icon == "remux":
+        return f"""<svg width="70" height="70" viewBox="0 0 74 74" fill="none">
+          <g {S}>
+            <polygon points="37,4 69,36 37,69 5,36" fill="{c1}"/>
+            <polygon points="37,16 55,36 37,56 19,36" fill="{c2}" stroke-width="2.6"/>
+          </g>
+          {_eye(29, 34, 6.2, 1.2)}
+          {_eye(45, 33, 5.4, -1.0)}
+          <path d="M30 48 L37 51 L45 47" stroke="{INK}" stroke-width="3.4" fill="none"/>
+        </svg>"""
+
+    # 16. CODEC CHIP BUG-MONSTER (Silicon microchip with tiny wiggly legs & eyes in codec color!)
+    if grp == "gvc":
+        return f"""<svg width="68" height="68" viewBox="0 0 74 74" fill="none">
+          <g {S}>
+            <path d="M15 27 L4 21 M14 44 L3 48 M59 26 L70 20 M60 44 L71 49" stroke="{c1}" stroke-width="5.5"/>
+            <path d="M27 15 L22 4 M47 15 L53 4" stroke="{c1}" stroke-width="5.5"/>
+            <polygon points="16,17 57,15 61,55 15,58" fill="{c1}"/>
+          </g>
+          {_eye(28, 34, 6.6, 1.2)}
+          {_eye(47, 33, 5.8, -1.0)}
+          <path d="M26 48 L36 45 L46 48" stroke="{INK}" stroke-width="3.5" fill="none"/>
+        </svg>"""
+
+    # 17. SUBTITLES / FX / FORMATS / MOUNT: Crooked CC Comic Speech-Bubble Monster!
+    if grp in ("gsub", "gsfmt", "gsubm"):
+        spark = f'<polygon points="69,3 71,10 78,12 71,14 69,21 67,14 60,12 67,10" fill="{c2}" stroke="{INK}" stroke-width="2.4"/>' if bid == "sub-fx" else ""
+        return f"""<svg width="72" height="68" viewBox="0 0 80 74" fill="none">
+          <g {S}>
+            <polygon points="10,16 68,12 72,52 38,55 22,69 25,55 8,53" fill="{c1}"/>
+            {spark}
+          </g>
+          {_eye(29, 32, 6.6, 1.2)}
+          {_eye(50, 31, 5.6, -1.0)}
+          <path d="M33 45 L48 43" stroke="{INK}" stroke-width="3.8"/>
+          <path d="M39 44 L41 53 L47 51 L45 43 Z" fill="#FF4D94" stroke="{INK}" stroke-width="2.4"/>
+        </svg>"""
+
+    # 18. RESOLUTION (4K / 8K / 1080p): NO bulky blob mascot — sleek tiny tilted golden crown/spark accent!
+    if grp == "gr":
+        return f"""<svg width="52" height="64" viewBox="0 0 56 70" fill="none">
+          <g {S}>
+            <polygon points="7,49 12,17 26,33 34,11 42,32 51,18 48,51" fill="{c1}"/>
+          </g>
+          {_eye(22, 40, 5.2, 1.0)}
+          {_eye(36, 40, 4.6, -1.0)}
+        </svg>"""
+
+    # 19. OTHER STREAMING / TV: Crooked Minimal TV-Play Imp in authentic brand color!
+    if grp == "gsp":
+        return f"""<svg width="66" height="64" viewBox="0 0 72 68" fill="none">
+          <g {S}>
+            <path d="M24 19 L14 4 M48 18 L59 3" stroke="{c2}" stroke-width="5.2"/>
+            <polygon points="8,21 63,17 66,57 10,61" fill="{c1}"/>
+          </g>
+          {_eye(27, 36, 6.2, 1.2)}
+          {_eye(46, 35, 5.2, -1.0)}
+          <path d="M28 49 L38 52 L48 48" stroke="{INK}" stroke-width="3.5" fill="none"/>
+        </svg>"""
+
+    # 20. CONTAINER / FPS / AUDIO / EDITION / RELEASE / FANSUB / REGION / LANG:
+    # Clean, lightweight crooked signature doodle (ZERO bulky cartoon clutter!)
+    if grp == "gfps":
+        return f"""<svg width="52" height="58" viewBox="0 0 56 62" fill="none">
+          <path d="M6 18 L24 14 L14 33 L32 28 L16 55 L48 25 L30 27 L44 7 Z" fill="{c1}" {S}/>
+        </svg>"""
+
+    if grp in ("grg", "gfan", "greg", "gla", "gqual", "gctn", "gbd", "gcs", "ged", "ga", "gc"):
+        # Crisp crooked jagged signature accent spark/fang-slash in the badge's own accent color!
+        return f"""<svg width="42" height="56" viewBox="0 0 46 62" fill="none">
+          <polygon points="23,4 30,22 44,24 31,34 36,56 22,42 9,53 14,34 3,24 17,22" fill="{c1}" {S}/>
+          {_eye(23, 30, 5.2, 0.8)}
+        </svg>"""
+
+    return ""
+
+
+def _render_crooked_word_svg(text: str, seed_key: str, c1: str, c2: str, scale: float = 1.05, uid: str = "m") -> str:
+    """
+    Renders ASCII text using our authentic Image-2 (`font41`–`font82`) wild jagged strokes!
+    Uses multi-variant per-letter selection + alternating tilt + bounce + cohesive 2-tone gradient!
+    """
     up = text.upper()
-    x_cursor = 10.0
-    defs = []
-    shadow_layers = []
-    char_layers = []
+    x_cursor = 14.0
+    back_shadow = []
+    ink_outline = []
+    color_strokes = []
+    gloss_strokes = []
 
     for i, ch in enumerate(up):
-        if ch == " ":
+        variants = CROOKED_VARIANTS.get(ch, CROOKED_VARIANTS[" "])
+        v_idx = _seed_hash(seed_key, i * 7 + 3) % len(variants)
+        adv, paths = variants[v_idx]
+        if not paths:
             x_cursor += 24.0
             continue
-        c1, c2, acc = CHAR_COLORS.get(ch, ("#FFE44D", "#FF8C1A", "#00E5FF"))
-        gid = f"mg_{uid}_{i}"
-        defs.append(
-            f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0%" stop-color="{c1}"/><stop offset="100%" stop-color="{c2}"/>'
-            f'</linearGradient>'
-        )
-        adv, body, extras = build_monster_glyph(ch, f"url(#{gid})", acc)
-        if not body and not extras:
-            x_cursor += adv
-            continue
 
-        # Playful alternating "东扭西歪" tilt + energetic bounce!
-        s1 = _seed_val(seed_key, i * 4 + 1)
-        s2 = _seed_val(seed_key, i * 4 + 2)
-        s3 = _seed_val(seed_key, i * 4 + 3)
+        s1 = _seed_f(seed_key, i * 3 + 1)
+        s2 = _seed_f(seed_key, i * 3 + 2)
+        s3 = _seed_f(seed_key, i * 3 + 3)
         sign = -1.0 if i % 2 == 0 else 1.0
-        angle = sign * (4.5 + abs(s1) * 6.0)  # +/- 4.5°..10.5°
+        angle = sign * (5.5 + abs(s1) * 7.0)  # Wild Image-2 +/- 5.5°..12.5° crookedness!
         dy = s2 * 5.2
-        sc = 0.94 + (s3 + 1.0) * 0.06
+        sc = 0.93 + (s3 + 1.0) * 0.07
 
-        cx = adv * 0.5
-        tf = f"translate({x_cursor:.1f}, {8.0 + dy:.1f}) rotate({angle:.1f} {cx:.1f} 42) scale({sc:.2f})"
-        tf_sh = f"translate({x_cursor + 4.2:.1f}, {13.0 + dy:.1f}) rotate({angle:.1f} {cx:.1f} 42) scale({sc:.2f})"
+        tf = f"translate({x_cursor:.1f}, {7.0 + dy:.1f}) rotate({angle:.1f} {adv*0.5:.1f} 30) scale({sc:.2f})"
+        tf_sh = f"translate({x_cursor + 4.0:.1f}, {12.0 + dy:.1f}) rotate({angle:.1f} {adv*0.5:.1f} 30) scale({sc:.2f})"
 
-        if body:
-            shadow_layers.append(f'<g transform="{tf_sh}" opacity="0.88" style="filter:brightness(0);">{body}</g>')
-        char_layers.append(f'<g transform="{tf}">{body}{extras}</g>')
-        x_cursor += adv - 2.0
+        for p in paths:
+            back_shadow.append(f'<path d="{p}" transform="{tf_sh}"/>')
+            ink_outline.append(f'<path d="{p}" transform="{tf}"/>')
+            color_strokes.append(f'<path d="{p}" transform="{tf}"/>')
+            gloss_strokes.append(f'<path d="{p}" transform="translate(-1.2,-1.2) {tf}"/>')
 
-    total_w = int(round(x_cursor + 16))
-    total_h = 98
+        x_cursor += adv * 0.93 + 3.0
+
+    total_w = int(round(x_cursor + 18))
+    total_h = 80
     sw_w = int(round(total_w * scale))
     sw_h = int(round(total_h * scale))
+    gid = f"cg_{uid}"
+
     return f"""<svg width="{sw_w}" height="{sw_h}" viewBox="0 0 {total_w} {total_h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{"".join(defs)}</defs>
-      {"".join(shadow_layers)}
-      {"".join(char_layers)}
+      <defs>
+        <linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="{c1}"/>
+          <stop offset="100%" stop-color="{c2}"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#030408" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter" opacity="0.88">{"".join(back_shadow)}</g>
+      <g stroke="{INK}" stroke-width="14.5" stroke-linecap="square" stroke-linejoin="miter">{"".join(ink_outline)}</g>
+      <g stroke="url(#{gid})" stroke-width="7.4" stroke-linecap="square" stroke-linejoin="miter">{"".join(color_strokes)}</g>
+      <g stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" opacity="0.58">{"".join(gloss_strokes)}</g>
     </svg>"""
 
 
-def _cjk_char_monster_prop(idx: int, acc: str) -> str:
-    """Attaches a playful rotating mini-monster trait (horns, peeking eye, fang, lightning) directly onto each Hanzi!"""
-    kind = idx % 4
-    if kind == 0:
-        # Twin little devil horns perched on top of the character!
-        return f"""<svg class="mc-prop" style="top:-14px;left:50%;transform:translateX(-50%);" width="46" height="22" viewBox="0 0 46 22" fill="none">
-          <polygon points="6,19 2,2 19,16" fill="{acc}" stroke="{INK}" stroke-width="4.4" stroke-linejoin="miter" paint-order="stroke fill"/>
-          <polygon points="40,19 44,2 27,16" fill="{acc}" stroke="{INK}" stroke-width="4.4" stroke-linejoin="miter" paint-order="stroke fill"/>
-        </svg>"""
-    if kind == 1:
-        # Giant googly monster eyeball perched cheekily at top-right!
-        return f"""<svg class="mc-prop" style="top:-10px;right:-6px;" width="26" height="26" viewBox="0 0 26 26" fill="none">
-          <circle cx="13" cy="13" r="10" fill="#FFFFFF" stroke="{INK}" stroke-width="3.4"/>
-          <circle cx="15" cy="13" r="4.4" fill="{INK}"/>
-          <circle cx="16.5" cy="11.5" r="1.7" fill="#FFFFFF"/>
-        </svg>"""
-    if kind == 2:
-        # Spiky shark fangs peeking from the bottom edge!
-        return f"""<svg class="mc-prop" style="bottom:-9px;left:50%;transform:translateX(-50%);" width="32" height="16" viewBox="0 0 32 16" fill="none">
-          <polygon points="4,2 10,14 15,2" fill="#FFFFFF" stroke="{INK}" stroke-width="2.8"/>
-          <polygon points="17,2 23,14 28,2" fill="#FFFFFF" stroke="{INK}" stroke-width="2.8"/>
-        </svg>"""
-    # Comic lightning sparkle + cute peeking eyes on top-left!
-    return f"""<svg class="mc-prop" style="top:-12px;left:-4px;" width="28" height="24" viewBox="0 0 28 24" fill="none">
-      <polygon points="14,2 17,9 25,11 17,14 14,22 11,14 3,11 11,9" fill="{acc}" stroke="{INK}" stroke-width="2.6"/>
-    </svg>"""
-
-
-def _render_cjk_monster_word(text: str, seed_key: str, fs: int = 68) -> str:
-    """Every single Chinese character gets its OWN bright color, crooked angle, bounce, & monster trait!"""
-    base_off = abs(int(_seed_val(seed_key, 99) * 100))
+def _render_crooked_cjk_html(text: str, seed_key: str, c1: str, c2: str, fs: int = 62) -> str:
+    """Renders CJK with cohesive Signature-grade 2-tone palette + wild crooked tilts + jagged comic ink!"""
     spans = []
     for i, ch in enumerate(text):
-        c1, c2, acc = CJK_PALETTE[(base_off + i) % len(CJK_PALETTE)]
-        s1 = _seed_val(seed_key, i * 5 + 1)
-        s2 = _seed_val(seed_key, i * 5 + 2)
+        s1 = _seed_f(seed_key, i * 5 + 1)
+        s2 = _seed_f(seed_key, i * 5 + 2)
         sign = -1.0 if i % 2 == 0 else 1.0
-        angle = sign * (5.0 + abs(s1) * 6.5)
-        dy = s2 * 5.5
-        prop = _cjk_char_monster_prop(base_off + i, acc)
+        angle = sign * (5.5 + abs(s1) * 7.0)
+        dy = s2 * 5.2
+        col = c1 if i % 2 == 0 else c2
         spans.append(
-            f'<span class="mc-cjk-box" style="transform:translateY({dy:.1f}px) rotate({angle:.1f}deg);">'
-            f'{prop}'
-            f'<span class="mc-cjk-ch" style="font-size:{fs}px;color:{c1};">{html_lib.escape(ch)}</span>'
-            f'</span>'
+            f'<span class="mc-cjk-ch" style="font-size:{fs}px;color:{col};'
+            f'transform:translateY({dy:.1f}px) rotate({angle:.1f}deg);">{html_lib.escape(ch)}</span>'
         )
     return f'<span class="mc-cjk-wrap">{"".join(spans)}</span>'
 
 
-def _render_mixed_monster(text: str, seed_key: str, scale: float, uid: str) -> str:
-    """Cleanly splits mixed CJK + ASCII (e.g. '芒果TV', 'AI修复', 'RAW 无字', 'FIX字幕侠') so ASCII uses our 36 monster glyphs!"""
+def _render_mixed_crooked(text: str, seed_key: str, c1: str, c2: str, scale: float, uid: str) -> str:
+    """Cleanly splits mixed CJK + ASCII so ASCII always uses authentic Image-2 crooked strokes!"""
     parts = []
     buf = ""
     buf_cjk = None
@@ -802,10 +695,10 @@ def _render_mixed_monster(text: str, seed_key: str, scale: float, uid: str) -> s
         if not seg:
             continue
         if is_c:
-            fs = 66 if len(seg) <= 4 else 56
-            html_parts.append(_render_cjk_monster_word(seg, f"{seed_key}_{idx}", fs=fs))
+            fs = 62 if len(seg) <= 4 else 54
+            html_parts.append(_render_crooked_cjk_html(seg, f"{seed_key}_{idx}", c1, c2, fs=fs))
         else:
-            html_parts.append(_render_ascii_monster_word(seg, f"{seed_key}_{idx}", scale=scale, uid=f"{uid}_{idx}"))
+            html_parts.append(_render_crooked_word_svg(seg, f"{seed_key}_{idx}", c1, c2, scale=scale, uid=f"{uid}_{idx}"))
     return "".join(html_parts)
 
 
@@ -820,8 +713,8 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 210px;
-  padding: 24px 28px;
+  height: 196px;
+  padding: 20px 28px;
   background: transparent;
 }
 .m-inner {
@@ -832,28 +725,16 @@ html, body {
 .mc-cjk-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  filter: drop-shadow(4px 5px 0px rgba(4,5,10,0.92));
-}
-.mc-cjk-box {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  gap: 2px;
+  filter: url(#comic_jagged) drop-shadow(4px 5px 0px rgba(4,5,10,0.92));
 }
 .mc-cjk-ch {
   display: inline-block;
   font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   font-weight: 900;
   line-height: 1.05;
-  -webkit-text-stroke: 12px #090B14;
+  -webkit-text-stroke: 11px #07090F;
   paint-order: stroke fill;
-  filter: url(#comic_jagged);
-}
-.mc-prop {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
 }
 """
 
@@ -861,8 +742,8 @@ SHARED_SVG = """
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
     <filter id="comic_jagged" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="11" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.0" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
 </svg>
@@ -875,27 +756,27 @@ def render_monster_html(badge: dict) -> str:
     lbl = badge["label"]
     sub = badge.get("sub", "")
 
+    w1, w2, l1, l2 = resolve_harmonious_palette(badge)
+    logo_svg = monsterized_brand_logo_svg(badge, l1, l2)
+
     n = len(lbl)
-    scale = 1.24 if n <= 3 else (1.08 if n <= 6 else (0.94 if n <= 10 else 0.82))
+    scale = 1.28 if n <= 3 else (1.12 if n <= 6 else (0.98 if n <= 9 else 0.86))
     uid = bid.replace("-", "_")
 
-    word_html = _render_mixed_monster(lbl, bid, scale=scale, uid=uid)
+    word_html = _render_mixed_crooked(lbl, bid, w1, w2, scale=scale, uid=uid)
 
     sub_html = ""
     if sub and len(sub) <= 5 and not has_cjk(sub) and grp in ("gr", "gsfmt", "gsub", "gsubm", "greg", "gqual"):
-        # Crooked hand-cut colorful comic tag with matching mini-monster energy!
-        c1, _, acc = CJK_PALETTE[abs(int(_seed_val(bid, 77) * 50)) % len(CJK_PALETTE)]
-        w_tag = max(66, len(sub) * 21 + 26)
-        sub_html = f"""<svg width="{w_tag}" height="56" viewBox="0 0 {w_tag} 56" fill="none" style="margin-left:3px;">
-          <polygon points="8,14 {w_tag-4},7 {w_tag-9},46 4,49" fill="#04050A" transform="translate(3,4)"/>
-          <polygon points="8,14 {w_tag-4},7 {w_tag-9},46 4,49" fill="{c1}" stroke="{INK}" stroke-width="4.5" stroke-linejoin="miter"/>
-          <polygon points="{w_tag-12},8 {w_tag-4},1 {w_tag-5},13" fill="{acc}" stroke="{INK}" stroke-width="2.6"/>
-          <text x="{w_tag/2:.1f}" y="37" text-anchor="middle" font-family="'Arial Black','Bahnschrift',sans-serif" font-weight="900" font-size="22" fill="{INK}" transform="rotate(-5 {w_tag/2:.1f} 30)">{html_lib.escape(sub)}</text>
+        w_tag = max(62, len(sub) * 20 + 24)
+        sub_html = f"""<svg width="{w_tag}" height="50" viewBox="0 0 {w_tag} 50" fill="none" style="margin-left:2px;">
+          <polygon points="8,11 {w_tag-4},5 {w_tag-9},42 4,45" fill="#04050A" transform="translate(3,4)"/>
+          <polygon points="8,11 {w_tag-4},5 {w_tag-9},42 4,45" fill="{l1}" stroke="{INK}" stroke-width="4.4" stroke-linejoin="miter" paint-order="stroke fill"/>
+          <text x="{w_tag/2:.1f}" y="33" text-anchor="middle" font-family="'Arial Black','Bahnschrift',sans-serif" font-weight="900" font-size="22" fill="{INK}" transform="rotate(-5 {w_tag/2:.1f} 26)">{html_lib.escape(sub)}</text>
         </svg>"""
 
     return f"""<div class="m-wrap" id="badge">
       <div class="m-inner">
-        {word_html}{sub_html}
+        {logo_svg}{word_html}{sub_html}
       </div>
     </div>"""
 
@@ -963,7 +844,7 @@ def render_monster_pack(only_ids=None, out_dir: Path = None):
     if not out_dir:
         dims["monster-comic"] = widths
         dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
-    print(f"Done monster-comic v2: {len(targets)} full-bleed 128px multi-color monster-glyph PNG badges!")
+    print(f"Done monster-comic v3: {len(targets)} full-bleed 128px Logo-Monster PNG badges!")
 
 
 if __name__ == "__main__":
