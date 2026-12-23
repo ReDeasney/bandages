@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 STYLES = [
     ("signature-art",  "Signature · 影院艺术标", "零外框独立精雕 · 满画幅占高 · 还原杜比 / DTS / HDR 棱镜 / 蓝光 / IMAX / 流媒体原生字标"),
     ("mirror-surface", "Mirror · 镜面折射线框",  "源自《留白 · Mirror surface》· 锐利建筑几何前景线框 + 失焦香槟金/玫瑰粉镜面背板 + 仅顶角 3D 透视棱线"),
-    ("hk-retro",       "Retro · 港式复古招牌",   "融合《前進》《宇宙》《紅塔》《海燕牌》与香港老招牌 · 六大异形复古原型 + 红印章压角 + 12 款开源复古字库"),
+    ("hk-retro",       "Retro · 港式復古招牌",   "全港式繁體中字 · 融合《前進》《宇宙》《紅塔》《海燕牌》与香港老招牌 · 刀刻高对比度六大异形复古原型"),
     ("vertigo-neon",   "Vertigo · 眩晕霓虹双影", "红蓝/品红青垂直色散双影 · 交叠白核高能提亮 · 沉浸式视觉眩晕霓虹张力"),
     ("monster-comic",  "Monster · 搞怪手绘怪兽", "灵魂歪扭尖角手写体 · Dolby/HDR/DTS/B站/Netflix/Prime 等经典 Logo 怪兽化 · Signature 级克制高级配色"),
     ("cinema-glass",   "Glass · 液态玻璃胶囊",   "真·全半圆液态玻璃药丸 · 去生硬方框 · 极细顶部玻璃折射高光与语义微光晕"),

@@ -1,13 +1,14 @@
 """
-CineBadges — Theme #9: Retro v4 (港式复古广告商标风 · 粗重高辨识度精修版)
-ZERO hairline/spindly fonts! Every single badge uses ultra-chunky, zero-hairline vintage signboard typography
-engineered for razor-sharp 26px–38px readability on dark WWPlayer / Nuvio cards while preserving 100% of the
-6 sculptural Hong Kong & Old Shanghai archetypes (zero plain rectangles!):
-  - English chunky retro fonts: Cooper Black (exact 《Three Stars》 face!), Rockwell Extra Bold, Bungee, Shrikhand
-  - Chinese chunky retro fonts: STHupo (华文琥珀 · 《風箏牌/海燕牌》), ZCOOLQingKeHuangYou (《宇宙/老電影》),
-    ZenOldMinchoBlack / Source Han Serif SC Heavy (bold Ming lead-type — zero thin cursive!)
-  - Removed stroke-eating speckle holes; kept crisp subtle 0.55px vintage letterpress edge warmth
-  - Enlarged text-to-canvas optical fill height across 《宇宙》 globe, 《前進》 wings, 《紅塔》 ribbon, & 《海棠角》 plaques!
+CineBadges — Theme #9: Retro v5 (港式复古广告商标风 · 高对比度刀刻清晰版)
+Fixes every contrast & counter-legibility issue at 26px–38px card scale:
+  1. Adaptive luminance-aware contours: NEVER wrap light fills (APPLE TV+ ivory, FPS gold, DTS:X gold,
+     ViuTV sky) in white strokes! Light fills get crisp obsidian-ink contours for 15:1 razor contrast;
+     deep saturated fills (NETFLIX crimson, DISNEY+ cobalt, HEVC emerald) get crisp ivory contours.
+  2. Banned bloated `STHupo` (which collapsed internal counters of complex CJK like 特效字幕/人人字幕).
+     All heritage CJK badges now use razor-crisp `ZenOldMinchoBlack` (authentic old HK lead-type Ming)
+     with clean open counters, generous tracking, and ZERO displacement wobble on text!
+  3. Upgraded `《前進》` English typography to wide-counter chunky `Bungee` so APPLE TV+, 60 FPS,
+     120 FPS, 24 FPS, ViuTV, TVB, NETFLIX, DISNEY+ stay unmistakably legible even at 26px!
 """
 
 import os
@@ -24,30 +25,55 @@ FONT_DIR = Path(r"C:\Users\ROG\.gemini\antigravity\brain\812b3e5c-0fc4-4226-9cbd
 CANVAS_H = 210
 TARGET_H = 128
 
-# Authentic Hong Kong & Old Shanghai Heritage Enamel + Print Ink Palette
-RED      = "#D12619"  # 朱砂招牌红 (《前進》《紅塔》《三星商標》)
-CRIMSON  = "#A81E17"  # 暗朱漆红 (港式茶楼老牌匾)
-RUST     = "#D04F1D"  # 陶土铁锈橙 (《天涯歌女》《上海》)
-MUSTARD  = "#F4C22C"  # 复古姜黄 / 黄铜金 (《風箏牌》《紅塔》)
-JADE     = "#0F664C"  # 港式翡翠老牌匾绿 (Pinterest 九龍大排檔 / 茶餐廳)
-EMERALD  = "#168F66"  # 海燕翠绿 (《海燕牌》《前進》)
-COBALT   = "#1C58B3"  # 老搪瓷钴蓝 (《勤業蜡紙廠》《商標註冊》)
-SKY_RET  = "#2297D6"  # 复古电车湖蓝
-MAGENTA  = "#E02674"  # 港风洋红 (《三星商標》)
-IVORY    = "#F6EED9"  # 旧纸象牙白 (高对比暖白)
-INK      = "#151210"  # 老铅字墨黑
+# High-Contrast Hong Kong & Old Shanghai Heritage Enamel + Print Ink Palette
+RED      = "#D92A1C"  # 朱砂招牌红
+CRIMSON  = "#AE1F17"  # 暗朱漆红
+RUST     = "#D44D1A"  # 陶土铁锈橙
+MUSTARD  = "#F8C832"  # 复古亮姜黄 / 黄铜金
+GOLD_HI  = "#FFE066"  # 高亮古铜金 (暗底高对比)
+JADE     = "#0E6B4F"  # 港式翡翠老牌匾绿
+EMERALD  = "#189E70"  # 海燕翠绿
+COBALT   = "#2064CC"  # 老搪瓷钴蓝
+SKY_RET  = "#38BFF8"  # 高亮复古电车蓝
+MAGENTA  = "#EB2E7C"  # 港风亮洋红
+IVORY    = "#FAF3E2"  # 高对比象牙白
+INK      = "#12100E"  # 老铅字墨黑
 
 
 def has_cjk(text: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in text)
 
 
-def _warm_print_defs(uid: str) -> str:
-    """Gentle 0.55px vintage letterpress edge warmth — ZERO stroke-eating holes so 26px text stays solid & sharp!"""
+_HK_TRAD_MAP = str.maketrans({
+    "腾": "騰", "讯": "訊", "视": "視", "频": "頻", "优": "優", "动": "動",
+    "画": "畫", "疯": "瘋", "凤": "鳳", "卫": "衛", "苏": "蘇", "东": "東",
+    "国": "國", "粤": "粵", "双": "雙", "语": "語", "译": "譯", "长": "長",
+    "简": "簡", "内": "內", "无": "無", "挂": "掛", "欧": "歐", "韩": "韓",
+    "区": "區", "复": "復", "码": "碼", "纯": "純", "净": "淨", "结": "結",
+    "热": "熱", "远": "遠", "鉴": "鑑", "侠": "俠", "园": "園", "烂": "爛",
+    "电": "電", "枪": "槍", "诸": "諸", "拨": "撥", "寻": "尋", "学": "學",
+    "华": "華", "轻": "輕", "极": "極", "猫": "貓", "樱": "櫻", "银": "銀",
+    "弹": "彈", "桜": "櫻",
+})
+
+
+def to_hk_trad(text: str) -> str:
+    return text.translate(_HK_TRAD_MAP) if text else text
+
+
+def _is_light_color(hex_col: str) -> bool:
+    h = hex_col.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    return lum >= 155
+
+
+def _frame_print_defs(uid: str) -> str:
+    """Subtle vintage edge warmth applied ONLY to plaques/seals — NEVER wobble text strokes!"""
     return f"""
     <filter id="lp_{uid}" x="-6%" y="-6%" width="112%" height="112%">
       <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="17" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.55" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.45" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     """
 
@@ -62,7 +88,6 @@ def _gear_points(cx: float, cy: float, r_out: float, r_in: float, teeth: int = 1
 
 
 def _three_stars_crest(cx: float, cy: float, col: str) -> str:
-    """Homage to Image 5 《三星商標》 iconic three-star triangle crest inside vintage seals!"""
     def star(sx, sy, r=6.2):
         pts = []
         for i in range(10):
@@ -82,7 +107,7 @@ def _three_stars_crest(cx: float, cy: float, col: str) -> str:
 def _svg_haiyan_contour(lbl: str, sub: str, main_col: str, rim_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif" if is_cjk else "'Bungee','Cooper Black',sans-serif"
+    font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if is_cjk else "'Bungee','Rockwell Extra Bold',sans-serif"
     fs = 68 if len(lbl) <= 5 else (58 if len(lbl) <= 8 else 48)
     sub_clean = sub if (sub and len(sub) <= 6) else ""
     sub_el = ""
@@ -94,13 +119,13 @@ def _svg_haiyan_contour(lbl: str, sub: str, main_col: str, rim_col: str, uid: st
         </g>"""
 
     return f"""<svg id="rt_svg" data-arch="haiyan" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
-        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-              fill="{rim_col}" stroke="{rim_col}" stroke-width="20" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-              fill="{IVORY}" stroke="{IVORY}" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
+        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.8"
+              fill="{rim_col}" stroke="{rim_col}" stroke-width="19" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.8"
+              fill="{IVORY}" stroke="{IVORY}" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text id="rt_main" x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.8"
               fill="{main_col}">{esc}</text>
         {sub_el}
       </g>
@@ -108,56 +133,86 @@ def _svg_haiyan_contour(lbl: str, sub: str, main_col: str, rim_col: str, uid: st
 
 
 # =============================================================================
-# ARCHETYPE 2: 《前進》 Frameless Winged Italic Speed Signboard (TIGHT, CHUNKY!)
+# ARCHETYPE 2: 《前進》 Frameless Winged Italic Speed Signboard (15:1 CONTRAST!)
 # =============================================================================
 def _svg_qianjin_wing(lbl: str, inline_sub: str, fill_col: str, accent_col: str, uid: str) -> str:
     display_lbl = f"{lbl} {inline_sub}" if inline_sub else lbl
     esc = html_lib.escape(display_lbl)
     is_cjk = has_cjk(display_lbl)
-    # Ultra-chunky zero-hairline slanted signboard typography!
-    if is_cjk:
-        font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif"
-    elif inline_sub:  # FPS badges -> super solid Bungee/Cooper Black!
-        font = "'Bungee','Cooper Black',sans-serif"
+    # Wide-open counter fonts ONLY (ZCOOLQingKeHuangYou for CJK, Bungee for Latin) — NEVER bloated Cooper Black!
+    font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if is_cjk else "'Bungee','Rockwell Extra Bold',sans-serif"
+    fs = 66 if len(display_lbl) <= 6 else (56 if len(display_lbl) <= 10 else 46)
+    light = _is_light_color(fill_col)
+
+    if light:
+        # HIGH-LUMINANCE FILL (APPLE TV+, 60/120/24 FPS, ViuTV):
+        # ZERO white-on-white stroke bloat! Pure crisp obsidian outline around luminous fill -> razor-sharp!
+        text_layers = f"""
+          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.4"
+                fill="{INK}" stroke="{INK}" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text id="rt_main" x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.4"
+                fill="{fill_col}">{esc}</text>
+        """
     else:
-        font = "'Cooper Black','Bungee',sans-serif"
-    fs = 68 if len(display_lbl) <= 6 else (58 if len(display_lbl) <= 10 else 48)
+        # DEEP SATURATED FILL (NETFLIX, DISNEY+, BILIBILI, TVB, iQIYI):
+        # Clean thin 5.5px ivory halo (never welds letters!) + crisp obsidian outer shadow
+        text_layers = f"""
+          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.4"
+                fill="{INK}" stroke="{INK}" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.4"
+                fill="{IVORY}" stroke="{IVORY}" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text id="rt_main" x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.4"
+                fill="{fill_col}">{esc}</text>
+        """
 
     return f"""<svg id="rt_svg" data-arch="qianjin" width="1100" height="126" viewBox="0 0 1100 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
-        <!-- Tight iconic 《前進》 tapered speed-wing blade hugging the crown (maximizes letter height!) -->
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
         <polygon id="rt_wing_top" points="400,14 600,14 592,23 388,23"
-                 fill="{accent_col}" stroke="{INK}" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill"/>
+                 fill="{accent_col}" stroke="{INK}" stroke-width="4.0" stroke-linejoin="round" paint-order="stroke fill"/>
         <polygon id="rt_wing_bot" points="410,96 588,96 582,102 402,102"
-                 fill="{accent_col}" stroke="{INK}" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill"/>
-        <g id="rt_skew_g" transform="skewX(-11) translate(15,0)">
-          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-                fill="{INK}" stroke="{INK}" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-                fill="{IVORY}" stroke="{IVORY}" stroke-width="7.5" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-          <text id="rt_main" x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-                fill="{fill_col}">{esc}</text>
+                 fill="{accent_col}" stroke="{INK}" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke fill"/>
+        <g id="rt_skew_g" transform="skewX(-10) translate(14,0)">
+          {text_layers}
         </g>
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 3: 《宇宙》 Frameless Meridian Globe Emblem (LARGE BOLD TEXT + COMPACT GLOBE!)
+# ARCHETYPE 3: 《宇宙》 Frameless Meridian Globe Emblem (ADAPTIVE HIGH CONTRAST!)
 # =============================================================================
 def _svg_yuzhou_globe(lbl: str, globe_col: str, txt_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif" if is_cjk else "'Bungee','Cooper Black',sans-serif"
-    # +40% larger text relative to globe height -> crystal-clear at 26px!
+    font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if is_cjk else "'Bungee','Rockwell Extra Bold',sans-serif"
     fs = 64 if len(lbl) <= 6 else (56 if len(lbl) <= 10 else 48)
     cx, cy = 550, 62
-    rx, ry = 54, 44  # Slightly wider, compact-height vintage globe so letters dominate vertically!
+    rx, ry = 54, 44
+    light = _is_light_color(txt_col)
+
+    if light:
+        # Gold/Yellow DTS:X -> DARK OBSIDIAN contour separates bright gold cleanly from the red globe!
+        text_layers = f"""
+          <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
+                fill="{INK}" stroke="{INK}" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text id="rt_main" x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
+                fill="{txt_col}">{esc}</text>
+        """
+    else:
+        # Rich Red/Cobalt/Rust -> crisp 7.5px Ivory halo separates saturated letters cleanly from the globe!
+        text_layers = f"""
+          <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
+                fill="{INK}" stroke="{INK}" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
+                fill="{IVORY}" stroke="{IVORY}" stroke-width="7.5" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text id="rt_main" x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
+                fill="{txt_col}">{esc}</text>
+        """
 
     return f"""<svg id="rt_svg" data-arch="yuzhou" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
         <g stroke="{INK}" stroke-width="6.5" opacity="0.55">
           <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none"/>
         </g>
@@ -168,12 +223,7 @@ def _svg_yuzhou_globe(lbl: str, globe_col: str, txt_col: str, uid: str) -> str:
           <path d="M {cx-48} {cy-22} Q {cx} {cy-10} {cx+48} {cy-22}"/>
           <path d="M {cx-48} {cy+22} Q {cx} {cy+10} {cx+48} {cy+22}"/>
         </g>
-        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-              fill="{INK}" stroke="{INK}" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-              fill="{IVORY}" stroke="{IVORY}" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
-              fill="{txt_col}">{esc}</text>
+        {text_layers}
       </g>
     </svg>"""
 
@@ -185,8 +235,7 @@ def _svg_trademark_seal_ribbon(lbl: str, sub: str, seal_ch: str, main_col: str, 
                                scalloped: bool = False, use_stars: bool = False) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    # Chunky Cooper Black / Rockwell Extra Bold / ZenOldMinchoBlack — ZERO thin hairlines!
-    font = "'ZenOldMinchoBlack','STHupo',serif" if is_cjk else "'Cooper Black','Rockwell Extra Bold',serif"
+    font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if is_cjk else "'Cooper Black','Rockwell Extra Bold',serif"
     fs = 62 if len(lbl) <= 4 else (52 if len(lbl) <= 7 else (44 if len(lbl) <= 11 else 36))
     cx, cy = 58, 60
     poly = _gear_points(cx, cy, 46, 40 if scalloped else 38, teeth=16)
@@ -202,71 +251,69 @@ def _svg_trademark_seal_ribbon(lbl: str, sub: str, seal_ch: str, main_col: str, 
         )
     else:
         s_fs = 31 if len(seal_ch) <= 1 else (23 if len(seal_ch) <= 2 else 17)
-        s_font = "'ZenOldMinchoBlack','STHupo',serif" if has_cjk(seal_ch) else "'Bungee','Cooper Black',sans-serif"
+        s_font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if has_cjk(seal_ch) else "'Bungee','Cooper Black',sans-serif"
         seal_inner = (
             f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-family="{s_font}" font-size="{s_fs}" font-weight="900" fill="{main_col}">{html_lib.escape(seal_ch)}</text>'
-            f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'ZenOldMinchoBlack\',\'Bungee\',serif" font-size="11.5" font-weight="900" letter-spacing="0.8" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
+            f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'NotoSerifTC\',\'Bungee\',serif" font-size="11.5" font-weight="900" letter-spacing="0.8" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
         )
 
     return f"""<svg id="rt_svg" data-arch="seal_ribbon" width="1100" height="122" viewBox="0 0 1100 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
-        <path id="rt_rib_out" d="" fill="{accent_bg}" stroke="{main_col}" stroke-width="4.6"/>
-        <path id="rt_rib_in" d="" fill="none" stroke="{inner_line}" stroke-width="1.8"/>
-        <text id="rt_main" x="124" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.0"
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
+        <g filter="url(#lp_{uid})">
+          <path id="rt_rib_out" d="" fill="{accent_bg}" stroke="{main_col}" stroke-width="4.6"/>
+          <path id="rt_rib_in" d="" fill="none" stroke="{inner_line}" stroke-width="1.8"/>
+          <polygon points="{poly}" fill="{main_col}" stroke="{IVORY}" stroke-width="3.0" stroke-linejoin="round"/>
+          <circle cx="{cx}" cy="{cy}" r="33.5" fill="{IVORY}" stroke="{main_col}" stroke-width="3.2"/>
+          <circle cx="{cx}" cy="{cy}" r="28" fill="none" stroke="{main_col}" stroke-width="1.4" stroke-dasharray="3.5 2"/>
+        </g>
+        <text id="rt_main" x="124" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
               fill="{ribbon_txt}">{esc}</text>
-        <polygon points="{poly}" fill="{main_col}" stroke="{IVORY}" stroke-width="3.0" stroke-linejoin="round"/>
-        <circle cx="{cx}" cy="{cy}" r="33.5" fill="{IVORY}" stroke="{main_col}" stroke-width="3.2"/>
-        <circle cx="{cx}" cy="{cy}" r="28" fill="none" stroke="{main_col}" stroke-width="1.4" stroke-dasharray="3.5 2"/>
         {seal_inner}
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 5: 《香港茶餐廳 / 麻雀 / 風箏牌 / 复古打印机》
-# Heavy Plump Vintage Chinese Display + Overlapping Vermilion Red Chop Stamp!
+# ARCHETYPE 5: 《香港茶餐廳 / 麻雀 / 复古打印机》
+# Razor-Crisp ZenOldMinchoBlack Lead-Type (ZERO STHupo Blobbing!) + Red Chop Stamp!
 # =============================================================================
-def _svg_heritage_chop(lbl: str, chop_ch: str, txt_col: str, chop_col: str, uid: str, hupo: bool = False) -> str:
+def _svg_heritage_chop(lbl: str, chop_ch: str, txt_col: str, chop_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    if is_cjk:
-        # Chunky STHupo (华文琥珀) & ZenOldMinchoBlack (重明朝) — ZERO spindly thin brush strokes!
-        font = "'STHupo','ZenOldMinchoBlack',serif" if hupo else "'ZenOldMinchoBlack','STHupo',serif"
-    else:
-        font = "'Cooper Black','Rockwell Extra Bold',serif"
-    fs = 78 if len(lbl) <= 3 else (70 if len(lbl) <= 5 else (58 if len(lbl) <= 8 else 48))
+    # 100% ZenOldMinchoBlack for CJK (crystal-open counters on 特效字幕 / 人人字幕 / 国粤双语!)
+    # and clean Bungee/Rockwell for non-CJK (MULTI, ENG, SDH, FORCED, SweetSub, Erai-raws)!
+    font = "'NotoSerifTC','ZenOldMinchoBlack',serif" if is_cjk else "'Bungee','Rockwell Extra Bold',sans-serif"
+    fs = 76 if len(lbl) <= 3 else (68 if len(lbl) <= 5 else (56 if len(lbl) <= 8 else 46))
 
-    t_sw = "0" if (is_cjk and hupo) else "1.1"
     return f"""<svg id="rt_svg" data-arch="chop" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
-        <!-- Bold ink silhouette halo + crisp plump vintage Hanzi -->
-        <text x="500" y="92" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.0"
-              fill="{INK}" stroke="{INK}" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="500" y="92" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.0"
-              fill="{txt_col}" stroke="{txt_col}" stroke-width="{t_sw}" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
+        <!-- Crisp dark obsidian outline + razor-sharp un-wobbled lead-type typography (zero counter collapse!) -->
+        <text x="500" y="90" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="4.0"
+              fill="{INK}" stroke="{INK}" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text id="rt_main" x="500" y="90" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="4.0"
+              fill="{txt_col}">{esc}</text>
         <!-- Signature Overlapping Vermilion Red Chop Stamp (`印`) -->
         <g id="rt_chop" transform="translate(600,10) rotate(6)">
           <rect x="0" y="0" width="36" height="44" rx="4" fill="{chop_col}" stroke="{IVORY}" stroke-width="2.6"/>
           <rect x="3.5" y="3.5" width="29" height="37" rx="2" fill="none" stroke="{IVORY}" stroke-width="1.3" opacity="0.9"/>
-          <text x="18" y="32" text-anchor="middle" font-family="'ZenOldMinchoBlack','STHupo',serif" font-size="26" font-weight="900" fill="{IVORY}">{html_lib.escape(chop_ch)}</text>
+          <text x="18" y="32" text-anchor="middle" font-family="'NotoSerifTC','ZenOldMinchoBlack',serif" font-size="25" font-weight="900" fill="{IVORY}">{html_lib.escape(chop_ch)}</text>
         </g>
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 6: 《老香港茶樓海棠角牌匾》 Chunky Bold Concave-Corner Heritage Plaque
+# ARCHETYPE 6: 《老香港茶樓海棠角牌匾》 Chunky Sculpted Concave-Corner Heritage Plaque
 # =============================================================================
 def _svg_hk_concave_plaque(lbl: str, left_tag: str, bg: str, fg: str, border_col: str, accent_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    # 100% ZERO-HAIRLINE chunky fonts: Cooper Black (short/medium), Bungee (long), ZenOldMinchoBlack / STHupo (CJK)!
     if is_cjk:
-        font = "'ZenOldMinchoBlack','STHupo',serif"
+        font = "'NotoSerifTC','ZenOldMinchoBlack',serif"
     else:
-        font = "'Cooper Black','Rockwell Extra Bold',serif" if len(lbl) <= 6 else "'Bungee','Cooper Black',sans-serif"
+        font = "'Cooper Black','Rockwell Extra Bold',serif" if len(lbl) <= 5 else "'Bungee','Rockwell Extra Bold',sans-serif"
     fs = 60 if len(lbl) <= 5 else (50 if len(lbl) <= 9 else 40)
     has_tag = bool(left_tag) and len(left_tag) <= 4
     tag_x = 116 if has_tag else 44
@@ -276,17 +323,19 @@ def _svg_hk_concave_plaque(lbl: str, left_tag: str, bg: str, fg: str, border_col
         t_fs = 21 if len(left_tag) <= 1 else (16 if len(left_tag) <= 2 else 13)
         tag_el = f"""
         <circle cx="58" cy="59" r="21" fill="{accent_col}" stroke="{border_col}" stroke-width="2.4"/>
-        <text x="58" y="66" text-anchor="middle" font-family="'ZenOldMinchoBlack','Bungee',serif" font-size="{t_fs}" font-weight="900" fill="{IVORY if accent_col != MUSTARD else INK}">{html_lib.escape(left_tag)}</text>
+        <text x="58" y="66" text-anchor="middle" font-family="'NotoSerifTC','Bungee',serif" font-size="{t_fs}" font-weight="900" fill="{IVORY if accent_col != MUSTARD else INK}">{html_lib.escape(left_tag)}</text>
         <line x1="92" y1="26" x2="92" y2="92" stroke="{border_col}" stroke-width="1.8" opacity="0.72"/>"""
 
     return f"""<svg id="rt_svg" data-arch="plaque" data-hastag="{'1' if has_tag else '0'}" width="1100" height="122" viewBox="0 0 1100 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_warm_print_defs(uid)}</defs>
-      <g filter="url(#lp_{uid})">
-        <path id="rt_plq_out" d="" fill="{bg}" stroke="{border_col}" stroke-width="4.6"/>
-        <path id="rt_plq_in" d="" fill="none" stroke="{border_col}" stroke-width="1.8" opacity="0.9"/>
-        <g id="rt_rivets" fill="{border_col}"></g>
+      <defs>{_frame_print_defs(uid)}</defs>
+      <g>
+        <g filter="url(#lp_{uid})">
+          <path id="rt_plq_out" d="" fill="{bg}" stroke="{border_col}" stroke-width="4.6"/>
+          <path id="rt_plq_in" d="" fill="none" stroke="{border_col}" stroke-width="1.8" opacity="0.9"/>
+          <g id="rt_rivets" fill="{border_col}"></g>
+        </g>
         {tag_el}
-        <text id="rt_main" x="{tag_x}" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.0"
+        <text id="rt_main" x="{tag_x}" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
               fill="{fg}">{esc}</text>
       </g>
     </svg>"""
@@ -323,7 +372,7 @@ AUTOFIT_RETRO_JS = """() => {
     }
   } else if (arch === 'qianjin') {
     const xL = bb.x - 4;
-    const xR = bb.x + bb.width + 24;
+    const xR = bb.x + bb.width + 22;
     const topBar = document.getElementById('rt_wing_top');
     const botBar = document.getElementById('rt_wing_bot');
     const topY = Math.max(10, bb.y - 14);
@@ -340,7 +389,7 @@ AUTOFIT_RETRO_JS = """() => {
   } else if (arch === 'chop') {
     const chop = document.getElementById('rt_chop');
     if (chop) {
-      const cx = bb.x + bb.width - 8;
+      const cx = bb.x + bb.width - 4;
       const cy = Math.max(6, bb.y - 10);
       chop.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(6)`);
     }
@@ -365,8 +414,8 @@ AUTOFIT_RETRO_JS = """() => {
 def render_retro_html(badge: dict) -> str:
     bid = badge["id"]
     grp = badge["group"]
-    lbl = badge["label"]
-    sub = badge.get("sub", "")
+    lbl = to_hk_trad(badge["label"])
+    sub = to_hk_trad(badge.get("sub", ""))
     is_cjk = has_cjk(lbl)
     uid = bid.replace("-", "_")
 
@@ -406,7 +455,7 @@ def render_retro_html(badge: dict) -> str:
         if bid.startswith("vis-hdr"):
             gcol, tcol = MUSTARD, RUST
         elif bid.startswith("aud-dts"):
-            gcol, tcol = RED, MUSTARD
+            gcol, tcol = RED, GOLD_HI
         elif bid.startswith("src-"):
             gcol, tcol = SKY_RET, COBALT
         else:
@@ -425,12 +474,12 @@ def render_retro_html(badge: dict) -> str:
         if bid in bg_map:
             fcol = bg_map[bid]
         elif grp == "gfps":
-            fcol = MUSTARD
+            fcol = GOLD_HI
         elif grp == "gs":
             fcol = COBALT if badge.get("tier") != "warn" else RED
         else:
             fcol = EMERALD if hash(bid) % 3 == 0 else (COBALT if hash(bid) % 3 == 1 else RED)
-        acol = MUSTARD if fcol in (RED, COBALT, JADE, INK) else IVORY
+        acol = MUSTARD if fcol in (RED, COBALT, JADE, IVORY) else IVORY
         inline_sub = sub if grp == "gfps" else ""
         svg = _svg_qianjin_wing(lbl, inline_sub, fcol, acol, uid=uid)
         return f'<div class="rt-wrap" id="badge">{svg}</div>'
@@ -448,7 +497,7 @@ def render_retro_html(badge: dict) -> str:
         svg = _svg_haiyan_contour(lbl, sub, mcol, rcol, uid=uid)
         return f'<div class="rt-wrap" id="badge">{svg}</div>'
 
-    # 5. 《麻雀 / 大排檔 / 風箏牌》 Chunky Plump Heritage Display + Overlapping Red Chop Stamp!
+    # 5. 《香港茶餐廳 / 麻雀 / 复古打印机》 Razor-Crisp ZenOldMinchoBlack + Red Chop Stamp!
     if grp in ("gla", "gsub", "gsubm", "gfan"):
         chop_ch = {"gla": "音", "gsub": "字", "gsubm": "封", "gfan": "譯"}[grp]
         if bid == "sub-fx":
@@ -457,10 +506,9 @@ def render_retro_html(badge: dict) -> str:
             chop_ch = "譯"
         elif bid == "lang-yue":
             chop_ch = "粵"
-        tcol = IVORY if grp in ("gsub", "gla") else MUSTARD
+        tcol = IVORY if grp in ("gsub", "gla") else GOLD_HI
         ccol = RED if grp != "gsubm" else COBALT
-        # Use chunky STHupo (华文琥珀) for Fansubs & FX Subs, heavy ZenOldMinchoBlack for Languages/Subtitles!
-        svg = _svg_heritage_chop(lbl, chop_ch, tcol, ccol, uid=uid, hupo=(grp == "gfan" or bid in ("sub-fx", "lang-shangyi", "lang-changyi")))
+        svg = _svg_heritage_chop(lbl, chop_ch, tcol, ccol, uid=uid)
         return f'<div class="rt-wrap" id="badge">{svg}</div>'
 
     # 6. 《老香港茶樓海棠角牌匾》 Chunky Sculpted Concave-Corner Heritage Enamel Plaque
@@ -484,10 +532,10 @@ def render_retro_html(badge: dict) -> str:
 
 
 FONT_CSS = """
+@font-face { font-family: 'NotoSerifTC'; src: url('/NotoSerifTC.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'ZenOldMinchoBlack'; src: url('/ZenOldMinchoBlack.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'ZCOOLQingKeHuangYou'; src: url('/ZCOOLQingKeHuangYou.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'Bungee'; src: url('/Bungee.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'Shrikhand'; src: url('/Shrikhand.ttf') format('truetype'); font-weight: 100 900; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
@@ -526,8 +574,8 @@ def setup_retro_page(browser):
     page.route("http://fonts.local/**", handle_route)
     page.goto("http://fonts.local/index.html", wait_until="load")
     page.evaluate("""async () => {
-      const fams = ['ZenOldMinchoBlack','ZCOOLQingKeHuangYou','Bungee','Shrikhand'];
-      await Promise.all(fams.map(f => document.fonts.load(`48px "${f}"`)));
+      const fams = ['NotoSerifTC','ZenOldMinchoBlack','ZCOOLQingKeHuangYou','Bungee'];
+      await Promise.all(fams.map(f => document.fonts.load(`900 48px "${f}"`)));
       await document.fonts.ready;
     }""")
     return page
@@ -598,7 +646,7 @@ def render_retro_pack(only_ids=None, out_dir: Path = None, dims_out: Path = None
     elif not out_dir:
         dims["hk-retro"] = widths
         dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
-    print(f"Done hk-retro: {len(targets)} full-bleed 128px HK Retro v4 Bold PNG badges!")
+    print(f"Done hk-retro: {len(targets)} full-bleed 128px HK Retro v5 Razor-Contrast PNG badges!")
 
 
 if __name__ == "__main__":

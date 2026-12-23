@@ -31,7 +31,7 @@
 | :--- | :--- | :--- |
 | **Signature**（影院主推） | 独立精雕影院艺术品牌标，95% 满画幅占高 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Signature.json` |
 | **Mirror**（NEW · 镜面线框） | 源自《留白 · Mirror surface》：建筑几何前景线框 + 失焦香槟金/玫瑰粉镜面背板 + 顶角 3D 透视棱线 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Mirror.json` |
-| **Retro**（NEW · 港式复古） | 港式复古广告商标风：海燕双轮廓、前進速度翼、宇宙地球仪、红塔三星印、红印压角与海棠角老牌匾 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Retro.json` |
+| **Retro**（NEW · 港式復古） | 全港式繁體招牌风：海燕双轮廓、前進速度翼、宇宙地球仪、红塔三星印、红印压角与海棠角老牌匾（刀刻高对比版） | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Retro.json` |
 | **Vertigo**（眩晕霓虹） | 红蓝/品红青垂直色散双影 + 交叠高能白核，沉浸式视觉眩晕霓虹 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Vertigo.json` |
 | **Monster**（怪兽漫画） | 灵魂歪扭尖角手写体 + 经典品牌/规格 Logo 怪兽化（Dolby/HDR/DTS/B站/Prime 等）+ 克制品牌配色 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Monster.json` |
 | **Glass** | 真·全半圆液态玻璃胶囊（去生硬外框，VisionOS 风格） | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Glass.json` |
