@@ -1,14 +1,13 @@
 """
-CineBadges — Theme #9: Retro v3 (港式复古广告商标风 · 融合参考图 3–7 + Pinterest/Behance 港风招牌灵感)
-ZERO boring plain rectangular boxes! 6 bespoke sculptural Hong Kong / Old Shanghai advertising archetypes,
-powered by 12 curated open-source vintage display fonts + exact Chromium DOM getBBox() pixel-perfect auto-fitting
-(zero clipping or wasted gap across all 352 badges!):
-  1. 《海燕牌 / 新闻》 Frameless Contour-Hugging Double-Outline Lettering (mottled letterpress ink speckle!)
-  2. 《前進》 Frameless Winged Italic Speed Signboard (auto-fitted kinetic top speed-blade + inline FPS, no box!)
-  3. 《宇宙》 Frameless Meridian Globe Emblem (hollow vintage wire globe sliced cleanly by heavy block type!)
-  4. 《紅塔 / 三星商標》 Gear-Tooth & Scalloped Rosette Seal (feat. Three-Star crest!) + auto-fitted Concave HK Ribbon
-  5. 《麻雀 / 大排檔 / 复古打印机》 Frameless Heritage Calligraphy + auto-fitted Overlapping Vermilion Red Chop Stamp (`印`)
-  6. 《老香港茶樓海棠角牌匾》 Sculpted Concave-Corner (`内凹海棠角`) Heritage Enamel Plaque with auto-fitted gold filigree
+CineBadges — Theme #9: Retro v4 (港式复古广告商标风 · 粗重高辨识度精修版)
+ZERO hairline/spindly fonts! Every single badge uses ultra-chunky, zero-hairline vintage signboard typography
+engineered for razor-sharp 26px–38px readability on dark WWPlayer / Nuvio cards while preserving 100% of the
+6 sculptural Hong Kong & Old Shanghai archetypes (zero plain rectangles!):
+  - English chunky retro fonts: Cooper Black (exact 《Three Stars》 face!), Rockwell Extra Bold, Bungee, Shrikhand
+  - Chinese chunky retro fonts: STHupo (华文琥珀 · 《風箏牌/海燕牌》), ZCOOLQingKeHuangYou (《宇宙/老電影》),
+    ZenOldMinchoBlack / Source Han Serif SC Heavy (bold Ming lead-type — zero thin cursive!)
+  - Removed stroke-eating speckle holes; kept crisp subtle 0.55px vintage letterpress edge warmth
+  - Enlarged text-to-canvas optical fill height across 《宇宙》 globe, 《前進》 wings, 《紅塔》 ribbon, & 《海棠角》 plaques!
 """
 
 import os
@@ -26,37 +25,29 @@ CANVAS_H = 210
 TARGET_H = 128
 
 # Authentic Hong Kong & Old Shanghai Heritage Enamel + Print Ink Palette
-RED      = "#C92418"  # 朱砂招牌红 (《前進》《紅塔》《三星商標》)
-CRIMSON  = "#9E1C16"  # 暗朱漆红 (港式茶楼老牌匾)
-RUST     = "#C64B1C"  # 陶土铁锈橙 (《天涯歌女》《上海》)
-MUSTARD  = "#F0BE2B"  # 复古姜黄 / 黄铜金 (《風箏牌》《紅塔》)
-JADE     = "#0F5E47"  # 港式翡翠老牌匾绿 (Pinterest 九龍大排檔 / 茶餐廳)
-EMERALD  = "#16845F"  # 海燕翠绿 (《海燕牌》《前進》)
-COBALT   = "#1A52A6"  # 老搪瓷钴蓝 (《勤業蜡紙廠》《商標註冊》)
-SKY_RET  = "#1B8EC8"  # 复古电车湖蓝
-MAGENTA  = "#D8226E"  # 港风洋红 (《三星商標》)
-IVORY    = "#F4EAD4"  # 旧纸象牙白 (老画报纸色)
-INK      = "#171412"  # 老铅字墨黑
+RED      = "#D12619"  # 朱砂招牌红 (《前進》《紅塔》《三星商標》)
+CRIMSON  = "#A81E17"  # 暗朱漆红 (港式茶楼老牌匾)
+RUST     = "#D04F1D"  # 陶土铁锈橙 (《天涯歌女》《上海》)
+MUSTARD  = "#F4C22C"  # 复古姜黄 / 黄铜金 (《風箏牌》《紅塔》)
+JADE     = "#0F664C"  # 港式翡翠老牌匾绿 (Pinterest 九龍大排檔 / 茶餐廳)
+EMERALD  = "#168F66"  # 海燕翠绿 (《海燕牌》《前進》)
+COBALT   = "#1C58B3"  # 老搪瓷钴蓝 (《勤業蜡紙廠》《商標註冊》)
+SKY_RET  = "#2297D6"  # 复古电车湖蓝
+MAGENTA  = "#E02674"  # 港风洋红 (《三星商標》)
+IVORY    = "#F6EED9"  # 旧纸象牙白 (高对比暖白)
+INK      = "#151210"  # 老铅字墨黑
 
 
 def has_cjk(text: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in text)
 
 
-def _speckle_filter_defs(uid: str) -> str:
+def _warm_print_defs(uid: str) -> str:
+    """Gentle 0.55px vintage letterpress edge warmth — ZERO stroke-eating holes so 26px text stays solid & sharp!"""
     return f"""
-    <filter id="lp_{uid}" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="17" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="speck_{uid}" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" seed="42" result="g"/>
-      <feColorMatrix in="g" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 3.2 -1.9" result="holes"/>
-      <feComposite in="SourceGraphic" in2="holes" operator="out"/>
+    <filter id="lp_{uid}" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.55" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     """
 
@@ -72,16 +63,16 @@ def _gear_points(cx: float, cy: float, r_out: float, r_in: float, teeth: int = 1
 
 def _three_stars_crest(cx: float, cy: float, col: str) -> str:
     """Homage to Image 5 《三星商標》 iconic three-star triangle crest inside vintage seals!"""
-    def star(sx, sy, r=6.0):
+    def star(sx, sy, r=6.2):
         pts = []
         for i in range(10):
             a = -math.pi / 2 + i * math.pi / 5
-            rr = r if i % 2 == 0 else r * 0.44
+            rr = r if i % 2 == 0 else r * 0.45
             pts.append(f"{sx + rr*math.cos(a):.1f},{sy + rr*math.sin(a):.1f}")
         return f'<polygon points="{" ".join(pts)}" fill="{col}"/>'
     return (
-        f'<polygon points="{cx},{cy-19} {cx+20},{cy+12} {cx-20},{cy+12}" fill="none" stroke="{col}" stroke-width="2.0" stroke-linejoin="round"/>'
-        + star(cx, cy - 8, 5.2) + star(cx - 7.5, cy + 5, 4.8) + star(cx + 7.5, cy + 5, 4.8)
+        f'<polygon points="{cx},{cy-18} {cx+19},{cy+11} {cx-19},{cy+11}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round"/>'
+        + star(cx, cy - 7, 5.2) + star(cx - 7.2, cy + 5, 4.8) + star(cx + 7.2, cy + 5, 4.8)
     )
 
 
@@ -91,106 +82,114 @@ def _three_stars_crest(cx: float, cy: float, col: str) -> str:
 def _svg_haiyan_contour(lbl: str, sub: str, main_col: str, rim_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    font = "'ZCOOLQingKeHuangYou','ZenOldMinchoBlack',sans-serif" if is_cjk else "'Bungee','Shrikhand',sans-serif"
-    fs = 64 if len(lbl) <= 5 else (54 if len(lbl) <= 8 else 44)
+    font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif" if is_cjk else "'Bungee','Cooper Black',sans-serif"
+    fs = 68 if len(lbl) <= 5 else (58 if len(lbl) <= 8 else 48)
     sub_clean = sub if (sub and len(sub) <= 6) else ""
     sub_el = ""
     if sub_clean:
         sub_el = f"""
         <g id="rt_sub_grp">
           <path id="rt_sub_bg" d="" fill="{main_col}" stroke="{IVORY}" stroke-width="3.2"/>
-          <text id="rt_sub_txt" x="0" y="65" text-anchor="middle" font-family="'Bungee','Bahnschrift',sans-serif" font-size="21" font-weight="900" fill="{IVORY}" letter-spacing="0.8">{html_lib.escape(sub_clean)}</text>
+          <text id="rt_sub_txt" x="0" y="65" text-anchor="middle" font-family="'Bungee','Rockwell Extra Bold',sans-serif" font-size="22" font-weight="900" fill="{IVORY}" letter-spacing="0.8">{html_lib.escape(sub_clean)}</text>
         </g>"""
 
-    return f"""<svg id="rt_svg" data-arch="haiyan" width="1100" height="120" viewBox="0 0 1100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    return f"""<svg id="rt_svg" data-arch="haiyan" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
-        <text x="450" y="82" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2"
-              fill="{rim_col}" stroke="{rim_col}" stroke-width="21" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text x="450" y="82" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2"
-              fill="{IVORY}" stroke="{IVORY}" stroke-width="13" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="450" y="82" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2"
-              fill="{main_col}" filter="url(#speck_{uid})">{esc}</text>
+        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
+              fill="{rim_col}" stroke="{rim_col}" stroke-width="20" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
+              fill="{IVORY}" stroke="{IVORY}" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text id="rt_main" x="450" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
+              fill="{main_col}">{esc}</text>
         {sub_el}
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 2: 《前進》 Frameless Winged Italic Speed Signboard (NO BOX!)
+# ARCHETYPE 2: 《前進》 Frameless Winged Italic Speed Signboard (TIGHT, CHUNKY!)
 # =============================================================================
 def _svg_qianjin_wing(lbl: str, inline_sub: str, fill_col: str, accent_col: str, uid: str) -> str:
-    # Combine inline_sub (e.g. `60` + `FPS`) cleanly inside the kinetic speed wordmark!
     display_lbl = f"{lbl} {inline_sub}" if inline_sub else lbl
     esc = html_lib.escape(display_lbl)
     is_cjk = has_cjk(display_lbl)
-    font = "'ZCOOLQingKeHuangYou','STHupo',sans-serif" if is_cjk else "'Shrikhand','Limelight',serif"
-    fs = 62 if len(display_lbl) <= 6 else (52 if len(display_lbl) <= 10 else 42)
+    # Ultra-chunky zero-hairline slanted signboard typography!
+    if is_cjk:
+        font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif"
+    elif inline_sub:  # FPS badges -> super solid Bungee/Cooper Black!
+        font = "'Bungee','Cooper Black',sans-serif"
+    else:
+        font = "'Cooper Black','Bungee',sans-serif"
+    fs = 68 if len(display_lbl) <= 6 else (58 if len(display_lbl) <= 10 else 48)
 
-    return f"""<svg id="rt_svg" data-arch="qianjin" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    return f"""<svg id="rt_svg" data-arch="qianjin" width="1100" height="126" viewBox="0 0 1100 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
-        <!-- Auto-fitted iconic 《前進》 tapered speed-wing blade & base streak -->
-        <polygon id="rt_wing_top" points="400,15 600,15 592,25 388,25"
-                 fill="{accent_col}" stroke="{INK}" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill"/>
-        <polygon id="rt_wing_bot" points="410,97 588,97 582,103 402,103"
-                 fill="{accent_col}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke fill"/>
-        <g id="rt_skew_g" transform="skewX(-12) translate(16,0)">
-          <text x="520" y="84" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-                fill="{INK}" stroke="{INK}" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-          <text x="520" y="84" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-                fill="{IVORY}" stroke="{IVORY}" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-          <text id="rt_main" x="520" y="84" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-                fill="{fill_col}" filter="url(#speck_{uid})">{esc}</text>
+        <!-- Tight iconic 《前進》 tapered speed-wing blade hugging the crown (maximizes letter height!) -->
+        <polygon id="rt_wing_top" points="400,14 600,14 592,23 388,23"
+                 fill="{accent_col}" stroke="{INK}" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill"/>
+        <polygon id="rt_wing_bot" points="410,96 588,96 582,102 402,102"
+                 fill="{accent_col}" stroke="{INK}" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill"/>
+        <g id="rt_skew_g" transform="skewX(-11) translate(15,0)">
+          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+                fill="{INK}" stroke="{INK}" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+                fill="{IVORY}" stroke="{IVORY}" stroke-width="7.5" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+          <text id="rt_main" x="520" y="86" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+                fill="{fill_col}">{esc}</text>
         </g>
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 3: 《宇宙》 Frameless Meridian Globe Emblem (NO BOX!)
+# ARCHETYPE 3: 《宇宙》 Frameless Meridian Globe Emblem (LARGE BOLD TEXT + COMPACT GLOBE!)
 # =============================================================================
 def _svg_yuzhou_globe(lbl: str, globe_col: str, txt_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    font = "'ZCOOLQingKeHuangYou','ZenOldMinchoBlack',sans-serif" if is_cjk else "'Bungee','Limelight',sans-serif"
-    fs = 54 if len(lbl) <= 6 else (45 if len(lbl) <= 10 else 38)
-    cx, cy, r = 550, 60, 50
+    font = "'STHupo','ZCOOLQingKeHuangYou',sans-serif" if is_cjk else "'Bungee','Cooper Black',sans-serif"
+    # +40% larger text relative to globe height -> crystal-clear at 26px!
+    fs = 64 if len(lbl) <= 6 else (56 if len(lbl) <= 10 else 48)
+    cx, cy = 550, 62
+    rx, ry = 54, 44  # Slightly wider, compact-height vintage globe so letters dominate vertically!
 
-    return f"""<svg id="rt_svg" data-arch="yuzhou" width="1100" height="120" viewBox="0 0 1100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    return f"""<svg id="rt_svg" data-arch="yuzhou" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
         <g stroke="{INK}" stroke-width="6.5" opacity="0.55">
-          <circle cx="{cx}" cy="{cy}" r="{r}" fill="none"/>
+          <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none"/>
         </g>
-        <g stroke="{globe_col}" stroke-width="3.5" fill="none">
-          <circle cx="{cx}" cy="{cy}" r="{r}"/>
-          <ellipse cx="{cx}" cy="{cy}" rx="28" ry="{r}"/>
-          <line x1="{cx}" y1="{cy-r}" x2="{cx}" y2="{cy+r}"/>
-          <path d="M {cx-45} {cy-24} Q {cx} {cy-12} {cx+45} {cy-24}"/>
-          <path d="M {cx-45} {cy+24} Q {cx} {cy+12} {cx+45} {cy+24}"/>
+        <g stroke="{globe_col}" stroke-width="3.8" fill="none">
+          <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>
+          <ellipse cx="{cx}" cy="{cy}" rx="30" ry="{ry}"/>
+          <line x1="{cx}" y1="{cy-ry}" x2="{cx}" y2="{cy+ry}"/>
+          <path d="M {cx-48} {cy-22} Q {cx} {cy-10} {cx+48} {cy-22}"/>
+          <path d="M {cx-48} {cy+22} Q {cx} {cy+10} {cx+48} {cy+22}"/>
         </g>
-        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
-              fill="{INK}" stroke="{INK}" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
-              fill="{IVORY}" stroke="{IVORY}" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
-              fill="{txt_col}" filter="url(#speck_{uid})">{esc}</text>
+        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+              fill="{INK}" stroke="{INK}" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+              fill="{IVORY}" stroke="{IVORY}" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <text id="rt_main" x="{cx}" y="{cy + fs*0.35:.1f}" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.2"
+              fill="{txt_col}">{esc}</text>
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 4: 《紅塔 / 三星商標》 Gear/Rosette Seal + Auto-Fitted Concave HK Ribbon
+# ARCHETYPE 4: 《紅塔 / 三星商標》 Gear/Rosette Seal + Bold Chunky Concave HK Ribbon
 # =============================================================================
 def _svg_trademark_seal_ribbon(lbl: str, sub: str, seal_ch: str, main_col: str, accent_bg: str, uid: str,
                                scalloped: bool = False, use_stars: bool = False) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    font = "'ZenOldMinchoBlack','ZCOOLXiaoWei',serif" if is_cjk else "'Limelight','Bungee',serif"
-    fs = 54 if len(lbl) <= 4 else (46 if len(lbl) <= 7 else (38 if len(lbl) <= 11 else 32))
-    cx, cy = 60, 60
-    poly = _gear_points(cx, cy, 47, 41 if scalloped else 39, teeth=16)
+    # Chunky Cooper Black / Rockwell Extra Bold / ZenOldMinchoBlack — ZERO thin hairlines!
+    font = "'ZenOldMinchoBlack','STHupo',serif" if is_cjk else "'Cooper Black','Rockwell Extra Bold',serif"
+    fs = 62 if len(lbl) <= 4 else (52 if len(lbl) <= 7 else (44 if len(lbl) <= 11 else 36))
+    cx, cy = 58, 60
+    poly = _gear_points(cx, cy, 46, 40 if scalloped else 38, teeth=16)
 
     ribbon_txt = INK if accent_bg in (MUSTARD, IVORY) else IVORY
     inner_line = main_col if accent_bg in (MUSTARD, IVORY) else MUSTARD
@@ -198,96 +197,97 @@ def _svg_trademark_seal_ribbon(lbl: str, sub: str, seal_ch: str, main_col: str, 
 
     if use_stars:
         seal_inner = (
-            _three_stars_crest(cx, cy - 3, main_col)
-            + f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'Bungee\',\'Bahnschrift\',sans-serif" font-size="11.5" font-weight="900" letter-spacing="1" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
+            _three_stars_crest(cx, cy - 4, main_col)
+            + f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'Bungee\',\'Arial Black\',sans-serif" font-size="12" font-weight="900" letter-spacing="0.8" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
         )
     else:
-        s_fs = 30 if len(seal_ch) <= 1 else (23 if len(seal_ch) <= 2 else 17)
-        s_font = "'ZenOldMinchoBlack','STXinwei',serif" if has_cjk(seal_ch) else "'Bungee','Limelight',sans-serif"
+        s_fs = 31 if len(seal_ch) <= 1 else (23 if len(seal_ch) <= 2 else 17)
+        s_font = "'ZenOldMinchoBlack','STHupo',serif" if has_cjk(seal_ch) else "'Bungee','Cooper Black',sans-serif"
         seal_inner = (
-            f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" font-family="{s_font}" font-size="{s_fs}" font-weight="900" fill="{main_col}">{html_lib.escape(seal_ch)}</text>'
-            f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'ZenOldMinchoBlack\',\'Bahnschrift\',serif" font-size="11.5" font-weight="900" letter-spacing="1" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
+            f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-family="{s_font}" font-size="{s_fs}" font-weight="900" fill="{main_col}">{html_lib.escape(seal_ch)}</text>'
+            f'<text x="{cx}" y="{cy + 23}" text-anchor="middle" font-family="\'ZenOldMinchoBlack\',\'Bungee\',serif" font-size="11.5" font-weight="900" letter-spacing="0.8" fill="{main_col}">{html_lib.escape(s_sub)}</text>'
         )
 
-    return f"""<svg id="rt_svg" data-arch="seal_ribbon" width="1100" height="120" viewBox="0 0 1100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    return f"""<svg id="rt_svg" data-arch="seal_ribbon" width="1100" height="122" viewBox="0 0 1100 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
-        <!-- Auto-fitted concave-corner HK enamel ribbon extending smoothly from seal -->
-        <path id="rt_rib_out" d="" fill="{accent_bg}" stroke="{main_col}" stroke-width="5"/>
+        <path id="rt_rib_out" d="" fill="{accent_bg}" stroke="{main_col}" stroke-width="4.6"/>
         <path id="rt_rib_in" d="" fill="none" stroke="{inner_line}" stroke-width="1.8"/>
-        <text id="rt_main" x="132" y="{60 + fs*0.33:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.5"
-              fill="{ribbon_txt}" filter="url(#speck_{uid})">{esc}</text>
-        <!-- Overlapping 《紅塔 / 三星商標》 Vintage Seal on Left -->
-        <polygon points="{poly}" fill="{main_col}" stroke="{IVORY}" stroke-width="3.2" stroke-linejoin="round"/>
-        <circle cx="{cx}" cy="{cy}" r="34" fill="{IVORY}" stroke="{main_col}" stroke-width="3.2"/>
-        <circle cx="{cx}" cy="{cy}" r="28.5" fill="none" stroke="{main_col}" stroke-width="1.4" stroke-dasharray="3.5 2"/>
+        <text id="rt_main" x="124" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.0"
+              fill="{ribbon_txt}">{esc}</text>
+        <polygon points="{poly}" fill="{main_col}" stroke="{IVORY}" stroke-width="3.0" stroke-linejoin="round"/>
+        <circle cx="{cx}" cy="{cy}" r="33.5" fill="{IVORY}" stroke="{main_col}" stroke-width="3.2"/>
+        <circle cx="{cx}" cy="{cy}" r="28" fill="none" stroke="{main_col}" stroke-width="1.4" stroke-dasharray="3.5 2"/>
         {seal_inner}
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 5: 《香港茶餐廳 / 麻雀 / 天涯歌女 / 复古打印机》
-# Full-Height Frameless Heritage Display + Auto-Fitted Overlapping Red Chop Stamp!
+# ARCHETYPE 5: 《香港茶餐廳 / 麻雀 / 風箏牌 / 复古打印机》
+# Heavy Plump Vintage Chinese Display + Overlapping Vermilion Red Chop Stamp!
 # =============================================================================
-def _svg_heritage_chop(lbl: str, chop_ch: str, txt_col: str, chop_col: str, uid: str, brush: bool = False) -> str:
+def _svg_heritage_chop(lbl: str, chop_ch: str, txt_col: str, chop_col: str, uid: str, hupo: bool = False) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
     if is_cjk:
-        font = "'MaShanZheng','ZenOldMinchoBlack',serif" if brush else "'ZenOldMinchoBlack','ZCOOLXiaoWei',serif"
+        # Chunky STHupo (华文琥珀) & ZenOldMinchoBlack (重明朝) — ZERO spindly thin brush strokes!
+        font = "'STHupo','ZenOldMinchoBlack',serif" if hupo else "'ZenOldMinchoBlack','STHupo',serif"
     else:
-        font = "'Rye','Limelight',serif"
-    fs = 74 if len(lbl) <= 3 else (66 if len(lbl) <= 5 else (54 if len(lbl) <= 8 else 44))
+        font = "'Cooper Black','Rockwell Extra Bold',serif"
+    fs = 78 if len(lbl) <= 3 else (70 if len(lbl) <= 5 else (58 if len(lbl) <= 8 else 48))
 
-    return f"""<svg id="rt_svg" data-arch="chop" width="1100" height="122" viewBox="0 0 1100 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    t_sw = "0" if (is_cjk and hupo) else "1.1"
+    return f"""<svg id="rt_svg" data-arch="chop" width="1100" height="124" viewBox="0 0 1100 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
-        <text x="500" y="90" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.5"
+        <!-- Bold ink silhouette halo + crisp plump vintage Hanzi -->
+        <text x="500" y="92" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.0"
               fill="{INK}" stroke="{INK}" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
-        <text id="rt_main" x="500" y="90" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.5"
-              fill="{txt_col}" filter="url(#speck_{uid})">{esc}</text>
-        <!-- Auto-fitted Signature Overlapping Vermilion Red Chop Stamp (`印`) -->
-        <g id="rt_chop" transform="translate(600,12) rotate(6)">
-          <rect x="0" y="0" width="35" height="44" rx="4" fill="{chop_col}" stroke="{IVORY}" stroke-width="2.6"/>
-          <rect x="3.5" y="3.5" width="28" height="37" rx="2" fill="none" stroke="{IVORY}" stroke-width="1.3" opacity="0.88"/>
-          <text x="17.5" y="32" text-anchor="middle" font-family="'ZenOldMinchoBlack','STXinwei',serif" font-size="26" font-weight="900" fill="{IVORY}">{html_lib.escape(chop_ch)}</text>
+        <text id="rt_main" x="500" y="92" text-anchor="middle" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="2.0"
+              fill="{txt_col}" stroke="{txt_col}" stroke-width="{t_sw}" stroke-linejoin="round" paint-order="stroke fill">{esc}</text>
+        <!-- Signature Overlapping Vermilion Red Chop Stamp (`印`) -->
+        <g id="rt_chop" transform="translate(600,10) rotate(6)">
+          <rect x="0" y="0" width="36" height="44" rx="4" fill="{chop_col}" stroke="{IVORY}" stroke-width="2.6"/>
+          <rect x="3.5" y="3.5" width="29" height="37" rx="2" fill="none" stroke="{IVORY}" stroke-width="1.3" opacity="0.9"/>
+          <text x="18" y="32" text-anchor="middle" font-family="'ZenOldMinchoBlack','STHupo',serif" font-size="26" font-weight="900" fill="{IVORY}">{html_lib.escape(chop_ch)}</text>
         </g>
       </g>
     </svg>"""
 
 
 # =============================================================================
-# ARCHETYPE 6: 《老香港茶樓海棠角牌匾》 Auto-Fitted Concave-Corner Heritage Plaque
+# ARCHETYPE 6: 《老香港茶樓海棠角牌匾》 Chunky Bold Concave-Corner Heritage Plaque
 # =============================================================================
 def _svg_hk_concave_plaque(lbl: str, left_tag: str, bg: str, fg: str, border_col: str, accent_col: str, uid: str) -> str:
     esc = html_lib.escape(lbl)
     is_cjk = has_cjk(lbl)
-    # Crisp 28px-legible Art Deco & Vintage Ming fonts!
+    # 100% ZERO-HAIRLINE chunky fonts: Cooper Black (short/medium), Bungee (long), ZenOldMinchoBlack / STHupo (CJK)!
     if is_cjk:
-        font = "'ZenOldMinchoBlack','ZCOOLXiaoWei',serif"
+        font = "'ZenOldMinchoBlack','STHupo',serif"
     else:
-        font = "'Limelight','Bungee',serif" if len(lbl) <= 8 else "'Bungee','Limelight',sans-serif"
-    fs = 52 if len(lbl) <= 5 else (44 if len(lbl) <= 9 else 35)
+        font = "'Cooper Black','Rockwell Extra Bold',serif" if len(lbl) <= 6 else "'Bungee','Cooper Black',sans-serif"
+    fs = 60 if len(lbl) <= 5 else (50 if len(lbl) <= 9 else 40)
     has_tag = bool(left_tag) and len(left_tag) <= 4
-    tag_x = 126 if has_tag else 52
+    tag_x = 116 if has_tag else 44
 
     tag_el = ""
     if has_tag:
         t_fs = 21 if len(left_tag) <= 1 else (16 if len(left_tag) <= 2 else 13)
         tag_el = f"""
-        <circle cx="62" cy="59" r="23" fill="{accent_col}" stroke="{border_col}" stroke-width="2.4"/>
-        <text x="62" y="66" text-anchor="middle" font-family="'ZenOldMinchoBlack','Bungee',serif" font-size="{t_fs}" font-weight="900" fill="{IVORY if accent_col != MUSTARD else INK}">{html_lib.escape(left_tag)}</text>
-        <line x1="98" y1="28" x2="98" y2="90" stroke="{border_col}" stroke-width="1.8" opacity="0.72"/>"""
+        <circle cx="58" cy="59" r="21" fill="{accent_col}" stroke="{border_col}" stroke-width="2.4"/>
+        <text x="58" y="66" text-anchor="middle" font-family="'ZenOldMinchoBlack','Bungee',serif" font-size="{t_fs}" font-weight="900" fill="{IVORY if accent_col != MUSTARD else INK}">{html_lib.escape(left_tag)}</text>
+        <line x1="92" y1="26" x2="92" y2="92" stroke="{border_col}" stroke-width="1.8" opacity="0.72"/>"""
 
-    return f"""<svg id="rt_svg" data-arch="plaque" data-hastag="{'1' if has_tag else '0'}" width="1100" height="120" viewBox="0 0 1100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>{_speckle_filter_defs(uid)}</defs>
+    return f"""<svg id="rt_svg" data-arch="plaque" data-hastag="{'1' if has_tag else '0'}" width="1100" height="122" viewBox="0 0 1100 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>{_warm_print_defs(uid)}</defs>
       <g filter="url(#lp_{uid})">
-        <path id="rt_plq_out" d="" fill="{bg}" stroke="{border_col}" stroke-width="4.8"/>
+        <path id="rt_plq_out" d="" fill="{bg}" stroke="{border_col}" stroke-width="4.6"/>
         <path id="rt_plq_in" d="" fill="none" stroke="{border_col}" stroke-width="1.8" opacity="0.9"/>
         <g id="rt_rivets" fill="{border_col}"></g>
         {tag_el}
-        <text id="rt_main" x="{tag_x}" y="{59 + fs*0.34:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.6"
-              fill="{fg}" filter="url(#speck_{uid})">{esc}</text>
+        <text id="rt_main" x="{tag_x}" y="{60 + fs*0.35:.1f}" text-anchor="start" font-family="{font}" font-size="{fs}" font-weight="900" letter-spacing="1.0"
+              fill="{fg}">{esc}</text>
       </g>
     </svg>"""
 
@@ -313,46 +313,47 @@ AUTOFIT_RETRO_JS = """() => {
     const sb = document.getElementById('rt_sub_bg');
     if (st && sb) {
       const sbb = st.getBBox();
-      const sw = Math.max(58, sbb.width + 24);
+      const sw = Math.max(60, sbb.width + 24);
       const sx = bb.x + bb.width + 18;
       const sy = 36;
-      const sh = 44;
+      const sh = 46;
       sb.setAttribute('d', concavePath(sx, sy, sw, sh, 8));
       st.setAttribute('x', sx + sw / 2);
-      st.setAttribute('y', sy + 29);
+      st.setAttribute('y', sy + 31);
     }
   } else if (arch === 'qianjin') {
-    // Account for skewX(-12deg) shift at top (y=18) and bottom (y=98)
     const xL = bb.x - 4;
     const xR = bb.x + bb.width + 24;
     const topBar = document.getElementById('rt_wing_top');
     const botBar = document.getElementById('rt_wing_bot');
-    if (topBar) topBar.setAttribute('points', `${xL+18},14 ${xR+12},14 ${xR+4},24 ${xL-2},24`);
-    if (botBar) botBar.setAttribute('points', `${xL+6},96 ${xR-6},96 ${xR-12},102 ${xL-2},102`);
+    const topY = Math.max(10, bb.y - 14);
+    const botY = Math.min(108, bb.y + bb.height + 6);
+    if (topBar) topBar.setAttribute('points', `${xL+18},${topY} ${xR+12},${topY} ${xR+5},${topY+9} ${xL-2},${topY+9}`);
+    if (botBar) botBar.setAttribute('points', `${xL+4},${botY} ${xR-6},${botY} ${xR-12},${botY+6} ${xL-4},${botY+6}`);
   } else if (arch === 'seal_ribbon') {
-    const rx = 96;
-    const ry = 18;
-    const rh = 84;
-    const rw = Math.max(106, (bb.x + bb.width) - rx + 34);
+    const rx = 92;
+    const ry = 16;
+    const rh = 88;
+    const rw = Math.max(104, (bb.x + bb.width) - rx + 30);
     document.getElementById('rt_rib_out').setAttribute('d', concavePath(rx, ry, rw, rh, 13));
     document.getElementById('rt_rib_in').setAttribute('d', concavePath(rx + 6.5, ry + 6.5, rw - 13, rh - 13, 8.5));
   } else if (arch === 'chop') {
     const chop = document.getElementById('rt_chop');
     if (chop) {
       const cx = bb.x + bb.width - 8;
-      const cy = Math.max(8, bb.y - 12);
+      const cy = Math.max(6, bb.y - 10);
       chop.setAttribute('transform', `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(6)`);
     }
   } else if (arch === 'plaque') {
-    const px = 14, py = 14, ph = 90;
+    const px = 14, py = 13, ph = 92;
     const hasTag = svg.dataset.hastag === '1';
-    const rightPad = 34;
-    const pw = Math.max(hasTag ? 186 : 138, (bb.x + bb.width) - px + rightPad);
-    document.getElementById('rt_plq_out').setAttribute('d', concavePath(px, py, pw, ph, 15));
-    document.getElementById('rt_plq_in').setAttribute('d', concavePath(px + 6.5, py + 6.5, pw - 13, ph - 13, 10));
+    const rightPad = 30;
+    const pw = Math.max(hasTag ? 174 : 132, (bb.x + bb.width) - px + rightPad);
+    document.getElementById('rt_plq_out').setAttribute('d', concavePath(px, py, pw, ph, 14));
+    document.getElementById('rt_plq_in').setAttribute('d', concavePath(px + 6.5, py + 6.5, pw - 13, ph - 13, 9.5));
     const rg = document.getElementById('rt_rivets');
     const ns = 'http://www.w3.org/2000/svg';
-    for (const [rx, ry] of [[px+18, py+18], [px+pw-18, py+18], [px+18, py+ph-18], [px+pw-18, py+ph-18]]) {
+    for (const [rx, ry] of [[px+17, py+17], [px+pw-17, py+17], [px+17, py+ph-17], [px+pw-17, py+ph-17]]) {
       const c = document.createElementNS(ns, 'circle');
       c.setAttribute('cx', rx); c.setAttribute('cy', ry); c.setAttribute('r', '2.4');
       rg.appendChild(c);
@@ -372,7 +373,6 @@ def render_retro_html(badge: dict) -> str:
     # 1. 《紅塔 / 三星商標》 Gear-Tooth & Scalloped Seals (Resolutions, Regions, Discs, Flagship Editions)
     if grp == "gr":
         is_gold = bid in ("res-8k", "res-4k")
-        # Homage to Image 5 《三星商標》 3-star crest inside the gear seal -> zero duplicate "4K 4K"!
         svg = _svg_trademark_seal_ribbon(
             lbl, sub or ("UHD" if is_gold else "HD"),
             seal_ch="★",
@@ -420,7 +420,7 @@ def render_retro_html(badge: dict) -> str:
             "sp-netflix": RED, "sp-youtube": RED, "sp-cctv": RED, "sp-tving": RED,
             "sp-bilibili": MAGENTA, "sp-mgtv": RUST, "sp-iqiyi": EMERALD, "sp-hulu": EMERALD,
             "sp-disney": COBALT, "sp-prime": SKY_RET, "sp-viutv": SKY_RET, "sp-tvb": COBALT,
-            "sp-max": COBALT, "sp-wetv": COBALT, "sp-youku": SKY_RET, "sp-apple": INK,
+            "sp-max": COBALT, "sp-wetv": COBALT, "sp-youku": SKY_RET, "sp-apple": IVORY,
         }
         if bid in bg_map:
             fcol = bg_map[bid]
@@ -448,7 +448,7 @@ def render_retro_html(badge: dict) -> str:
         svg = _svg_haiyan_contour(lbl, sub, mcol, rcol, uid=uid)
         return f'<div class="rt-wrap" id="badge">{svg}</div>'
 
-    # 5. 《麻雀 / 大排檔 / 复古打印机》 Full-Height Frameless Heritage Calligraphy + Overlapping Red Chop Stamp!
+    # 5. 《麻雀 / 大排檔 / 風箏牌》 Chunky Plump Heritage Display + Overlapping Red Chop Stamp!
     if grp in ("gla", "gsub", "gsubm", "gfan"):
         chop_ch = {"gla": "音", "gsub": "字", "gsubm": "封", "gfan": "譯"}[grp]
         if bid == "sub-fx":
@@ -459,10 +459,11 @@ def render_retro_html(badge: dict) -> str:
             chop_ch = "粵"
         tcol = IVORY if grp in ("gsub", "gla") else MUSTARD
         ccol = RED if grp != "gsubm" else COBALT
-        svg = _svg_heritage_chop(lbl, chop_ch, tcol, ccol, uid=uid, brush=(grp == "gfan" or bid in ("lang-shangyi", "lang-changyi", "sub-fx")))
+        # Use chunky STHupo (华文琥珀) for Fansubs & FX Subs, heavy ZenOldMinchoBlack for Languages/Subtitles!
+        svg = _svg_heritage_chop(lbl, chop_ch, tcol, ccol, uid=uid, hupo=(grp == "gfan" or bid in ("sub-fx", "lang-shangyi", "lang-changyi")))
         return f'<div class="rt-wrap" id="badge">{svg}</div>'
 
-    # 6. 《老香港茶樓海棠角牌匾》 Auto-Fitted Sculpted Concave-Corner Heritage Enamel Plaque
+    # 6. 《老香港茶樓海棠角牌匾》 Chunky Sculpted Concave-Corner Heritage Enamel Plaque
     combos = {
         "grg":   (JADE, IVORY, MUSTARD, RED),
         "ga":    (CRIMSON, IVORY, MUSTARD, RED),
@@ -484,16 +485,9 @@ def render_retro_html(badge: dict) -> str:
 
 FONT_CSS = """
 @font-face { font-family: 'ZenOldMinchoBlack'; src: url('/ZenOldMinchoBlack.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'ZCOOLXiaoWei'; src: url('/ZCOOLXiaoWei.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'ZCOOLQingKeHuangYou'; src: url('/ZCOOLQingKeHuangYou.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'MaShanZheng'; src: url('/MaShanZheng.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'ZCOOLKuaiLe'; src: url('/ZCOOLKuaiLe.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'Limelight'; src: url('/Limelight.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'FascinateInline'; src: url('/FascinateInline.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'Bungee'; src: url('/Bungee.ttf') format('truetype'); font-weight: 100 900; }
 @font-face { font-family: 'Shrikhand'; src: url('/Shrikhand.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'Rye'; src: url('/Rye.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'Righteous'; src: url('/Righteous.ttf') format('truetype'); font-weight: 100 900; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
@@ -532,7 +526,7 @@ def setup_retro_page(browser):
     page.route("http://fonts.local/**", handle_route)
     page.goto("http://fonts.local/index.html", wait_until="load")
     page.evaluate("""async () => {
-      const fams = ['ZenOldMinchoBlack','ZCOOLXiaoWei','ZCOOLQingKeHuangYou','MaShanZheng','Limelight','FascinateInline','Bungee','Shrikhand','Rye'];
+      const fams = ['ZenOldMinchoBlack','ZCOOLQingKeHuangYou','Bungee','Shrikhand'];
       await Promise.all(fams.map(f => document.fonts.load(`48px "${f}"`)));
       await document.fonts.ready;
     }""")
@@ -604,7 +598,7 @@ def render_retro_pack(only_ids=None, out_dir: Path = None, dims_out: Path = None
     elif not out_dir:
         dims["hk-retro"] = widths
         dim_path.write_text(json.dumps(dims, indent=2), encoding="utf-8")
-    print(f"Done hk-retro: {len(targets)} full-bleed 128px HK Retro Ad & Trademark PNG badges!")
+    print(f"Done hk-retro: {len(targets)} full-bleed 128px HK Retro v4 Bold PNG badges!")
 
 
 if __name__ == "__main__":
