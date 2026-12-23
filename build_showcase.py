@@ -15,13 +15,15 @@ from build_json import simulate_nuvio_match
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature · 影院艺术标", "零外框独立精雕 · 满画幅占高 · 还原杜比 / DTS / HDR 棱镜 / 蓝光 / IMAX / 流媒体原生字标"),
-    ("vertigo-neon",  "Vertigo · 眩晕霓虹双影", "红蓝/品红青垂直色散双影 · 交叠白核高能提亮 · 沉浸式视觉眩晕霓虹张力"),
-    ("monster-comic", "Monster · 搞怪手绘怪兽", "灵魂歪扭尖角手写体 · Dolby/HDR/DTS/B站/Netflix/Prime 等经典 Logo 怪兽化 · Signature 级克制高级配色"),
-    ("cinema-glass",  "Glass · 液态玻璃胶囊", "真·全半圆液态玻璃药丸 · 去生硬方框 · 极细顶部玻璃折射高光与语义微光晕"),
-    ("floating-logo", "Floating · 悬浮字标", "无外框纯悬浮字标 · 统一光学高度与金属渐变 · 95% 满高"),
-    ("studio-pro",    "Simple · 极简无框双色", "彻底去除外框 · 左侧圆润语义色标 + 右侧无框纯白锐利字标，极度清爽"),
-    ("pixel-retro",   "Pixel · 无框复古像素", "彻底去除外框 · 纯粹 16-bit 悬浮像素精灵与街机双色点阵字标 + 1px 暗影描边"),
+    ("signature-art",  "Signature · 影院艺术标", "零外框独立精雕 · 满画幅占高 · 还原杜比 / DTS / HDR 棱镜 / 蓝光 / IMAX / 流媒体原生字标"),
+    ("mirror-surface", "Mirror · 镜面折射线框",  "源自《留白 · Mirror surface》· 锐利建筑几何前景线框 + 失焦香槟金/玫瑰粉镜面背板 + 仅顶角 3D 透视棱线"),
+    ("hk-retro",       "Retro · 港式复古招牌",   "融合《前進》《宇宙》《紅塔》《海燕牌》与香港老招牌 · 六大异形复古原型 + 红印章压角 + 12 款开源复古字库"),
+    ("vertigo-neon",   "Vertigo · 眩晕霓虹双影", "红蓝/品红青垂直色散双影 · 交叠白核高能提亮 · 沉浸式视觉眩晕霓虹张力"),
+    ("monster-comic",  "Monster · 搞怪手绘怪兽", "灵魂歪扭尖角手写体 · Dolby/HDR/DTS/B站/Netflix/Prime 等经典 Logo 怪兽化 · Signature 级克制高级配色"),
+    ("cinema-glass",   "Glass · 液态玻璃胶囊",   "真·全半圆液态玻璃药丸 · 去生硬方框 · 极细顶部玻璃折射高光与语义微光晕"),
+    ("floating-logo",  "Floating · 悬浮字标",    "无外框纯悬浮字标 · 统一光学高度与金属渐变 · 95% 满高"),
+    ("studio-pro",     "Simple · 极简无框双色",  "彻底去除外框 · 左侧圆润语义色标 + 右侧无框纯白锐利字标，极度清爽"),
+    ("pixel-retro",    "Pixel · 无框复古像素",   "彻底去除外框 · 纯粹 16-bit 悬浮像素精灵与街机双色点阵字标 + 1px 暗影描边"),
 ]
 
 SAMPLE_STREAMS = [
@@ -295,8 +297,8 @@ def render_comparison_html() -> str:
 </style></head>
 <body>
   <div class="top-title">
-    <h1>CineBadges 旗舰影院徽章包 · 七大视觉方案横向对比</h1>
-    <p>全套 352 枚大满贯徽章 · 22 个独立分组 · 兼容 WWPlayer / Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG 双版本）</p>
+    <h1>CineBadges 旗舰影院徽章包 · 九大视觉方案横向对比</h1>
+    <p>全套 352 枚大满贯徽章 · 22 个独立分组 · 兼容 WWPlayer / Nuvio / Fusion / Android TV / iOS（透明 PNG 128px 高清 + 矢量 SVG）</p>
   </div>
   {"".join(blocks)}
 </body></html>"""
@@ -384,9 +386,11 @@ def write_interactive_preview():
 </head>
 <body>
   <h1>CineBadges 352 枚大满贯影院徽章包</h1>
-  <p class="sub">切换七种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio / WWPlayer 正则匹配效果</p>
+  <p class="sub">切换九种视觉主题，或在下方输入任意片源文件名实时测试 Nuvio / WWPlayer 正则匹配效果</p>
   <div class="toolbar">
     <button class="tab active" data-style="signature-art">Signature</button>
+    <button class="tab" data-style="mirror-surface">Mirror</button>
+    <button class="tab" data-style="hk-retro">Retro</button>
     <button class="tab" data-style="vertigo-neon">Vertigo</button>
     <button class="tab" data-style="monster-comic">Monster</button>
     <button class="tab" data-style="cinema-glass">Glass</button>
@@ -455,7 +459,7 @@ runMatch();
     (ROOT / "preview.html").write_text(html_code, encoding="utf-8")
 
 
-def render_showcases():
+def render_showcases(only_sheets=None):
     out_dir = ROOT / "previews"
     out_dir.mkdir(parents=True, exist_ok=True)
     write_interactive_preview()
@@ -478,8 +482,10 @@ def render_showcases():
         comp_html.unlink(missing_ok=True)
         print("Saved previews/showcase-comparison.png")
 
-        # Render each full 108-badge style sheet
+        # Render each full 352-badge style sheet (filtered if only_sheets given)
         for st_key, st_title, st_sub in STYLES:
+            if only_sheets and st_key not in only_sheets:
+                continue
             tmp = out_dir / f"_{st_key}.html"
             tmp.write_text(render_style_sheet_html(st_key, st_title, st_sub), encoding="utf-8")
             page.goto(tmp.resolve().as_uri(), wait_until="networkidle")
@@ -491,4 +497,6 @@ def render_showcases():
 
 
 if __name__ == "__main__":
-    render_showcases()
+    import sys
+    only = set(sys.argv[1:]) if len(sys.argv) > 1 else None
+    render_showcases(only_sheets=only)

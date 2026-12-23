@@ -15,13 +15,15 @@ from catalog import GROUPS, BADGES
 
 ROOT = Path(__file__).resolve().parent
 STYLES = [
-    ("signature-art", "Signature", "sig6"),
-    ("cinema-glass",  "Glass",     "gls6"),
-    ("floating-logo", "Floating",  "flt6"),
-    ("studio-pro",    "Simple",    "smp6"),
-    ("pixel-retro",   "Pixel",     "pxl6"),
-    ("vertigo-neon",  "Vertigo",   "vrt6"),
-    ("monster-comic", "Monster",   "mon8"),
+    ("signature-art",  "Signature", "sig6"),
+    ("mirror-surface", "Mirror",    "mir9"),
+    ("hk-retro",       "Retro",     "ret9"),
+    ("vertigo-neon",   "Vertigo",   "vrt6"),
+    ("monster-comic",  "Monster",   "mon8"),
+    ("cinema-glass",   "Glass",     "gls6"),
+    ("floating-logo",  "Floating",  "flt6"),
+    ("studio-pro",     "Simple",    "smp6"),
+    ("pixel-retro",    "Pixel",     "pxl6"),
 ]
 
 
@@ -98,7 +100,7 @@ def generate_jsons(repo: str, branch: str, asset_ref: str = "7d2c068"):
             (presets_dir / "cdn-svg" / f"badges-{style}.json").write_text(cdn_svg, encoding="utf-8")
             count += 1
 
-    print(f"Generated {count} JSON presets (including short names: Signature/Glass/Floating/Simple/Pixel) for '{repo}@{branch}'.")
+    print(f"Generated {count} JSON presets (9 themes: Signature/Mirror/Retro/Vertigo/Monster/Glass/Floating/Simple/Pixel) for '{repo}@{branch}' (asset_ref={asset_ref}).")
 
 
 def simulate_nuvio_match(title: str):

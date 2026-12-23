@@ -2,12 +2,12 @@
 
 # CineBadges · 旗舰影院徽章包
 
-**352 枚全能大满贯影视规格徽章 · 22 个互不冲突分组 · 7 套高定视觉主题**  
+**352 枚全能大满贯影视规格徽章 · 22 个互不冲突分组 · 9 套高定视觉主题**  
 专为 **WWPlayer / Nuvio / Fusion / CapyPlayer** 流媒体与影音播放器打造，全面适配音视频流元数据、国际场景（Scene / P2P）、蓝光发烧原盘、华语/港台/日韩流媒体、顶级压制组、字幕组与发行地区规则
 
 ![Badges](https://img.shields.io/badge/Badges-352%20Grand%20Slam-F5C451?style=flat-square)
 ![Groups](https://img.shields.io/badge/Groups-22-38BDF8?style=flat-square)
-![Themes](https://img.shields.io/badge/Themes-7%20Styles-C084FC?style=flat-square)
+![Themes](https://img.shields.io/badge/Themes-9%20Styles-C084FC?style=flat-square)
 ![Format](https://img.shields.io/badge/Format-128px%204x%20PNG%20%2B%20SVG-34D399?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)
 
@@ -15,9 +15,9 @@
 
 ---
 
-## 七套视觉方案横向对比
+## 九套视觉方案横向对比
 
-![CineBadges 七大视觉方案横向对比](./previews/showcase-comparison.png)
+![CineBadges 九大视觉方案横向对比](./previews/showcase-comparison.png)
 
 ---
 
@@ -30,8 +30,10 @@
 | 风格 | 简介 | 导入链接（复制整行） |
 | :--- | :--- | :--- |
 | **Signature**（影院主推） | 独立精雕影院艺术品牌标，95% 满画幅占高 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Signature.json` |
-| **Vertigo**（NEW · 眩晕霓虹） | 红蓝/品红青垂直色散双影 + 交叠高能白核，沉浸式视觉眩晕霓虹 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Vertigo.json` |
-| **Monster**（NEW · 怪兽漫画） | 灵魂歪扭尖角手写体 + 经典品牌/规格 Logo 怪兽化（Dolby/HDR/DTS/B站/Prime 等）+ 克制品牌配色 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Monster.json` |
+| **Mirror**（NEW · 镜面线框） | 源自《留白 · Mirror surface》：建筑几何前景线框 + 失焦香槟金/玫瑰粉镜面背板 + 顶角 3D 透视棱线 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Mirror.json` |
+| **Retro**（NEW · 港式复古） | 港式复古广告商标风：海燕双轮廓、前進速度翼、宇宙地球仪、红塔三星印、红印压角与海棠角老牌匾 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Retro.json` |
+| **Vertigo**（眩晕霓虹） | 红蓝/品红青垂直色散双影 + 交叠高能白核，沉浸式视觉眩晕霓虹 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Vertigo.json` |
+| **Monster**（怪兽漫画） | 灵魂歪扭尖角手写体 + 经典品牌/规格 Logo 怪兽化（Dolby/HDR/DTS/B站/Prime 等）+ 克制品牌配色 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Monster.json` |
 | **Glass** | 真·全半圆液态玻璃胶囊（去生硬外框，VisionOS 风格） | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Glass.json` |
 | **Floating** | 纯悬浮品牌字标 + 金属/棱镜渐变 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Floating.json` |
 | **Simple** | 无框极简双色：左侧语义色块 + 右侧悬浮锐利字标 | `https://raw.githubusercontent.com/ReDeasney/bandages/refs/heads/main/Simple.json` |
@@ -42,6 +44,8 @@
 | 风格 | CDN 加速导入链接 |
 | :--- | :--- |
 | **Signature (CDN · 影院主推)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Signature.json` |
+| **Mirror (CDN · 镜面线框)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Mirror.json` |
+| **Retro (CDN · 港式复古)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Retro.json` |
 | **Vertigo (CDN · 眩晕霓虹)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Vertigo.json` |
 | **Monster (CDN · 怪兽漫画)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Monster.json` |
 | **Glass (CDN)** | `https://cdn.jsdelivr.net/gh/ReDeasney/bandages@main/cdn/Glass.json` |
@@ -67,6 +71,20 @@
 <summary><strong>Signature · 影院艺术标（352 枚全览）</strong></summary>
 
 ![Signature 352 Badges](./previews/showcase-signature-art.png)
+
+</details>
+
+<details open>
+<summary><strong>Mirror · 镜面折射立体线框（352 枚全览）</strong></summary>
+
+![Mirror 352 Badges](./previews/showcase-mirror-surface.png)
+
+</details>
+
+<details open>
+<summary><strong>Retro · 港式复古广告商标（352 枚全览）</strong></summary>
+
+![Retro 352 Badges](./previews/showcase-hk-retro.png)
 
 </details>
 
